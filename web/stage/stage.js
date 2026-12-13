@@ -32,7 +32,7 @@ addEventListener('resize',fit);fit();UI.injectInk();
 let S=null,gen=0,sub=null,instant=false,held=false,mode='idle';
 let zoomAll=qs.get('zoom')!=='0';
 let lastRunId=null,fallbackId=null;
-const line=UI.typer($('#line'),{cps:80});
+const line=UI.typer($('#line'),{cps:150});
 function fresh(id){return {id,photo:null,scene:null,domain:null,K:null,attacks:[],arms:{},headline:null,trial:null,userTrial:null,tier:null,tierReason:null,userTier:null,
   srv:{effect:null,userEffect:null,dose:null,robust:null},report:null,jha:null,cells:{},built:{},ui:{},mark:{clip:{},upd:{}},timers:[],t0:performance.now(),done:false,failed:false,catchN:0}}
 const now=()=>performance.now();
@@ -171,7 +171,7 @@ function buildCF(){
   const df=UI.diff(cause,from,to,'fix');if(cause.length+String(to||'').length>230)df.classList.add('long');d.append(bk,df,h('p','same','Actor, trigger, camera and seeds are byte-identical across the three arms.'));
   const e=$('#cf-effect');e.textContent='';const eff=h('div','eff');const big=h('b',null,'–');const sp=h('span',null,'awaiting verdicts');eff.append(big,sp);
   const bar=UI.ciBar(null,{signed:true,tone:'amber'});const ek=h('div','band-k');ek.append(h('span',null,'Effect = P(failure | placebo) − P(failure | fix)'));e.append(ek,eff,bar);
-  S.ui.eff={big,sp,bar};$('#cf-tier').textContent='';S.ui.tierShown=null;
+  S.ui.eff={big,sp,bar};$('#cf-tier').textContent='';$('#cf-tier').append(h('p','pend','Verdict pending: all three arms must finish on every seed.'));S.ui.tierShown=null;
   S.built.cf=true;if(S.userTrial)addUserRow();Object.values(S.arms).forEach(place);refresh();
 }
 function addUserRow(){ if(!S.built.cf||S.ui.cf.userfix)return;const t=S.userTrial;$('#cf-rows').className='four';
@@ -377,7 +377,7 @@ function apply(ev){
       place(arm);(S.cells[arm.arm]||[]).forEach(c=>updateCell(c,arm));refresh();
       log('clip ready · '+String(arm.role).replace(/_/g,' ')+' · hazard '+n1(arm)+' · seed '+arm.seed+(arm.latency_s?' · '+Number(arm.latency_s).toFixed(1)+' s':'')+(arm.cached?' · cached':''));break}
     case 'verdict':{norm(d);const arm=S.arms[d.arm]=Object.assign(S.arms[d.arm]||{arm:d.arm,role:d.role,attack_id:d.attack_id,seed:d.seed,level:d.level},{critic:d.critic,verdict:d.verdict||(d.critic&&d.critic.verdict),pan2_label:d.pan2_label,status:'judged'});
-      (S.cells[arm.arm]||[]).forEach(c=>updateCell(c,arm));refresh();const c=arm.critic||{};
+      place(arm);(S.cells[arm.arm]||[]).forEach(c=>updateCell(c,arm));refresh();const c=arm.critic||{};
       log('critic · '+String(arm.role).replace(/_/g,' ')+' · seed '+arm.seed+' · '+String(VTXT[arm.verdict]||arm.verdict).toUpperCase()+(c.confidence!=null?' · confidence '+Number(c.confidence).toFixed(2):''));break}
     case 'estimate':break;                                            // recomputed locally from verdicts
     case 'hazards':S.ranking=d.ranking;break;

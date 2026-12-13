@@ -172,6 +172,7 @@ body[data-screen="cf"] #s-cf,body[data-screen="dose"] #s-dose,body[data-screen="
 .cf-tier{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .cf-tier .stamp{font-size:80px}
 .cf-tier .stamp--inconclusive{font-size:56px}
+.cf-tier .pend{font:500 13px/1.5 var(--f-murphy);color:var(--grey);text-align:center;max-width:300px;box-shadow:inset 0 0 0 1px var(--ink-4);padding:22px 20px}
 .cf-tier .why{font:500 13px/1.4 var(--f-murphy);color:var(--paper-2);text-align:center;max-width:380px;margin-top:6px}
 
 /* ---- 04 dose–response --------------------------------------------------- */
