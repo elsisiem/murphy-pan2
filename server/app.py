@@ -186,7 +186,21 @@ async def get_run(rid: str):
     d = orc.load(rid)
     if not d:
         raise HTTPException(404, "no such run")
-    return d
+    rv = _j(RUNS / rid / "review.json", None)
+    return {**d, "review": rv} if rv else d
+
+
+@app.post("/api/runs/{rid}/review")
+async def post_review(rid: str, request: Request):
+    if not (RUNS / rid).is_dir():
+        raise HTTPException(404, "no such run")
+    b = await request.json()
+    if b.get("decision") not in ("accepted", "sent_back"):
+        raise HTTPException(400, "decision must be accepted|sent_back")
+    rv = {"decision": b["decision"], "reviewer": str(b.get("reviewer") or "Site safety lead")[:200],
+          "note": str(b.get("note") or "")[:2000], "ts": b.get("ts") or time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    _save(RUNS / rid / "review.json", rv)
+    return rv
 
 
 async def _userfix(rid, request: Request):

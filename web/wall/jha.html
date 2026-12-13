@@ -35,12 +35,23 @@ tr{break-inside:avoid}
 .bars i{display:inline-block;height:10px;background:var(--red);vertical-align:middle}.bars u{display:inline-block;height:10px;background:var(--line);vertical-align:middle;text-decoration:none}
 .note{border-left:3px solid var(--amber);padding:6px 12px;background:#fbf6e8;margin:10px 0;font-size:13px}
 ul{margin:6px 0;padding-left:20px}
+.rv{border:2px solid var(--ink);padding:14px 16px;break-inside:avoid}
+.rv label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:8px 0 3px}
+.rv input,.rv textarea{width:100%;font:13px Inter,system-ui,sans-serif;border:1px solid var(--ink);padding:7px 8px;background:#fff;color:var(--ink)}
+.rv textarea{min-height:70px;resize:vertical}
+.rv .acts{display:flex;gap:10px;margin-top:10px}
+.rv .acts .alt{background:#fff;color:var(--ink)}
+.stamp{display:inline-block;border:3px solid;padding:4px 14px;font-weight:800;font-size:20px;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg)}
+.stamp.accepted{color:var(--green)}.stamp.sent_back{color:var(--red)}
+.rv .when{margin-top:8px}
 .fx{background:#fff3cd;padding:3px 8px;font-size:11px;display:none}
 @media(max-width:760px){.head{grid-template-columns:1fr}.page{padding:16px}.grid3{grid-template-columns:1fr}}
 @media print{
  @page{size:A4;margin:14mm}
  body{background:#fff;font-size:11px}.page{max-width:none;border:0;padding:0;min-height:0}
- .bar,.fx{display:none!important}
+ .bar,.fx,.rv .acts{display:none!important}
+ .rv{border-color:#000}.rv input,.rv textarea{border:0;border-bottom:1px solid #000;padding:2px 0;resize:none}
+ .stamp{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  h2{break-after:avoid}.th a{color:#000}
  a{color:inherit}
 }
@@ -95,7 +106,29 @@ function render(j){
   '<div class="stat"><div class="v">'+esc(ev.artifacts==null?'n/a':ev.artifacts)+' / '+esc(ev.unclear==null?'n/a':ev.unclear)+'</div><div class="l">Clips flagged artifact / unclear</div></div></div>');
  o+=sec('6. Method',  '<p>'+esc(j.method||'')+'</p>');
  o+=sec('7. Limits and residual risk','<ul>'+(j.limits||[]).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>'+(j.residual_risk?'<p><b>Residual risk.</b> '+esc(j.residual_risk)+'</p>':''));
- document.getElementById('out').innerHTML=o;document.title='JHA — '+(j.task||id).slice(0,60);
+ o+=sec('8. Review &amp; sign-off','<div class="rv" id="rv"></div>');
+ document.getElementById('out').innerHTML=o;loadReview();document.title='JHA — '+(j.task||id).slice(0,60);
+}
+function stamp(r){
+ const ok=r.decision==='accepted';
+ document.getElementById('rv').innerHTML='<div class="stamp '+esc(r.decision)+'">'+(ok?'Accepted':'Sent back')+'</div>'+
+  '<div class="when">'+esc(r.reviewer)+' <span class="meta">· '+esc(r.ts)+'</span></div>'+(r.note?'<p><b>Note.</b> '+esc(r.note)+'</p>':'');
+}
+async function loadReview(){
+ const box=document.getElementById('rv');
+ let rv=null;try{const r=await fetch('/api/runs/'+encodeURIComponent(id));if(r.ok)rv=(await r.json()).review}catch(e){}
+ if(rv)return stamp(rv);
+ box.innerHTML='<label for="rvn">Reviewer name and role</label><input id="rvn" value="Site safety lead">'+
+  '<label for="rvt">Note</label><textarea id="rvt" placeholder="Required when sending back"></textarea>'+
+  '<div class="acts"><button id="rva">Accept</button><button class="alt" id="rvs">Send back with note</button></div><div class="meta" id="rve"></div>';
+ const go=async d=>{
+  const note=document.getElementById('rvt').value.trim();
+  if(d==='sent_back'&&!note){document.getElementById('rve').textContent='Add a note to send back.';return}
+  const body={decision:d,reviewer:document.getElementById('rvn').value.trim()||'Site safety lead',note,ts:new Date().toISOString()};
+  try{const r=await fetch('/api/runs/'+encodeURIComponent(id)+'/review',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+   if(!r.ok)throw 0;stamp(await r.json())}catch(e){document.getElementById('rve').textContent='Could not save review.'}
+ };
+ document.getElementById('rva').onclick=()=>go('accepted');document.getElementById('rvs').onclick=()=>go('sent_back');
 }
 (async()=>{
  let j=null;
