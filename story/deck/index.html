@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MURPHY — pitch deck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Inter;src:url(fonts/inter-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Plex;src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500}
+:root{--ink:#0D0D0F;--ink2:#18181C;--line:#2A2A30;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F;--dim:#A6A39C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--paper);font-family:Inter,system-ui,sans-serif;font-feature-settings:"tnum" 1}
+.deck{position:relative}
+.slide{width:1920px;height:1080px;background:var(--ink);position:relative;overflow:hidden;padding:96px 120px 110px}
+@media screen{
+  body{overflow:hidden;height:100vh}
+  .slide{position:fixed;top:50%;left:50%;display:none}
+  .slide.on{display:block}
+}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:var(--ink)}
+  .slide{page-break-after:always;break-after:page;position:relative!important;left:auto!important;top:auto!important;transform:none!important;display:block!important}
+  .slide:last-child{page-break-after:auto}
+  .nav{display:none}
+}
+/* chrome */
+.tape{position:absolute;left:0;right:0;bottom:64px;height:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px);opacity:.85}
+.foot{position:absolute;left:120px;right:120px;bottom:22px;display:flex;justify-content:space-between;font:500 20px/1.4 Plex,monospace;color:var(--grey);letter-spacing:.04em}
+.foot b{color:var(--paper);font-weight:500}
+.cursor{display:inline-block;width:.55em;height:1em;background:var(--amber);vertical-align:-.12em;margin-left:.12em}
+@media screen{.cursor{animation:blink 1.06s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+.kicker{font:500 24px/1.2 Plex,monospace;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+h1,h2,.display{font-family:Anton,"Barlow Condensed",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+h2{font-size:92px;margin-bottom:40px}
+h2 em,h1 em{font-style:normal;color:var(--amber)}
+p.lead{font-size:34px;line-height:1.4;color:var(--paper);max-width:1300px}
+.mono{font-family:Plex,monospace}
+.small{font-size:22px;color:var(--grey);line-height:1.45}
+.src{position:absolute;left:120px;bottom:88px;font:400 17px/1.4 Plex,monospace;color:var(--grey)}
+/* stamps */
+.stamp{display:inline-block;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em;border:5px solid currentColor;padding:6px 18px 2px;transform:rotate(-6deg);line-height:1}
+.st-red{color:var(--red)}.st-green{color:var(--green)}.st-grey{color:var(--grey)}.st-amber{color:var(--amber)}
+/* slide 1 */
+.s-hook{display:flex;flex-direction:column;justify-content:center}
+.s-hook .word{font:500 30px/1 Plex,monospace;color:var(--paper);letter-spacing:.3em;margin-bottom:70px}
+.s-hook h1{font-size:176px;line-height:.9;max-width:1080px}
+.s-hook .sub{margin-top:60px;font:400 40px/1.4 Plex,monospace;color:var(--paper)}
+.s-hook .sub span{color:var(--amber)}
+.s-hook .strip{position:absolute;right:120px;top:150px;width:500px;display:grid;gap:10px}
+.s-hook .strip img{width:100%;display:block;filter:grayscale(.15)}
+/* problem */
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:90px;align-items:start}
+.bigstat{font-family:Anton,sans-serif;font-size:190px;line-height:.9;color:var(--amber)}
+.bigstat small{font-size:60px;color:var(--paper)}
+.quote{border-left:6px solid var(--amber);padding:6px 0 6px 34px;font:400 36px/1.4 Plex,monospace;margin-top:50px}
+.quote cite{display:block;font:400 20px/1.4 Plex,monospace;color:var(--grey);margin-top:14px;font-style:normal}
+.list{list-style:none;font-size:32px;line-height:1.45}
+.list li{padding:18px 0;border-top:2px solid var(--line)}
+.list li b{color:var(--amber);font-family:Plex,monospace;font-weight:500;margin-right:18px}
+/* trial */
+.trial{display:grid;grid-template-columns:330px 1fr 230px;row-gap:18px;column-gap:26px;align-items:center;margin-top:10px}
+.trial .lab{font-family:Anton,sans-serif;font-size:44px;text-transform:uppercase;line-height:1}
+.trial .lab small{display:block;font:400 20px/1.4 Plex,monospace;text-transform:none;color:var(--grey);margin-top:10px;letter-spacing:0}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.frames img,.frames .ph{width:100%;aspect-ratio:624/352;display:block;object-fit:cover}
+.ph{border:3px dashed var(--grey);display:flex!important;align-items:center;justify-content:center;font:500 18px/1.4 Plex,monospace;color:var(--grey);text-align:center;padding:10px}
+.trial .stamp{font-size:54px;justify-self:center}
+.verdict-row{display:flex;align-items:center;gap:40px;margin-top:26px}
+.verdict-row .stamp{font-size:76px}
+.diff{font:400 23px/1.5 Plex,monospace}
+.diff .from{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.diff .to{color:var(--green)}
+/* how */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:10px}
+.box{border:2px solid var(--line);background:var(--ink2);padding:26px 24px 60px;min-height:330px;position:relative}
+.box .n{font:500 20px/1.4 Plex,monospace;color:var(--amber)}
+.box h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:44px;margin:16px 0 12px;line-height:1}
+.box p{font-size:22px;line-height:1.45;color:var(--dim)}
+.box .who{position:absolute;bottom:20px;left:24px;font:400 17px/1 Plex,monospace;color:var(--grey)}
+.box:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:18px;height:3px;background:var(--amber)}
+.told{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:30px}
+.told div{border-top:4px solid var(--grey);padding-top:14px;font:400 21px/1.45 Plex,monospace;color:var(--paper)}
+.told div b{display:block;font:600 18px/1 Inter;letter-spacing:.12em;color:var(--grey);margin-bottom:10px;text-transform:uppercase}
+.told .t1{border-color:var(--amber)}.told .t3{border-color:var(--green)}
+/* pins */
+.pinwrap{position:relative;width:100%}
+.pinwrap img{width:100%;display:block}
+.pin{position:absolute;width:54px;height:54px;margin:-54px 0 0 -27px;background:var(--amber);color:var(--ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center}
+.pin span{transform:rotate(45deg);font:700 24px/1 Inter}
+/* why */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px;margin-top:10px}
+.why{border-top:3px solid var(--amber);padding-top:22px}
+.why h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:50px;line-height:1;margin-bottom:14px}
+.why p{font-size:26px;line-height:1.45;color:var(--dim)}
+.why p b{color:var(--paper);font-weight:600}
+.honest{margin-top:40px;font:400 22px/1.5 Plex,monospace;color:var(--grey)}
+.honest b{color:var(--paper);font-weight:500}
+/* report */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kpi{background:var(--ink2);border:2px solid var(--line);padding:30px 34px}
+.kpi .v{font-family:Anton,sans-serif;font-size:130px;line-height:.95}
+.kpi .v small{font-size:50px;color:var(--grey)}
+.kpi .k{font:600 22px/1.4 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-top:10px}
+.kpi .c{font:400 21px/1.4 Plex,monospace;color:var(--dim);margin-top:6px}
+.kpi.fix .v{color:var(--green)}.kpi.pla .v{color:var(--grey)}.kpi.eff .v{color:var(--amber)}
+.row2{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}
+.row2 .kpi .v{font-size:76px}
+/* dataset */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair figure{position:relative}
+.pair img{width:100%;display:block}
+.pair figcaption{position:absolute;left:14px;top:14px}
+.pair .stamp{font-size:34px;background:rgba(13,13,15,.75)}
+pre.code{background:var(--ink2);border:2px solid var(--line);padding:22px 26px;font:400 17px/1.5 Plex,monospace;color:var(--dim);white-space:pre-wrap;margin-top:24px}
+pre.code b{color:var(--amber);font-weight:500}
+/* users */
+.users{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.user{border:2px solid var(--line);background:var(--ink2);padding:44px 48px}
+.user .tag{font:500 22px/1 Plex,monospace;color:var(--amber);letter-spacing:.08em}
+.user h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:62px;line-height:1;margin:22px 0 24px}
+.user p{font-size:28px;line-height:1.5;color:var(--dim)}
+.user ul{list-style:none;margin-top:24px;font:400 22px/1.6 Plex,monospace;color:var(--paper)}
+.user li::before{content:"— ";color:var(--amber)}
+/* next */
+.next{list-style:none;counter-reset:n;font-size:34px;line-height:1.4}
+.next li{counter-increment:n;padding:22px 0;border-top:2px solid var(--line);display:grid;grid-template-columns:90px 1fr}
+.next li::before{content:counter(n,decimal-leading-zero);font:500 26px/1.6 Plex,monospace;color:var(--amber)}
+.next li span{color:var(--grey);font-size:26px;display:block;margin-top:4px}
+/* close */
+.close{display:grid;grid-template-columns:1fr 420px;gap:90px;align-items:center;height:100%}
+.close h1{font-size:150px}
+.close .url{font:500 30px/1.4 Plex,monospace;color:var(--amber);margin-top:40px;word-break:break-all}
+.close .qr{background:var(--paper);padding:24px}
+.close .qr img{width:100%;display:block}
+.nav{position:fixed;right:18px;bottom:14px;font:400 13px/1 Plex,monospace;color:#555;z-index:9}
+
+/* v3 additions */
+.est{display:flex;flex-direction:column;gap:6px;justify-self:stretch}
+.est .p{font-family:Anton,sans-serif;font-size:58px;line-height:1}
+.est .ci{font:400 18px/1.4 Plex,monospace;color:var(--grey)}
+.dots{display:flex;gap:8px;margin-top:4px}
+.dots i{width:18px;height:18px;border-radius:50%;display:block;background:var(--grey)}
+.dots i.b{background:var(--red)}.dots i.h{background:var(--green)}
+table.jha{width:100%;border-collapse:collapse;font-size:22px;margin-top:6px}
+table.jha th{font:600 16px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);text-align:left;padding:12px 14px;border-bottom:3px solid var(--amber)}
+table.jha td{padding:14px;border-bottom:2px solid var(--line);vertical-align:top;line-height:1.45;color:var(--dim)}
+table.jha td b{color:var(--paper);font-weight:600}
+table.jha td.num{font:500 22px/1.4 Plex,monospace;color:var(--paper);white-space:nowrap}
+.sweep{display:grid;grid-template-columns:260px repeat(3,1fr);gap:10px;font:500 22px/1.4 Plex,monospace;margin-top:10px}
+.sweep div{padding:18px 16px;background:var(--ink2);border:2px solid var(--line)}
+.sweep .hd{background:none;border:none;color:var(--grey);font-size:18px;letter-spacing:.1em;text-transform:uppercase}
+.sweep .rl{background:none;border:none;font-family:Anton,sans-serif;font-size:34px;text-transform:uppercase}
+.sweep .f{color:var(--red)}.sweep .ok{color:var(--green)}
+.todo{font:500 .5em/1.2 Plex,monospace;color:var(--amber);border:2px dashed var(--amber);padding:0 .3em;letter-spacing:0;text-transform:none;vertical-align:middle}</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 HOOK -->
+<section class="slide s-hook">
+  <div class="word">MURPHY<span class="cursor"></span></div>
+  <h1>Anything that<br>can go wrong,<br><em>will.</em></h1>
+  <p class="sub" style="font-size:34px;max-width:1150px">A counterfactual risk-analysis engine on a world model. Photograph a real place; <span>estimate how it fails, and prove which change prevents it.</span></p>
+  <div class="strip">
+    <img src="img/site_hazard_0.jpg" alt="">
+    <img src="img/site_hazard_3.jpg" alt="">
+  </div>
+  <div class="tape"></div>
+  <div class="foot"><span>Built on <b>PAN 2 / FastPAN2</b> (IFM) via Reactor</span><span>PAN 2 Build Day · SF · 13 Dec 2026</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="kicker">01 · The problem</div>
+  <h2>Hazard analysis is written<br>from <em>words</em>, not evidence.</h2>
+  <div class="cols">
+    <div>
+      <p class="lead">Before a job, a safety lead fills in a Job Hazard Analysis: hazards, controls, ranked by judgement. Nobody observes the failure, and nobody tests whether the chosen control changes the outcome.</p>
+      <div class="quote">World models exist so people and agents can “see what would happen before they act.”<cite>— IFM, on PAN 2 (ifm.ai/pan)</cite></div>
+    </div>
+    <div>
+      <div class="bigstat">389</div>
+      <p class="lead" style="font-size:28px">of the <b>1,034</b> U.S. private-construction workplace deaths in 2024 were falls, slips and trips.</p>
+      <p class="small" style="margin-top:18px">Source: U.S. Bureau of Labor Statistics, <i>The Economics Daily</i>, “National Safety Stand-Down highlights fall hazards in construction”, 5 May 2026 (CFOI 2024).</p>
+    </div>
+  </div>
+  <div class="tape"></div>
+  <div class="foot"><span>MURPHY</span><span>02</span></div>
+</section>
+
+<!-- 3 ONE PICTURE -->
+<section class="slide">
+  <div class="kicker">02 · The controlled counterfactual</div>
+  <h2 style="font-size:72px;margin-bottom:24px">Same photo. Same cause. <em>Same seeds.</em> One clause apart.</h2>
+  <div class="trial" style="grid-template-columns:300px 1fr 260px">
+    <div class="lab">Baseline<small>the unsecured aluminium ladder leaning against the loose wooden plank</small></div>
+    <div class="frames"><img src="img/trial_hazard_0.jpg" alt=""><img src="img/trial_hazard_2.jpg" alt=""><img src="img/trial_hazard_3.jpg" alt=""><img src="img/trial_hazard_5.jpg" alt=""></div>
+    <div class="est"><div class="p" style="color:var(--red)">2/2</div><div class="ci">P(failure) · 95% CI [0.34, 1.00]</div><div class="dots"><i class="b"></i><i class="b"></i></div></div>
+
+    <div class="lab" style="color:var(--grey)">Placebo<small>Stick a blue label on ladder</small></div>
+    <div class="frames"><img src="img/trial_placebo_0.jpg" alt=""><img src="img/trial_placebo_2.jpg" alt=""><img src="img/trial_placebo_3.jpg" alt=""><img src="img/trial_placebo_5.jpg" alt=""></div>
+    <div class="est"><div class="p" style="color:var(--grey)">2/2</div><div class="ci">P(failure) · 95% CI [0.34, 1.00]</div><div class="dots"><i class="b"></i><i class="b"></i></div></div>
+
+    <div class="lab" style="color:var(--green)">Control<small>Lash the ladder top to scaffold</small></div>
+    <div class="frames"><img src="img/trial_fix_0.jpg" alt=""><img src="img/trial_fix_2.jpg" alt=""><img src="img/trial_fix_3.jpg" alt=""><img src="img/trial_fix_5.jpg" alt=""></div>
+    <div class="est"><div class="p" style="color:var(--green)">1/2</div><div class="ci">P(failure) · 95% CI [0.10, 0.91]</div><div class="dots"><i class="b"></i><i class="h"></i></div></div>
+  </div>
+  <div class="verdict-row">
+    <span class="stamp st-amber">INCONCLUSIVE</span>
+    <div class="diff">effect = P(placebo) − P(control) = <b style="color:var(--amber)">+0.50 [-0.27, +0.91]</b><br><span class="from">the unsecured aluminium ladder leaning against the loose wooden plank</span> → <span class="to">the aluminium ladder lashed at its top to the bamboo scaffold poles with thick rope</span></div>
+  </div>
+  <div class="tape"></div>
+  <div class="foot"><span>Dots = one seed each, judged by a blind critic · frames at 0.2 / 2.2 / 3.2 / 4.9 s · simulation, not a certification</span><span>03</span></div>
+</section>
+
+<!-- 4 METHOD -->
+<section class="slide">
+  <div class="kicker">03 · Method</div>
+  <h2 style="font-size:80px">Propose, simulate, judge blind,<br><em>estimate with a control.</em></h2>
+  <div class="pipe">
+    <div class="box"><div class="n">01</div><h3>Hazards</h3><p>A planner reads the photo and writes three cause-only prompts: actor, violent trigger, named fragile fact. A lint rejects outcome words.</p><div class="who">claude-opus-5-5</div></div>
+    <div class="box"><div class="n">02</div><h3>Monte Carlo</h3><p>PAN 2 rolls each cause forward from the photo on K seeds (K=3 live, 5 bench). P(failure) with a Wilson 95% interval.</p><div class="who">reactor/fast-pan2</div></div>
+    <div class="box"><div class="n">03</div><h3>Blind critics</h3><p>Six frames only: no prompt, no caption, no arm. Failed / held / unclear with cited frames. Two models; Cohen's κ.</p><div class="who">sonnet-5-5 + opus-5-5</div></div>
+    <div class="box"><div class="n">04</div><h3>Controls</h3><p>One changed fact (elimination, engineering, administrative) and a placebo that changes only colour or label, on the same seeds.</p><div class="who">claude-opus-5-5</div></div>
+    <div class="box"><div class="n">05</div><h3>Stress</h3><p>Dose–response sweep of trigger intensity, then an adversarial search for new causes that defeat the control.</p><div class="who">→ JHA report</div></div>
+  </div>
+  <div class="told">
+    <div class="t1"><b>Told PAN 2 (cause only)</b>A strong gust of wind slams into the facade and shoves the unsecured aluminium ladder leaning against the loose wooden plank under the right windows. The camera stays where it is.</div>
+    <div class="t2"><b>PAN 2's own caption</b>A strong gust of wind strikes the facade. The loose wooden plank beneath the right windows shifts and topples outward. The aluminium ladder leaning against it is shoved sideways, loses its support point, and slides down the …</div>
+    <div class="t3"><b>Blind critic saw</b>The ladder leans upright against the wall in F1 and F2, then in F3 its top has slid sideways and down and it tilts, and by F4 it is lower and nearly out of frame at the bottom edge, and in F5 and F6 … (frames [3, 4, 5])</div>
+  </div>
+  <div class="tape"></div>
+  <div class="foot"><span>Verdict tiers: VERIFIED · INCONCLUSIVE · REFUTED, from the intervals, not from one clip</span><span>04</span></div>
+</section>
+
+<!-- 5 WHY PAN 2 -->
+<section class="slide">
+  <div class="kicker">04 · Why PAN 2 / FastPAN2</div>
+  <div class="cols" style="grid-template-columns:1fr 720px;gap:70px">
+    <div>
+      <h2 style="font-size:84px">Only a world model<br>can run <em>the control arm.</em></h2>
+      <div class="grid4">
+        <div class="why"><h3>The photo is frame 0</h3><p>PAN 2 starts from the actual place: layout, people, scaffold carry over. <b>Not a stock scene.</b></p></div>
+        <div class="why"><h3>Seeded counterfactuals</h3><p>Swap one clause, hold seed and frame fixed: <b>a paired comparison</b>, not a new video.</p></div>
+        <div class="why"><h3>Many futures</h3><p>Seeds are samples. Failure becomes <b>a probability with an interval</b>, not an anecdote.</p></div>
+        <div class="why"><h3>Fast enough to sample</h3><p>FastPAN2: <b>15–20 s per 5 s clip</b>, 3 in parallel in our tests. A full analysis is ~23 clips.</p></div>
+      </div>
+    </div>
+    <div class="pinwrap" style="margin-top:40px">
+      <img src="img/murphy_photo.jpg" alt="">
+      <div class="pin" style="left:73.0%;top:78.0%"><span>1</span></div><div class="pin" style="left:72.0%;top:57.0%"><span>2</span></div><div class="pin" style="left:42.0%;top:50.0%"><span>3</span></div>
+      <p class="small" style="margin-top:16px">Hazards proposed on this photo: <b style="color:var(--amber)">1</b> aluminium ladder. <b style="color:var(--amber)">2</b> wooden plank across the bamboo poles. <b style="color:var(--amber)">3</b> tall bamboo pole in the centre.</p>
+    </div>
+  </div>
+  <p class="honest"><b>Measured constraints:</b> soft verbs produce no event; violent verbs on a named fragile object do. Position and attachment controls render; attribute-only controls (a lid) are ignored. The camera drifts wider. The planner is constrained accordingly.</p>
+  <div class="tape"></div>
+  <div class="foot"><span>Timings from our de-risk runs, 13 Dec 2026</span><span>05</span></div>
+</section>
+
+<!-- 6 STRESS -->
+<section class="slide">
+  <div class="kicker">05 · Dose–response and adversarial robustness</div>
+  <h2 style="font-size:80px">Not “does it hold”.<br><em>Up to what, and against what.</em></h2>
+  <div class="sweep">
+    <div class="hd"></div><div class="hd">Light contact</div><div class="hd">Moderate</div><div class="hd">Severe</div>
+    <div class="rl">Baseline</div><div class=""><span class="todo">SW_B1</span></div><div class=""><span class="todo">SW_B2</span></div><div class=""><span class="todo">SW_B3</span></div>
+    <div class="rl" style="color:var(--green)">Control</div><div class=""><span class="todo">SW_F1</span></div><div class=""><span class="todo">SW_F2</span></div><div class=""><span class="todo">SW_F3</span></div>
+  </div>
+  <p class="lead" style="margin-top:34px;font-size:30px">Threshold: <b style="color:var(--amber)"><span class="todo">THRESHOLD</span></b></p>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:60px;margin-top:30px">
+    <div class="why"><h3>Adversarial search</h3><p>A planner looks for a <b>new cause</b> the control does not cover (escalate the force, or flank it), each tested on seeds.</p></div>
+    <div class="why"><h3>Robustness</h3><p><b style="font-size:40px;color:var(--amber)"><span class="todo">ADV_K</span> of <span class="todo">ADV_N</span></b> adversarial causes defeated by the control. <span class="todo">ADV_NOTE</span></p></div>
+  </div>
+  <div class="tape"></div>
+  <div class="foot"><span>Trigger intensity is written as the cause verb (brushes / kicks / slams), everything else byte-identical</span><span>06</span></div>
+</section>
+
+<!-- 7 JHA -->
+<section class="slide">
+  <div class="kicker">06 · Output · the document safety leads already file</div>
+  <h2 style="font-size:76px">A Job Hazard Analysis,<br><em>with measured effects.</em></h2>
+  <table class="jha">
+    <tr><th>#</th><th>Hazard (cause)</th><th>P(failure)</th><th>Sev.</th><th>Control · hierarchy</th><th>Effect vs placebo</th><th>Evidence</th></tr>
+    <tr><td class="num">1</td><td><b>aluminium ladder</b><br>the gust shoves the ladder&#x27;s top sideways</td><td class="num">2/2 [0.34, 1.00]</td><td class="num">3</td><td>Lash the ladder top to scaffold<br><span class="small">engineering</span></td><td class="num">+0.50 [-0.27, +0.91] INCONCLUSIVE</td><td class="num">2 clips</td></tr><tr><td class="num">2</td><td><b>wooden plank across the bamboo poles</b><br>the scaffold jolts under the plank</td><td class="num">2/2 [0.34, 1.00]</td><td class="num">3</td><td>—<br><span class="small"></span></td><td class="num">not tested</td><td class="num">2 clips</td></tr><tr><td class="num">3</td><td><b>tall bamboo pole in the centre</b><br>the gust slams the central bamboo pole</td><td class="num">0/2 [0.00, 0.66]</td><td class="num">2</td><td>—<br><span class="small"></span></td><td class="num">not tested</td><td class="num">2 clips</td></tr>
+  </table>
+  <p class="small" style="margin-top:20px">Format follows OSHA 3071 (Job Hazard Analysis): task steps, hazards, controls by hierarchy. Every row links its clips. Limits section on every report: simulated, critic-labelled, not a certification; a human decides. Export: HTML + PDF.</p>
+  <div class="tape"></div>
+  <div class="foot"><span>User: the site, warehouse or lab lead, from a phone photo before the shift</span><span>07</span></div>
+</section>
+
+<!-- 8 REPORT -->
+<section class="slide">
+  <div class="kicker">07 · The Murphy Report · benchmark and honesty layer</div>
+  <h2 style="font-size:76px"><span class="todo">SCENES</span> real scenes. <span class="todo">CLIPS</span> clips. <em>Every number has an n.</em></h2>
+  <div class="kpis">
+    <div class="kpi fix"><div class="v"><span class="todo">FIX_K</span><small>/<span class="todo">FIX_N</span></small></div><div class="k">Control averted the failure</div><div class="c"><span class="todo">FIX_PCT</span>%</div></div>
+    <div class="kpi pla"><div class="v"><span class="todo">PLA_K</span><small>/<span class="todo">PLA_N</span></small></div><div class="k">Placebo “averted” it</div><div class="c"><span class="todo">PLA_PCT</span>% · the noise floor</div></div>
+    <div class="kpi eff"><div class="v">+<span class="todo">EFFECT_PP</span><small> pp</small></div><div class="k">Effect of the control</div><div class="c">control minus placebo</div></div>
+  </div>
+  <div class="row2">
+    <div class="kpi"><div class="v"><span class="todo">BREAK_K</span><small>/<span class="todo">BREAK_N</span></small></div><div class="k">Hazards that failed</div></div>
+    <div class="kpi"><div class="v"><span class="todo">VERIFIED_K</span><small>/<span class="todo">VERIFIED_N</span></small></div><div class="k">Controls verified</div></div>
+    <div class="kpi"><div class="v"><span class="todo">KAPPA</span></div><div class="k">Critic agreement</div><div class="c"><span class="todo">AGREE_NOTE</span></div></div>
+    <div class="kpi"><div class="v"><span class="todo">CAPDIS_PCT</span><small>%</small></div><div class="k">PAN 2 caption ≠ video</div></div>
+  </div>
+  <p class="small" style="margin-top:22px"><span class="todo">REPORT_NOTE</span></p>
+  <div class="tape"></div>
+  <div class="foot"><span>Live at https://fishing-watching-performer-biotechnology.trycloudflare.com/report · frozen <span class="todo">GENERATED</span></span><span>08</span></div>
+</section>
+
+<!-- 9 DATASET -->
+<section class="slide">
+  <div class="kicker">08 · Murphy Pairs · the tool path</div>
+  <div class="cols" style="grid-template-columns:1fr 860px;gap:70px">
+    <div>
+      <h2 style="font-size:78px">Every analysis is a<br><em>labelled</em> training set.</h2>
+      <p class="lead" style="font-size:28px">The event's own example: “a generator of success and failure clips for training agents.” Minimal pairs: same frame, same seeds, one clause apart, blind-labelled. For robotics and agent-learning teams: failure prediction, reward models, VLM safety evals.</p>
+      <pre class="code">{"scene": "site_03", "domain": "construction",
+ "diff": {"from": <b>"a loose board on the edge"</b>,
+          "to":   <b>"a board tied with thick rope"</b>},
+ "tier": "verified",
+ "arms": {"baseline": [<b>failure</b>, failure, failure],
+          "placebo":  [failure, failure, failure],
+          "control":  [<b>success</b>, success, success]},
+ "seeds": [1000, 1001, 1002]}</pre>
+      <p class="small" style="margin-top:18px"><span class="todo">PAIRS_N</span> pairs · pairs.jsonl + clips + dataset card · https://fishing-watching-performer-biotechnology.trycloudflare.com/dataset</p>
+    </div>
+    <div>
+      <div class="pair" style="margin-top:60px">
+        <figure><img src="img/site_hazard_4.jpg" alt=""><figcaption><span class="stamp st-red">failure</span></figcaption></figure>
+        <figure><img src="img/site_fix_4.jpg" alt=""><figcaption><span class="stamp st-green">success</span></figcaption></figure>
+        <figure><img src="img/dom1.jpg" alt=""><figcaption><span class="stamp st-red">failure</span></figcaption></figure>
+        <figure><img src="img/dom2.jpg" alt=""><figcaption><span class="stamp st-green">success</span></figcaption></figure>
+      </div>
+      <p class="small" style="margin-top:18px">Limits: simulated, critic-labelled. The card says so.</p>
+    </div>
+  </div>
+  <div class="tape"></div>
+  <div class="foot"><span>Application and tool from one loop</span><span>09</span></div>
+</section>
+
+<!-- 10 NEXT + CLOSE -->
+<section class="slide">
+  <div class="close" style="grid-template-columns:1fr 380px">
+    <div>
+      <div class="kicker">Hatem · built with a fleet of Claude agents</div>
+      <h1 style="font-size:120px">See the failure<br><em>before it happens.</em></h1>
+      <ol class="next" style="margin-top:40px;font-size:28px">
+        <li><div>Chained rollouts<span>Does the control still hold one clip later?</span></div></li>
+        <li><div>Train on Murphy Pairs<span>Failure predictor and reward model; we ship the data today.</span></div></li>
+        <li><div>Robot task rehearsal<span>The robot's planned action as the cause, before the arm moves.</span></div></li>
+      </ol>
+      <div class="url" style="margin-top:26px">https://fishing-watching-performer-biotechnology.trycloudflare.com</div>
+    </div>
+    <div><div class="qr"><img src="img/qr.png" alt="QR"></div><p class="small" style="margin-top:16px">PAN 2 / FastPAN2 (IFM) via Reactor · Claude agents · simulation, not a certification</p></div>
+  </div>
+  <div class="tape"></div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+<script>
+(function(){
+  const S=[...document.querySelectorAll('.slide')];let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>{s.style.transform=`translate(-50%,-50%) scale(${k})`;s.style.transformOrigin='center';s.style.left='50%';s.style.top='50%'})}
+  function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('nav').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){i=Math.min(S.length-1,i+1);show()}if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){i=Math.max(0,i-1);show()}if(e.key==='Home'){i=0;show()}if(e.key==='End'){i=S.length-1;show()}if(e.key==='f')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
+  addEventListener('click',e=>{i=e.clientX>innerWidth/2?Math.min(S.length-1,i+1):Math.max(0,i-1);show()});
+  addEventListener('resize',fit);fit();show();
+})();
+</script>
+</body>
+</html>

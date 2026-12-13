@@ -1,0 +1,9 @@
+{
+  "_how": "copy to story/numbers.json, keep only keys you have; values override metrics/run. Then: venv/bin/python -I story/fill.py --metrics --run <HERO_ID>",
+  "SW_B1": "1/1 failed", "SW_B2": "1/1 failed", "SW_B3": "1/1 failed",
+  "SW_F1": "0/1 held",   "SW_F2": "0/1 held",   "SW_F3": "1/1 failed",
+  "THRESHOLD": "control holds up to moderate contact, fails at severe",
+  "ADV_K": "1", "ADV_N": "2", "ADV_NOTE": "Escalated force beat it; a flanking cause did not.",
+  "KAPPA": "κ 0.71", "AGREE_NOTE": "Cohen's κ, two blind critics",
+  "PAIRS_N": "24", "TEAM": "Hatem · built with a fleet of Claude agents"
+}

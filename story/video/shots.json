@@ -1,0 +1,13 @@
+[
+ {"card": "ANYTHING THAT\nCAN GO WRONG,\nWILL.", "sub": "Murphy: counterfactual risk analysis on a world model", "seconds": 4, "caption": ""},
+ {"url": "/m/", "seconds": 4, "caption": "Photograph a real place."},
+ {"url": "/stage/?run={RUN}&at=hazards", "seconds": 7, "caption": "Three hazards. PAN 2 is told the cause, never the outcome."},
+ {"url": "/stage/?run={RUN}&at=seeds", "seconds": 10, "caption": "Each one simulated on several seeds. A blind critic judges every clip."},
+ {"url": "/stage/?run={RUN}&at=cf", "seconds": 14, "caption": "Same photo, same seeds. Placebo vs control: one clause apart."},
+ {"url": "/stage/?run={RUN}&at=dose", "seconds": 7, "caption": "Dose-response: how hard does the hit have to be?"},
+ {"url": "/stage/?run={RUN}&at=robust", "seconds": 6, "caption": "An adversary searches for causes that defeat the fix."},
+ {"url": "/stage/?run={RUN}&at=jha", "seconds": 6, "caption": "Output: a Job Hazard Analysis with measured effects."},
+ {"url": "/report/", "seconds": 8, "scroll": 60, "caption": "Benchmark on real scenes. Every number has an n."},
+ {"url": "/dataset/", "seconds": 5, "scroll": 80, "caption": "Every run exports labelled failure/success pairs."},
+ {"card": "MURPHY", "sub": "See the failure before it happens. Built on PAN 2 (IFM) + Reactor.", "seconds": 5, "caption": ""}
+]
