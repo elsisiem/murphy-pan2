@@ -73,15 +73,26 @@ def normalize_real(run, src_path, root):
         return rec if "hazard" in rec["arms"] else None
 
     covered = set()
+    est = run.get("estimates") or {}
     for t in run.get("trials") or []:
-        r = mkrec(t["attack_id"], t["arms"], t)
+        aid = t.get("attack_id") or t.get("hazard_id")
+        ta = t["arms"]
+        if isinstance(ta.get("baseline"), list):  # K-seed schema: first seed per arm forms the displayed pair
+            role = t.get("role", "fix")
+            ta = {k: (v[0] if v else None) for k, v in {"hazard": ta.get("baseline", []), "fix": ta.get(role, []), "placebo": ta.get("placebo", [])}.items()}
+            ta = {k: v for k, v in ta.items() if v}
+        r = mkrec(aid, ta, t)
         if r:
-            out.append(r); covered.add(t["attack_id"])
+            r["estimates"] = {k: {x: v.get(x) for x in ("k", "n", "p", "lo", "hi")} for k, v in (est.get(aid) or {}).items() if isinstance(v, dict) and k in ("baseline", "placebo", t.get("role", "fix"))}
+            r["effect"] = t.get("effect")
+        if r:
+            out.append(r); covered.add(aid)
     for n, a in arms.items():
-        if a.get("role") == "hazard" and not a.get("superseded") and a.get("attack_id") not in covered and a.get("verdict"):
-            r = mkrec(a["attack_id"], {"hazard": n}, None)
+        aid = a.get("attack_id") or a.get("hazard_id")
+        if a.get("role") in ("hazard", "baseline") and not a.get("superseded") and aid not in covered and a.get("verdict"):
+            r = mkrec(aid, {"hazard": n}, None)
             if r:
-                out.append(r); covered.add(a["attack_id"])
+                out.append(r); covered.add(aid)
     return out
 
 
@@ -164,11 +175,99 @@ def compute_tier(arms):
     return "verified" if g("placebo") == "failure" and g("reseed") in ("success", None) and g("fix") == "success" else "inconclusive"
 
 
+Z = 1.96
+
+
+def wilson(k, n, z=Z):
+    if not n:
+        return None, None, None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return p, max(0.0, c - h), min(1.0, c + h)
+
+
+def newcombe(k1, n1, k2, n2):
+    """CI for p1 - p2 (Newcombe hybrid score)."""
+    if not n1 or not n2:
+        return None, None, None
+    p1, l1, u1 = wilson(k1, n1); p2, l2, u2 = wilson(k2, n2)
+    d = p1 - p2
+    return d, d - ((p1 - l1) ** 2 + (u2 - p2) ** 2) ** 0.5, d + ((u1 - p1) ** 2 + (p2 - l2) ** 2) ** 0.5
+
+
+def _est(k, n):
+    p, lo, hi = wilson(k, n)
+    r = lambda x: None if x is None else round(x, 3)
+    return {"k": k, "n": n, "p": r(p), "lo": r(lo), "hi": r(hi)}
+
+
+def rigor(runs):
+    """Aggregate the Monte Carlo layer from raw run dicts: K-seed estimates, effect, dose-response, robustness, critic kappa."""
+    out = {"runs": 0, "K": [], "rows": [], "dose": {}, "robustness": {"defeated": 0, "n": 0}}
+    tot = {r: [0, 0] for r in ("baseline", "placebo", "fix")}
+    pairs, pairs_d = [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from agents.critic import cohen_kappa
+    except Exception:
+        cohen_kappa = None
+    for run in runs:
+        est = run.get("estimates") or {}
+        eff = run.get("effects") or {}
+        if not est and not eff:
+            continue
+        out["runs"] += 1
+        if run.get("K"):
+            out["K"].append(run["K"])
+        for key, e in eff.items():
+            hid = e.get("hazard_id")
+            b = (est.get(hid) or {}).get("baseline") or {}
+            pl = (est.get(hid) or {}).get("placebo") or {}
+            fx = (est.get(hid) or {}).get(e.get("fix_role", "fix")) or {}
+            if not (pl.get("n") and fx.get("n")):
+                continue
+            d, lo, hi = newcombe(pl["k"], pl["n"], fx["k"], fx["n"])
+            out["rows"].append({"run": run.get("id"), "hazard": hid, "baseline": _est(b.get("k", 0), b.get("n", 0)) if b.get("n") else None,
+                                "placebo": _est(pl["k"], pl["n"]), "fix": _est(fx["k"], fx["n"]),
+                                "effect": None if d is None else [round(d, 3), round(lo, 3), round(hi, 3)], "tier": e.get("tier")})
+            for r, x in (("baseline", b), ("placebo", pl), ("fix", fx)):
+                tot[r][0] += x.get("k", 0) or 0; tot[r][1] += x.get("n", 0) or 0
+        dz = run.get("dose")
+        if dz:
+            for l in dz.get("levels", []):
+                for side in ("baseline", "fix"):
+                    x = l.get(side) or {}
+                    if x.get("n"):
+                        k, n = x["k"], x["n"]
+                    elif x.get("p") is not None:
+                        k, n = int(x["p"] >= 0.5), 1
+                    else:
+                        continue
+                    c = out["dose"].setdefault(l["level"], {}).setdefault(side, [0, 0])
+                    c[0] += k; c[1] += n
+        rb = run.get("robustness")
+        if rb:
+            out["robustness"]["defeated"] += rb.get("defeated", 0); out["robustness"]["n"] += rb.get("n", 0)
+        for a in (run.get("arms") or {}).values():
+            cs = a.get("critics") or {}
+            if "A" in cs and "B" in cs:
+                pairs.append((cs["A"], cs["B"]))
+    out["estimates"] = {r: _est(*v) for r, v in tot.items()}
+    pk, pn = tot["placebo"]; fk, fn = tot["fix"]
+    d, lo, hi = newcombe(pk, pn, fk, fn)
+    out["effect"] = None if d is None else {"effect": round(d, 3), "lo": round(lo, 3), "hi": round(hi, 3)}
+    out["kappa"] = cohen_kappa(pairs) if cohen_kappa and pairs else None
+    out["kappa_decided"] = cohen_kappa(pairs, drop_unclear=True) if cohen_kappa and pairs else None
+    return out
+
+
 def pct(a, n):
     return None if not n else round(100.0 * a / n, 1)
 
 
-def metrics(recs):
+def metrics(recs, raw=()):
     def lab(r, a):
         return r["arms"].get(a, {}).get("label")
     m = {"generated": time.strftime("%Y-%m-%d %H:%M:%S"), "scenes": len({r["scene"] for r in recs}), "hazards": len(recs)}
@@ -222,6 +321,7 @@ def metrics(recs):
                   "placebo": [sum(lab(r, "placebo") == "success" for r in p2), len(p2)],
                   "verified": [sum(r.get("tier") == "verified" for r in br), len([r for r in br if r.get("tier")])]}
     m["by_domain"] = dom
+    m["rigor"] = rigor(raw)
     return m
 
 
@@ -232,11 +332,12 @@ def main():
     a = ap.parse_args()
     root = Path(a.root)
     files = sorted(glob.glob(str(root / "runs/*/run.json")) + glob.glob(str(root / "bench/results/*.json")) + a.extra)
-    recs, seen = [], set()
+    recs, seen, raw = [], set(), []
     for f in files:
         d = jload(f)
         if not isinstance(d, dict):
             continue
+        raw.append(d)
         for r in normalize(d, f, root):
             k = (r["scene"], r["hazard_id"], r["run"])
             if k in seen:
@@ -277,7 +378,7 @@ def main():
             jl.write(json.dumps(rec) + "\n")
             pub.append(rec)
     (web / "pairs.json").write_text(json.dumps(pub))
-    m = metrics(recs)
+    m = metrics(recs, raw)
     (root / "web" / "report").mkdir(parents=True, exist_ok=True)
     (root / "web" / "report" / "metrics.json").write_text(json.dumps(m))
     # pairs for the report grid: same file via /dataset/pairs.json; also copy for standalone
@@ -299,11 +400,24 @@ def main():
     print(f"exported {len(recs)} hazards, {m['clips']} clips, {m['scenes']} scenes -> {ds}")
 
 
+def rig_text(m):
+    r = m.get("rigor") or {}
+    if not r.get("runs"):
+        return "Multi-seed estimates: no runs with K-seed data yet."
+    e = r["estimates"]; fmt = lambda x: "n/a" if not x or x["p"] is None else f'{x["p"]:.2f} [{x["lo"]:.2f}, {x["hi"]:.2f}] ({x["k"]}/{x["n"]})'
+    kp = r.get("kappa") or {}
+    ef = r.get("effect")
+    return (f"Multi-seed (K seeds per arm, Wilson 95% intervals), {r['runs']} runs: P(failure | baseline) {fmt(e['baseline'])}; "
+            f"P(failure | placebo) {fmt(e['placebo'])}; P(failure | fix) {fmt(e['fix'])}; "
+            + (f"effect {ef['effect']:+.2f} [{ef['lo']:+.2f}, {ef['hi']:+.2f}]; " if ef else "")
+            + f"critic A/B Cohen's kappa {kp.get('kappa', 'n/a')} (n={kp.get('n', 0)}).")
+
+
 def write_card(p, m):
     f = lambda x: "n/a" if not x or x["pct"] is None else f'{x["k"]}/{x["n"]} ({x["pct"]}%)'
     p.write_text(f"""# Murphy Pairs
 
-Minimal counterfactual video pairs built from real photographs with PAN 2 (Reactor).
+Minimal counterfactual video pairs built from real photographs with PAN 2 (Reactor), for physical failure analysis.
 
 ## What it is
 One record per hazard. Each record holds four short clips of the same photo, from the same
@@ -325,6 +439,7 @@ verified / inconclusive / broken.
 {m['scenes']} scenes, {m['hazards']} hazards, {m['clips']} clips. Break rate {f(m['break'])};
 fix averted {f(m['fix_averted'])}; placebo averted {f(m['placebo_averted'])};
 verified {f(m['verified'])}; critic A/B agreement {f(m['critic_agree'])}.
+{rig_text(m)}
 
 ## Intended use
 Failure prediction, reward models for physical outcomes, and testing whether a vision-language

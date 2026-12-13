@@ -1,4 +1,4 @@
-"""Share clip: three trial rows (NOTHING CHANGED / PLACEBO / FIX) synced, labels, tier stamp, end card.
+"""Share clip: three trial rows (BASELINE / PLACEBO / CONTROL) synced, with P(failure) estimates, per-clip verdicts, tier label, end card.
 Usage: python share/make_share.py <run_id> [--hazard a1] [--root DIR]
        python share/make_share.py --clips hazard.mp4 placebo.mp4 fix.mp4 [--tier verified] [--labels broke broke held] [--out DIR] [--name x]
 Writes runs/<id>/share.mp4 (1080x1350) and share_wide.mp4 (1920x1080).  Importable: make_share(run_id, root)."""
@@ -25,7 +25,7 @@ def read_frames(path):
     cap.release(); return fr
 
 
-def stamp(img, text, color, cx, cy, size, angle=6):
+def stamp(img, text, color, cx, cy, size, angle=0):
     font = F(FB, size); d = ImageDraw.Draw(img)
     w = d.textlength(text, font=font); h = size
     pad = size // 5
@@ -40,11 +40,15 @@ def fit(frame, w, h):
     return cv2.resize(frame, (w, h), interpolation=cv2.INTER_AREA)
 
 
-def render(clips, labels, tier, out, size, scene_name=""):
+def render(clips, labels, tier, out, size, scene_name="", est=None):
     frs = [read_frames(c) for c in clips]
     n = max(len(f) for f in frs); hold = int(1.6 * FPS); endn = int(2.6 * FPS)
-    names = ["NOTHING CHANGED", "PLACEBO", "FIX"]
-    subs = ["", "an irrelevant change", "the one real change"]
+    names = ["BASELINE", "PLACEBO", "CONTROL"]
+    def pe(x):
+        return "" if not x or not x.get("n") else f"P(fail) {x['k']}/{x['n']} = {x['p']:.2f}  [{x['lo']:.2f}, {x['hi']:.2f}]"
+    est = est or {}
+    subs = [pe(est.get("baseline")) or "original photo", (pe(est.get("placebo")) + " · " if est.get("placebo") else "") + "irrelevant change",
+            (pe(est.get("fix")) + " · " if est.get("fix") else "") + "one changed clause"]
     W, H = size
     vert = H > W
     if vert:
@@ -59,15 +63,17 @@ def render(clips, labels, tier, out, size, scene_name=""):
     for x in range(-H, W, 28):  # hazard tape divider
         bd.polygon([(x, hh - 8), (x + 14, hh - 8), (x + 14 + 6, hh - 2), (x + 6, hh - 2)], fill=AMBER)
     bd.text((24, 22), "MURPHY", font=F(FB, 78), fill=AMBER)
-    bd.text((24 + bd.textlength("MURPHY ", font=F(FB, 78)) + 6, 44), "same photo · same seed · one changed fact", font=F(FM, 20 if vert else 24), fill=GREY)
-    bd.text((24, 108), "SIMULATION  ·  PAN 2 · REACTOR", font=F(FM, 18), fill=GREY)
+    bd.text((24 + bd.textlength("MURPHY ", font=F(FB, 78)) + 6, 44), "counterfactual risk analysis", font=F(FM, 20 if vert else 24), fill=GREY)
+    bd.text((24, 108), "SAME PHOTO · SAME SEED · ONE CHANGED CLAUSE  ·  SIMULATED, PAN 2", font=F(FM, 18), fill=GREY)
     for i, (x, y, bw, bh) in enumerate(boxes):
         if vert:
             tx = 24; ty = y + 8
             bd.text((tx, ty), names[i], font=F(FB, 40), fill=PAPER if i != 1 else GREY)
-            bd.text((tx, ty + 50), subs[i], font=F(FM, 18), fill=GREY)
+            for j, part in enumerate(subs[i].split(" · ")):
+                bd.text((tx, ty + 50 + 22 * j), part, font=F(FM, 15), fill=GREY)
         else:
-            bd.text((x, y - 56), names[i], font=F(FB, 46), fill=PAPER if i != 1 else GREY)
+            bd.text((x, y - 84), names[i], font=F(FB, 46), fill=PAPER if i != 1 else GREY)
+            bd.text((x, y - 30), subs[i], font=F(FM, 16), fill=GREY)
     total = n + hold + endn
     for t in range(total):
         img = base.copy()
@@ -81,16 +87,16 @@ def render(clips, labels, tier, out, size, scene_name=""):
                     cx = (24 + 330 // 2 + 20) if vert else x + bw // 2
                     cy = (y + bh // 2 + 60) if vert else y + bh // 2
                     if vert: cx = 24 + 150; cy = y + bh - 62
-                    stamp(img, "BROKE" if labels[i] == "broke" else labels[i].upper(), LABC[labels[i]], cx if vert else x + bw // 2, cy, sz)
+                    stamp(img, labels[i].upper(), LABC[labels[i]], cx if vert else x + bw // 2, cy, sz)
             if tier and t >= n + 6:
-                stamp(img, tier.upper(), TIERC.get(tier, AMBER), W - 190 if vert else W // 2, 70 if vert else H - 90, 62 if vert else 90, angle=6)
+                stamp(img, tier.upper(), TIERC.get(tier, AMBER), W - 190 if vert else W // 2, 70 if vert else H - 90, 62 if vert else 90)
         else:
             d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=INK)
             e = t - n - hold; a = min(1, e / 10)
             c = lambda col: tuple(int(v * a) for v in col)
             d.text((W // 2, H // 2 - 80), "MURPHY", font=F(FB, 160), fill=c(AMBER), anchor="mm")
             d.text((W // 2, H // 2 + 40), "built on PAN 2 · Reactor", font=F(FM, 34), fill=c(PAPER), anchor="mm")
-            d.text((W // 2, H // 2 + 110), "Watch it go wrong before it does.", font=F(FM, 24), fill=c(GREY), anchor="mm")
+            d.text((W // 2, H // 2 + 110), "Counterfactual risk analysis on a world model.", font=F(FM, 24), fill=c(GREY), anchor="mm")
             if (e // 12) % 2 == 0: d.rectangle([W // 2 + 190, H // 2 - 40, W // 2 + 215, H // 2 - 8], fill=c(AMBER)) if False else None
         w.send(np.asarray(img))
     w.close()
@@ -114,8 +120,10 @@ def make_share(run_id, root=None, hazard=None):
     r = recs[0]
     clips = [r["arms"][a]["_vid"] for a in ("hazard", "placebo", "fix")]
     labels = [{"failure": "broke", "success": "held"}.get(r["arms"][a]["label"], "unclear") for a in ("hazard", "placebo", "fix")]
-    render(clips, labels, r.get("tier"), rd / "share.mp4", (1080, 1350))
-    render(clips, labels, r.get("tier"), rd / "share_wide.mp4", (1920, 1080))
+    est = r.get("estimates") or {}
+    est = {"baseline": est.get("baseline"), "placebo": est.get("placebo"), "fix": est.get("fix") or est.get("userfix")}
+    render(clips, labels, r.get("tier"), rd / "share.mp4", (1080, 1350), est=est)
+    render(clips, labels, r.get("tier"), rd / "share_wide.mp4", (1920, 1080), est=est)
     return rd / "share.mp4"
 
 

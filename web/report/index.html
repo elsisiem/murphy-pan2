@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Murphy Report</title>
+<title>Murphy Benchmark Report</title>
 <link rel="stylesheet" href="/shared/tokens.css" onerror="this.remove()">
 <style>
 :root{--ink:#0D0D0F;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F;--line:#26262b}
@@ -25,22 +25,29 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 10p
 .cell span{position:absolute;left:0;bottom:0;font:700 10px "IBM Plex Mono",monospace;padding:1px 4px;background:var(--ink);color:var(--grey)}
 .cell.failure{outline:2px solid var(--red);outline-offset:-2px}.cell.success{outline:2px solid var(--green);outline-offset:-2px}.cell.unclear{outline:2px solid var(--grey);outline-offset:-2px}
 .pair .t{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--grey)}
-.stamp{display:inline-block;transform:rotate(-4deg);border:2px solid;padding:0 6px;font-weight:800;font-size:13px;letter-spacing:.06em}
+.stamp{display:inline-block;border:2px solid;padding:0 6px;font-weight:800;font-size:13px;letter-spacing:.06em}
 .verified{color:var(--green)}.inconclusive{color:var(--amber)}.broken{color:var(--red)}
 footer{padding:40px 28px;color:var(--grey);text-align:center}a{color:var(--amber)}
 @media(max-width:800px){.hero{grid-template-columns:1fr}h1{font-size:44px}}
 </style></head><body>
-<header><div class="mono" style="color:var(--grey)">PAN 2 · REACTOR · SIMULATION — NOT A SAFETY CERTIFICATION</div>
-<h1 class="cond">The Murphy <b>Report</b><span class="cursor"></span></h1>
+<header><div class="mono" style="color:var(--grey)">COUNTERFACTUAL RISK ANALYSIS · PAN 2 WORLD MODEL · SIMULATION, NOT A SAFETY CERTIFICATION</div>
+<h1 class="cond">Murphy <b>Benchmark</b> Report</h1>
 <div class="sub" id="sub">loading…</div><div class="tape"></div></header>
 <main>
 <section class="hero">
- <div class="big fix"><div class="n cond" id="fixn">–</div><div class="l">Fix averted the failure (same seed, same photo, one changed fact)</div></div>
- <div class="big plc"><div class="n cond" id="plcn">–</div><div class="l">Placebo averted it (an irrelevant change: colour, label)</div></div>
- <div class="big eff"><div class="n cond" id="effn">–</div><div class="l">Effect: fix minus placebo, percentage points</div></div>
+ <div class="big fix"><div class="n cond" id="fixn">–</div><div class="l">Failures averted by the fix (same seed, same photo, one changed clause)</div></div>
+ <div class="big plc"><div class="n cond" id="plcn">–</div><div class="l">Failures averted by the placebo (an irrelevant change: colour, label)</div></div>
+ <div class="big eff"><div class="n cond" id="effn">–</div><div class="l">Effect: fix minus placebo, percentage points (single-seed pairs)</div></div>
 </section>
 <div class="honest mono" id="honest"></div>
 <section class="grid4" id="small"></section>
+<h2 class="cond">Multi-seed estimates (Monte Carlo over K seeds)</h2>
+<div class="mono" style="color:var(--grey);font-size:12px;margin-bottom:10px" id="rignote"></div>
+<section class="grid4" id="rig"></section>
+<table><thead><tr><th>Run / hazard</th><th>P(fail) baseline</th><th>P(fail) placebo</th><th>P(fail) fix</th><th>Effect [95% CI]</th><th>Tier</th></tr></thead><tbody id="rigrows"></tbody></table>
+<h2 class="cond">Dose–response</h2><div class="mono" style="color:var(--grey);font-size:12px">Failures / clips by contact intensity, pooled over runs with a sweep (light and severe are single-seed).</div>
+<table><thead><tr><th>Intensity</th><th>Baseline</th><th>With fix</th></tr></thead><tbody id="dose"></tbody></table>
+<h2 class="cond">Adversarial robustness and critic reliability</h2><section class="grid4" id="rob"></section>
 <h2 class="cond">Batch A vs B (playbook lift)</h2><div id="batch" class="grid4"></div>
 <h2 class="cond">By domain</h2>
 <table><thead><tr><th>Domain</th><th>Scenes</th><th>Broke</th><th>Fix averted</th><th>Placebo averted</th><th>Verified</th></tr></thead><tbody id="dom"></tbody></table>
@@ -61,13 +68,26 @@ function render(m){
  $('effn').textContent=m.effect_pp==null?'–':(m.effect_pp>0?'+':'')+m.effect_pp+' pp';
  let h='Fix averted '+(m.fix_averted.k||0)+' of '+m.fix_averted.n+' · Placebo averted '+(m.placebo_averted.k||0)+' of '+m.placebo_averted.n+' · effect '+(m.effect_pp==null?'n/a':(m.effect_pp>0?'+':'')+m.effect_pp+' pp')+'. ';
  if(m.effect_pp!=null&&m.placebo_averted.pct>=40)h+='The placebo "works" often. That is a finding: part of what looks like a fix is noise or caption leakage. ';
- else h+='Numbers are whatever the benchmark produced. Counts are shown so you can judge the sample. ';
+ else h+='Counts are shown so the sample size is visible. ';
  $('honest').textContent=h;
  const S=[['Break rate',m.break,'hazards that broke'],['Verified rate',m.verified,'of broken hazards, tier VERIFIED'],['Robust rate',m.robust,'fix also held on a new seed'],['Caption–video disagreement',m.caption_disagree,'PAN 2 caption vs. what the frames show'],['Critic A/B agreement',m.critic_agree,'Sonnet vs Opus, same clip']];
  $('small').innerHTML=S.map(([l,x,d])=>`<div class="sm"><div class="l">${l}</div><div class="n cond">${f(x)}</div><div class="k">${x.k} of ${x.n} · ${d}</div></div>`).join('');
  $('batch').innerHTML=['A','B'].map(b=>{const x=m.batch[b];return `<div class="sm"><div class="l">Batch ${b} ${b=='A'?'(no playbook)':'(with playbook)'} break rate</div><div class="n cond">${f(x)}</div><div class="k">${x.k} of ${x.n} hazards</div></div>`}).join('');
  const c=(a)=>a[1]?`${a[0]}/${a[1]}`:'–';
  $('dom').innerHTML=Object.entries(m.by_domain).map(([d,x])=>`<tr><td>${d}</td><td>${x.scenes}</td><td>${c(x.broke)}</td><td>${c(x.fix)}</td><td>${c(x.placebo)}</td><td>${c(x.verified)}</td></tr>`).join('');
+}
+const W=x=>!x||x.p==null?'n/a':`${(x.p*100).toFixed(0)}% [${(x.lo*100).toFixed(0)}, ${(x.hi*100).toFixed(0)}] <span style="color:var(--grey)">${x.k}/${x.n}</span>`;
+function rigor(r){
+ if(!r||!r.runs){$('rignote').textContent='No K-seed runs recorded yet.';return}
+ $('rignote').textContent=`${r.runs} runs with K = ${[...new Set(r.K)].join(', ')} seeds per arm. Intervals are Wilson 95%; effect interval is Newcombe 95%. Wide intervals reflect small K.`;
+ const e=r.estimates,ef=r.effect,k=r.kappa;
+ const T=(l,v,s)=>`<div class="sm"><div class="l">${l}</div><div class="n cond" style="font-size:28px">${v}</div><div class="k">${s||''}</div></div>`;
+ $('rig').innerHTML=T('P(failure | baseline)',W(e.baseline))+T('P(failure | placebo)',W(e.placebo))+T('P(failure | fix)',W(e.fix))+T('Effect = placebo − fix',ef?`${ef.effect>0?'+':''}${(ef.effect*100).toFixed(0)} pp [${(ef.lo*100).toFixed(0)}, ${(ef.hi*100).toFixed(0)}]`:'n/a','pooled over hazards');
+ $('rigrows').innerHTML=r.rows.map(x=>`<tr><td>${x.run} / ${x.hazard}</td><td>${W(x.baseline)}</td><td>${W(x.placebo)}</td><td>${W(x.fix)}</td><td>${x.effect?`${x.effect[0]>0?'+':''}${(x.effect[0]*100).toFixed(0)} pp [${(x.effect[1]*100).toFixed(0)}, ${(x.effect[2]*100).toFixed(0)}]`:'n/a'}</td><td>${x.tier?`<span class="stamp cond ${x.tier}">${x.tier}</span>`:''}</td></tr>`).join('');
+ const lv=['light','moderate','severe'],c=o=>o?`${o[0]}/${o[1]}`:'–';
+ $('dose').innerHTML=lv.filter(l=>r.dose[l]).map(l=>`<tr><td>${l}</td><td>${c(r.dose[l].baseline)}</td><td>${c(r.dose[l].fix)}</td></tr>`).join('')||'<tr><td colspan="3" style="color:var(--grey)">No sweep recorded.</td></tr>';
+ const rb=r.robustness,kd=r.kappa_decided;
+ $('rob').innerHTML=T('Adversarial causes withstood',rb.n?`${rb.defeated} of ${rb.n}`:'n/a','fix held against new causes searched by an adversarial planner')+T("Critic A/B Cohen's κ",k&&k.kappa!=null?k.kappa.toFixed(2):'n/a',k?`n = ${k.n} clips, observed agreement ${k.p_observed}`+(kd&&kd.kappa!=null?`; κ ${kd.kappa.toFixed(2)} excluding unclear`:''):'needs both critics');
 }
 function drawPairs(){
  const ds=['all',...new Set(pairs.map(p=>p.domain))];
@@ -77,7 +97,7 @@ function drawPairs(){
  const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(!v.src)v.src=v.dataset.s+'#t=0.5';io.unobserve(v)}}),{rootMargin:'300px'}));document.querySelectorAll('.cell video').forEach(v=>{io.observe(v);const c=v.parentNode;c.onmouseenter=()=>{if(!v.src)v.src=v.dataset.s+'#t=0.5';v.play()};c.onmouseleave=()=>{v.pause()};});
 }
 $('chips').onclick=e=>{if(e.target.dataset.d){dom=e.target.dataset.d;drawPairs()}};
-async function poll(){try{render(await (await fetch('metrics.json?'+Date.now())).json());
+async function poll(){try{{const m=await (await fetch('metrics.json?'+Date.now())).json();render(m);rigor(m.rigor)}
  const t=await (await fetch('pairs.json?'+Date.now())).text();if(t!==lastP){lastP=t;pairs=JSON.parse(t);drawPairs()}}catch(e){$('sub').textContent='waiting for bench output…'}}
 poll();setInterval(poll,10000);
 </script></body></html>

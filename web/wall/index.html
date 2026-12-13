@@ -1,34 +1,47 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murphy wall</title><link rel="stylesheet" href="/shared/tokens.css" onerror="this.remove()">
+<title>Murphy — Analyses</title><link rel="stylesheet" href="/shared/tokens.css" onerror="this.remove()">
 <style>
-:root{--ink:#0D0D0F;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F}
-*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.4 Inter,system-ui,sans-serif;padding:20px}
-h1{margin:0 0 4px;font:800 48px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
-.say,.mono{font:14px "IBM Plex Mono",ui-monospace,monospace;color:var(--amber)}
-.tape{height:4px;margin:14px 0;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,var(--ink) 10px 20px)}
-a{color:inherit;text-decoration:none}
-.stamp{display:inline-block;transform:rotate(-6deg);border:3px solid;padding:2px 8px;font:800 20px "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em}
-.VERIFIED{color:var(--green)}.BROKEN{color:var(--red)}.INCONCLUSIVE{color:var(--grey)}.NONE{color:var(--amber)}
-</style>
-<style>
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.c{position:relative;background:#17171a;display:block}
-.c img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
-.c .stamp{position:absolute;top:10px;right:8px;background:rgba(13,13,15,.8)}
-.c .m{display:flex;justify-content:space-between;padding:8px 10px}
+:root{--ink:#0D0D0F;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F;--line:#26262b}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.45 Inter,system-ui,sans-serif;padding:24px 28px;font-variant-numeric:tabular-nums}
+h1{margin:0 0 4px;font:800 40px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.mono{font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--grey)}
+a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th{text-align:left;color:var(--grey);font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td img{width:128px;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.num{text-align:right;white-space:nowrap}
+.tier{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid;padding:1px 6px}
+.verified{color:var(--green)}.refuted,.broken{color:var(--red)}.inconclusive{color:var(--amber)}.none{color:var(--grey)}
+@media(max-width:760px){.hide{display:none}body{padding:16px}}
 </style></head><body>
-<h1>Everyone gets Murphy'd</h1><div class="say">Fifty tables. Zero survivors.</div><div class="tape"></div>
-<div id="g"></div><div class="mono" id="e"></div>
+<h1>Analyses</h1>
+<div class="mono">Counterfactual risk analyses. P(failure) is the Wilson 95% interval over decided clips on K seeds. Simulated; not a safety certification.</div>
+<table><thead><tr><th>Photo</th><th>Top hazard</th><th class="num">P(failure) [95% CI]</th><th class="num">Fix effect [95% CI]</th><th>Tier</th><th class="hide">Run</th><th>Report</th></tr></thead>
+<tbody id="b"><tr><td colspan="7" class="mono">Loading.</td></tr></tbody></table>
 <script>
-const tier=r=>(r.tier&&(r.tier.tier||r.tier)||'').toString().toUpperCase();
-const score=r=>{const s=r.score;if(s==null)return'';if(typeof s==='object')return 'MURPHY '+(s.murphy??'?')+' · YOU '+(s.you??s.user??'?');return 'Score '+s};
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const $=i=>document.getElementById(i);
+const hz=h=>{const f=h.fragile_fact;return f?f.charAt(0).toUpperCase()+f.slice(1):(h.hazard||h.target||h.hazard_id)};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pc=x=>x==null?'–':Math.round(x*100)+'%';
+const ci=(p,l,h)=>p==null?'–':pc(p)+' ['+pc(l)+', '+pc(h)+']';
+const pp=(e,l,h)=>e==null?'–':(e>0?'+':'')+Math.round(e*100)+' pp ['+Math.round(l*100)+', '+Math.round(h*100)+']';
+const cache={};
+async function detail(r){if(!r.jha)return null;if(cache[r.id])return cache[r.id];try{return cache[r.id]=await (await fetch(r.jha)).json()}catch(e){return null}}
 async function load(){
- try{const d=await (await fetch('/api/runs')).json();const L=Array.isArray(d)?d:(d.runs||[]);
-  $('g').innerHTML=L.map(r=>{const id=r.id||r.run_id,t=tier(r);
-   return '<a class="c" href="run.html?id='+encodeURIComponent(id)+'"><img loading="lazy" src="/runs/'+encodeURIComponent(id)+'/photo.jpg" alt="">'+
-   (t?'<span class="stamp '+esc(t)+'">'+esc(t)+'</span>':'')+'<div class="m"><span class="mono">'+esc(score(r))+'</span><span class="mono">'+esc(String(id).slice(0,8))+'</span></div></a>'}).join('')||'<div class="mono">Nothing yet. Show me a place.</div>';
- }catch(e){$('e').textContent='Could not load runs.'}}
-function $(i){return document.getElementById(i)}
-load();setInterval(load,10000);
+ let L;try{const d=await (await fetch('/api/runs')).json();L=Array.isArray(d)?d:(d.runs||[])}catch(e){$('b').innerHTML='<tr><td colspan="7" class="mono">Could not load runs.</td></tr>';return}
+ const rows=await Promise.all(L.map(async r=>{
+  const id=r.id||r.run_id,j=await detail(r),h=j&&j.hazards&&j.hazards[0],c=j&&j.controls&&j.controls[0];
+  const t=String((c&&c.tier)||(r.tier&&(r.tier.tier||r.tier))||'').toLowerCase();
+  const top=h?esc(hz(h)):(r.status&&r.status!=='done'?'<span class="mono">'+esc(r.status)+'</span>':'–');
+  return '<tr><td><a href="jha.html?id='+encodeURIComponent(id)+'"><img loading="lazy" src="/runs/'+encodeURIComponent(id)+'/photo.jpg" alt=""></a></td>'+
+   '<td>'+top+'<div class="mono">'+esc(r.domain||'')+'</div></td>'+
+   '<td class="num">'+(h?ci(h.p,h.lo,h.hi)+'<div class="mono">'+h.k+'/'+h.n+' clips</div>':'–')+'</td>'+
+   '<td class="num">'+(c?pp(c.effect,(c.effect_ci||[])[0],(c.effect_ci||[])[1]):pp(r.effect,null,null).replace(/ \[.*/,''))+'</td>'+
+   '<td>'+(t?'<span class="tier '+esc(t)+'">'+esc(t)+'</span>':'<span class="mono">–</span>')+'</td>'+
+   '<td class="hide mono">'+esc(String(id).slice(0,14))+'</td>'+
+   '<td><a href="jha.html?id='+encodeURIComponent(id)+'">Job Hazard Analysis</a></td></tr>'}));
+ $('b').innerHTML=rows.join('')||'<tr><td colspan="7" class="mono">No analyses yet.</td></tr>';
+}
+load();setInterval(load,15000);
 </script></body></html>

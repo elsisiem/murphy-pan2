@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Hazard Analysis</title>
+<style>
+:root{--ink:#16161a;--mut:#5d5d66;--line:#d4d1ca;--bg:#f7f5f0;--card:#fff;--red:#b3261e;--green:#1a7f45;--amber:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.page{max-width:1040px;margin:0 auto;padding:28px 32px 60px;background:var(--card);min-height:100vh;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar a{color:var(--mut);text-decoration:none;font-size:13px}
+button{font:600 13px Inter,sans-serif;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:8px 16px;cursor:pointer}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:-.01em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:30px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.meta{color:var(--mut);font-size:12px}
+.head{display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start}
+.head img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:10px 0}dt{color:var(--mut)}dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);border-bottom:1px solid var(--ink);padding:6px 8px}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;white-space:nowrap}
+tr{break-inside:avoid}
+.tier{font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid;padding:1px 6px;display:inline-block}
+.verified{color:var(--green)}.refuted{color:var(--red)}.inconclusive{color:var(--amber)}
+.broke{color:var(--red)}.held{color:var(--green)}.unclear{color:var(--mut)}
+.th{display:flex;gap:6px;flex-wrap:wrap}
+.th a{display:block;position:relative;width:88px;text-decoration:none}
+.th img{width:88px;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid var(--line);background:#000}
+.th a.broke img{border-color:var(--red)}.th a.held img{border-color:var(--green)}
+.th span{display:block;font-size:10px;color:var(--mut);line-height:1.2}
+.grp{margin-top:4px}.grp b{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);display:block}
+.ctl{border:1px solid var(--line);padding:12px 14px;margin-bottom:12px;break-inside:avoid}
+.ctl h3{margin:0 0 4px;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0}
+.stat{border:1px solid var(--line);padding:8px 10px}.stat .v{font-size:18px;font-weight:700}.stat .l{font-size:11px;color:var(--mut)}
+.bars i{display:inline-block;height:10px;background:var(--red);vertical-align:middle}.bars u{display:inline-block;height:10px;background:var(--line);vertical-align:middle;text-decoration:none}
+.note{border-left:3px solid var(--amber);padding:6px 12px;background:#fbf6e8;margin:10px 0;font-size:13px}
+ul{margin:6px 0;padding-left:20px}
+.fx{background:#fff3cd;padding:3px 8px;font-size:11px;display:none}
+@media(max-width:760px){.head{grid-template-columns:1fr}.page{padding:16px}.grid3{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;font-size:11px}.page{max-width:none;border:0;padding:0;min-height:0}
+ .bar,.fx{display:none!important}
+ h2{break-after:avoid}.th a{color:#000}
+ a{color:inherit}
+}
+</style></head><body><div class="page">
+<div class="bar"><a href="./">&larr; Analyses</a><button id="pr" onclick="window.print()">Print / save as PDF</button></div>
+<div class="fx" id="fx">Fixture data: no jha.json found for this id.</div>
+<div id="out"><p class="meta">Loading.</p></div>
+<script>
+const id=new URLSearchParams(location.search).get('id')||'fixture';
+const hz=h=>{const f=h.fragile_fact;return f?f.charAt(0).toUpperCase()+f.slice(1):(h.hazard||h.target||h.hazard_id)};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pc=x=>x==null?'n/a':(x*100).toFixed(0)+'%';
+const CI=(p,l,h)=>p==null?'n/a':pc(p)+' <span class="meta">['+pc(l)+', '+pc(h)+']</span>';
+const PP=(e,l,h)=>e==null?'n/a':(e>0?'+':'')+(e*100).toFixed(0)+' pp <span class="meta">['+(l*100).toFixed(0)+', '+(h*100).toFixed(0)+']</span>';
+const HIER={elimination:'1 Elimination',substitution:'2 Substitution',engineering:'3 Engineering control',administrative:'4 Administrative',ppe:'5 PPE'};
+const url=u=>u?String(u).replace(/\?.*$/,''):'';
+function thumb(e){
+ const fr=e.frames||[],ef=(e.evidence_frames||[]).filter(x=>Number.isInteger(x)),i=ef.length?ef[ef.length-1]:fr.length;
+ const f=fr[Math.min(Math.max(i-1,0),fr.length-1)]||fr[fr.length-1]||'';
+ const v=(e.verdict||'unclear');
+ return '<a class="'+esc(v)+'" href="'+esc(e.video||'#')+'" target="_blank" rel="noopener" title="Open clip: '+esc(e.arm)+'">'+(f?'<img loading="lazy" src="'+esc(f)+'" alt="">':'<img alt="">')+'<span>'+esc(v)+' · seed '+esc(e.seed)+'</span></a>'}
+const thumbs=a=>a&&a.length?'<div class="th">'+a.map(thumb).join('')+'</div>':'<span class="meta">no clips</span>';
+function sec(t,b){return '<h2>'+t+'</h2>'+b}
+function render(j){
+ const H=j.hazards||[],C=j.controls||[],ev=j.evaluation||{},d=j.dose_response,r=j.robustness;
+ let o='<div class="head"><div><h1>'+esc(j.title||'Job Hazard Analysis')+'</h1><div class="meta">Murphy counterfactual risk analysis · run '+esc(j.run_id||id)+' · '+esc(j.generated||'')+'</div>'+
+ '<dl><dt>Task</dt><dd>'+esc(j.task||'not stated')+'</dd><dt>Work area</dt><dd>'+esc(j.scene||'')+'</dd><dt>Domain</dt><dd>'+esc(j.domain||'')+'</dd><dt>Clips rendered</dt><dd>'+esc(j.clips||'n/a')+'</dd></dl></div>'+
+ '<img src="'+esc(j.photo||'/runs/'+encodeURIComponent(id)+'/photo.jpg')+'" alt="Work area photo"></div>';
+ o+='<div class="note">Simulated by a video world model and labelled by AI critics. This is not an inspection, certification or substitute for a competent person.</div>';
+ // hazards
+ o+=sec('1. Hazards ranked by P(failure) × severity','<table><thead><tr><th>#</th><th>Hazard / initiating event</th><th class="n">P(failure) [95% Wilson]</th><th class="n">k/n</th><th class="n">Severity (1–5)</th><th class="n">Risk</th><th>Evidence</th></tr></thead><tbody>'+
+  (H.map((h,i)=>'<tr><td>'+(h.rank||i+1)+'</td><td><b>'+esc(hz(h))+'</b><div class="meta">'+esc(h.trigger||h.cause||'')+'</div></td><td class="n">'+CI(h.p,h.lo,h.hi)+'</td><td class="n">'+esc(h.k)+'/'+esc(h.n)+'</td><td class="n">'+esc(h.severity)+'</td><td class="n"><b>'+(h.risk==null?'n/a':Number(h.risk).toFixed(2))+'</b></td><td>'+thumbs(h.evidence)+'</td></tr>').join('')||'<tr><td colspan="7" class="meta">No hazards recorded.</td></tr>')+'</tbody></table>');
+ // controls
+ o+=sec('2. Controls, ranked by tier then hierarchy of controls','<p class="meta">Effect = P(failure | placebo) − P(failure | control) on identical seeds, Newcombe 95% interval. Placebo = an irrelevant attribute change.</p>'+
+  (C.map(c=>{const ev=c.evidence||{};return '<div class="ctl"><h3>'+esc(c.control||c.changed_fact)+' <span class="tier '+esc(c.tier)+'">'+esc(c.tier||'untested')+'</span></h3>'+
+  '<div class="meta">Hazard '+esc(c.hazard_id)+' · '+esc(HIER[c.control_class]||c.control_class||'unclassified')+(c.user_supplied?' · supplied by user':'')+' · changed: '+esc(c.changed_fact||'')+'</div>'+
+  '<div class="grid3"><div class="stat"><div class="v">'+CI(c.p_fail_fix,(c.fix_ci||[])[0],(c.fix_ci||[])[1])+'</div><div class="l">P(failure | control)</div></div>'+
+  '<div class="stat"><div class="v">'+CI(c.p_fail_placebo,(c.placebo_ci||[])[0],(c.placebo_ci||[])[1])+'</div><div class="l">P(failure | placebo: '+esc(c.placebo||'n/a')+')</div></div>'+
+  '<div class="stat"><div class="v">'+PP(c.effect,(c.effect_ci||[])[0],(c.effect_ci||[])[1])+'</div><div class="l">Measured effect vs placebo</div></div></div>'+
+  '<div class="meta">'+esc(c.reason||'')+'</div>'+
+  '<div class="grp"><b>Baseline</b>'+thumbs(ev.baseline)+'</div><div class="grp"><b>Placebo</b>'+thumbs(ev.placebo)+'</div><div class="grp"><b>Control</b>'+thumbs(ev.fix)+'</div></div>'}).join('')||'<p class="meta">No controls tested.</p>'));
+ // dose
+ o+=sec('3. Dose–response (contact intensity sweep)',d?'<table><thead><tr><th>Intensity</th><th class="n">Baseline P(failure)</th><th class="n">With control P(failure)</th><th>Source</th></tr></thead><tbody>'+
+  d.levels.map(l=>{const f=s=>{const x=l[s]||{};return x.p==null?'n/a':pc(x.p)+(x.n?' <span class="meta">('+x.k+'/'+x.n+')</span>':' <span class="meta">('+esc(x.verdict)+')</span>')};return '<tr><td>'+esc(l.level)+'</td><td class="n">'+f('baseline')+'</td><td class="n">'+f('fix')+'</td><td class="meta">'+esc(l.source)+'</td></tr>'}).join('')+'</tbody></table><p><b>'+esc(d.text||'')+'</b></p>':'<p class="meta">Dose sweep not run.</p>');
+ // robustness
+ o+=sec('4. Adversarial robustness',r?'<p><b>'+esc(r.text||'')+'</b> ('+esc(r.defeated)+' of '+esc(r.n)+' adversarial causes did not defeat the control: <i>'+esc(r.fix||'')+'</i>)</p><table><thead><tr><th>Search</th><th>Adversarial cause</th><th class="n">P(failure) [95% CI]</th><th>Outcome</th></tr></thead><tbody>'+
+  (r.causes||[]).map(c=>'<tr><td>'+esc(c.kind)+'</td><td>'+esc(c.prompt)+'</td><td class="n">'+CI(c.p,c.lo,c.hi)+' <span class="meta">'+esc(c.k)+'/'+esc(c.n)+'</span></td><td>'+(c.defeated?'<span class="held">control held</span>':'<span class="broke">control defeated</span>')+'</td></tr>').join('')+'</tbody></table>':'<p class="meta">Adversarial search not run.</p>');
+ // evaluation
+ const k=ev.critics||{},kd=ev.critics_decided||{},cv=ev.caption_vs_video||{};
+ o+=sec('5. Evaluation reliability','<div class="grid3"><div class="stat"><div class="v">'+(k.kappa==null?'n/a':k.kappa.toFixed(2))+'</div><div class="l">Cohen’s κ, critic A vs B ('+esc(k.n||0)+' clips'+(kd.kappa!=null?'; '+kd.kappa.toFixed(2)+' excluding unclear':'')+')</div></div>'+
+  '<div class="stat"><div class="v">'+(cv.rate==null?'n/a':pc(cv.rate))+'</div><div class="l">PAN 2 caption vs video disagreement ('+esc(cv.disagree||0)+'/'+esc(cv.n||0)+')</div></div>'+
+  '<div class="stat"><div class="v">'+esc(ev.artifacts==null?'n/a':ev.artifacts)+' / '+esc(ev.unclear==null?'n/a':ev.unclear)+'</div><div class="l">Clips flagged artifact / unclear</div></div></div>');
+ o+=sec('6. Method',  '<p>'+esc(j.method||'')+'</p>');
+ o+=sec('7. Limits and residual risk','<ul>'+(j.limits||[]).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>'+(j.residual_risk?'<p><b>Residual risk.</b> '+esc(j.residual_risk)+'</p>':''));
+ document.getElementById('out').innerHTML=o;document.title='JHA — '+(j.task||id).slice(0,60);
+}
+(async()=>{
+ let j=null;
+ try{const r=await fetch('/runs/'+encodeURIComponent(id)+'/jha.json');if(r.ok)j=await r.json()}catch(e){}
+ if(!j){try{j=await (await fetch('fixture/jha.json')).json();document.getElementById('fx').style.display='block'}catch(e){document.getElementById('out').innerHTML='<p>No report for this run yet.</p>';return}}
+ render(j);
+})();
+</script></div></body></html>

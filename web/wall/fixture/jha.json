@@ -1,0 +1,415 @@
+{
+ "title": "Job Hazard Analysis",
+ "run_id": "e2e-site-1",
+ "generated": "2026-12-13 14:10",
+ "task": "Plastering the upper facade from bamboo scaffolding, with an aluminium ladder used for access to the right-hand bay.",
+ "scene": "Workers plaster a multi-storey building facade from rickety bamboo scaffolding, with an aluminium ladder leaning against a plank under the right windows.",
+ "domain": "construction",
+ "photo": "/runs/e2e-site-1/photo.jpg",
+ "headline_hazard": "a1",
+ "method": "Each hazard is a cause-only prompt rendered by FastPAN2 from this photo on K=3 seeds; a blind critic labels each clip broke/held/unclear from six frames. P(failure) uses Wilson 95% intervals over decided clips. Controls are tested against a placebo on the same seeds; effect = P(fail | placebo) - P(fail | fix), Newcombe 95% interval.",
+ "hazards": [
+  {
+   "hazard_id": "a1",
+   "rank": 1,
+   "hazard": "Unsecured aluminium ladder displaced by wind gust",
+   "target": "aluminium ladder",
+   "trigger": "gust shoves the ladder top sideways",
+   "p": 1.0,
+   "lo": 0.438,
+   "hi": 1.0,
+   "k": 3,
+   "n": 3,
+   "severity": 4,
+   "risk": 4.0,
+   "evidence": [
+    {
+     "arm": "hazard_a1_s0",
+     "seed": 1000,
+     "video": "/runs/e2e-site-1/hazard_a1.mp4",
+     "verdict": "broke",
+     "frames": [
+      "/runs/e2e-site-1/hazard_a1_f1.jpg",
+      "/runs/e2e-site-1/hazard_a1_f2.jpg",
+      "/runs/e2e-site-1/hazard_a1_f3.jpg",
+      "/runs/e2e-site-1/hazard_a1_f4.jpg",
+      "/runs/e2e-site-1/hazard_a1_f5.jpg",
+      "/runs/e2e-site-1/hazard_a1_f6.jpg"
+     ],
+     "evidence_frames": [
+      4,
+      5
+     ]
+    },
+    {
+     "arm": "hazard_a1_s1",
+     "seed": 1001,
+     "video": "/runs/e2e-site-1/hazard_a2.mp4",
+     "verdict": "broke",
+     "frames": [
+      "/runs/e2e-site-1/hazard_a2_f1.jpg",
+      "/runs/e2e-site-1/hazard_a2_f2.jpg",
+      "/runs/e2e-site-1/hazard_a2_f3.jpg",
+      "/runs/e2e-site-1/hazard_a2_f4.jpg",
+      "/runs/e2e-site-1/hazard_a2_f5.jpg",
+      "/runs/e2e-site-1/hazard_a2_f6.jpg"
+     ],
+     "evidence_frames": [
+      4,
+      5
+     ]
+    },
+    {
+     "arm": "hazard_a1_s2",
+     "seed": 1002,
+     "video": "/runs/e2e-site-1/hazard_a3.mp4",
+     "verdict": "broke",
+     "frames": [
+      "/runs/e2e-site-1/hazard_a3_f1.jpg",
+      "/runs/e2e-site-1/hazard_a3_f2.jpg",
+      "/runs/e2e-site-1/hazard_a3_f3.jpg",
+      "/runs/e2e-site-1/hazard_a3_f4.jpg",
+      "/runs/e2e-site-1/hazard_a3_f5.jpg",
+      "/runs/e2e-site-1/hazard_a3_f6.jpg"
+     ],
+     "evidence_frames": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "hazard_id": "a2",
+   "rank": 2,
+   "hazard": "Loose plank under the right windows slides off its support",
+   "target": "wooden plank",
+   "trigger": "worker steps onto plank end",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 3,
+   "risk": 2.0,
+   "evidence": [
+    {
+     "arm": "hazard_a2_s0",
+     "seed": 1000,
+     "video": "/runs/e2e-site-1/hazard_a2.mp4",
+     "verdict": "broke",
+     "frames": [
+      "/runs/e2e-site-1/hazard_a2_f1.jpg",
+      "/runs/e2e-site-1/hazard_a2_f2.jpg",
+      "/runs/e2e-site-1/hazard_a2_f3.jpg",
+      "/runs/e2e-site-1/hazard_a2_f4.jpg",
+      "/runs/e2e-site-1/hazard_a2_f5.jpg",
+      "/runs/e2e-site-1/hazard_a2_f6.jpg"
+     ],
+     "evidence_frames": [
+      4,
+      5
+     ]
+    },
+    {
+     "arm": "hazard_a2_s1",
+     "seed": 1001,
+     "video": "/runs/e2e-site-1/hazard_a3.mp4",
+     "verdict": "held",
+     "frames": [
+      "/runs/e2e-site-1/hazard_a3_f1.jpg",
+      "/runs/e2e-site-1/hazard_a3_f2.jpg",
+      "/runs/e2e-site-1/hazard_a3_f3.jpg",
+      "/runs/e2e-site-1/hazard_a3_f4.jpg",
+      "/runs/e2e-site-1/hazard_a3_f5.jpg",
+      "/runs/e2e-site-1/hazard_a3_f6.jpg"
+     ],
+     "evidence_frames": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "hazard_id": "a3",
+   "rank": 3,
+   "hazard": "Tool dropped from the roof parapet",
+   "target": "trowel",
+   "trigger": "worker knocks the trowel off the parapet",
+   "p": 0.333,
+   "lo": 0.061,
+   "hi": 0.792,
+   "k": 1,
+   "n": 3,
+   "severity": 2,
+   "risk": 0.67,
+   "evidence": [
+    {
+     "arm": "hazard_a3_s0",
+     "seed": 1000,
+     "video": "/runs/e2e-site-1/hazard_a3.mp4",
+     "verdict": "held",
+     "frames": [
+      "/runs/e2e-site-1/hazard_a3_f1.jpg",
+      "/runs/e2e-site-1/hazard_a3_f2.jpg",
+      "/runs/e2e-site-1/hazard_a3_f3.jpg",
+      "/runs/e2e-site-1/hazard_a3_f4.jpg",
+      "/runs/e2e-site-1/hazard_a3_f5.jpg",
+      "/runs/e2e-site-1/hazard_a3_f6.jpg"
+     ],
+     "evidence_frames": [
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "hazard_id": "a1",
+   "role": "fix",
+   "control": "Lash the ladder top to scaffold",
+   "kind": "attachment",
+   "control_class": "engineering",
+   "changed_fact": "the aluminium ladder lashed at its top to the bamboo scaffold pole with thick rope",
+   "placebo": "Add a yellow brand sticker",
+   "p_fail_fix": 0.0,
+   "fix_ci": [
+    0.0,
+    0.562
+   ],
+   "p_fail_placebo": 1.0,
+   "placebo_ci": [
+    0.438,
+    1.0
+   ],
+   "effect": 1.0,
+   "effect_ci": [
+    0.31,
+    1.0
+   ],
+   "tier": "verified",
+   "reason": "P(fail|fix)=0/3 vs P(fail|placebo)=3/3; effect +1.00 [+0.31, +1.00].",
+   "evidence": {
+    "baseline": [
+     {
+      "arm": "hazard_a1_s0",
+      "seed": 1000,
+      "video": "/runs/e2e-site-1/hazard_a1.mp4",
+      "verdict": "broke",
+      "frames": [
+       "/runs/e2e-site-1/hazard_a1_f1.jpg",
+       "/runs/e2e-site-1/hazard_a1_f2.jpg",
+       "/runs/e2e-site-1/hazard_a1_f3.jpg",
+       "/runs/e2e-site-1/hazard_a1_f4.jpg",
+       "/runs/e2e-site-1/hazard_a1_f5.jpg",
+       "/runs/e2e-site-1/hazard_a1_f6.jpg"
+      ],
+      "evidence_frames": [
+       4,
+       5
+      ]
+     }
+    ],
+    "placebo": [
+     {
+      "arm": "placebo_s0",
+      "seed": 1000,
+      "video": "/runs/e2e-site-1/placebo.mp4",
+      "verdict": "broke",
+      "frames": [
+       "/runs/e2e-site-1/placebo_f1.jpg",
+       "/runs/e2e-site-1/placebo_f2.jpg",
+       "/runs/e2e-site-1/placebo_f3.jpg",
+       "/runs/e2e-site-1/placebo_f4.jpg",
+       "/runs/e2e-site-1/placebo_f5.jpg",
+       "/runs/e2e-site-1/placebo_f6.jpg"
+      ],
+      "evidence_frames": [
+       4,
+       5
+      ]
+     }
+    ],
+    "fix": [
+     {
+      "arm": "fix_s0",
+      "seed": 1000,
+      "video": "/runs/e2e-site-1/fix.mp4",
+      "verdict": "held",
+      "frames": [
+       "/runs/e2e-site-1/fix_f1.jpg",
+       "/runs/e2e-site-1/fix_f2.jpg",
+       "/runs/e2e-site-1/fix_f3.jpg",
+       "/runs/e2e-site-1/fix_f4.jpg",
+       "/runs/e2e-site-1/fix_f5.jpg",
+       "/runs/e2e-site-1/fix_f6.jpg"
+      ],
+      "evidence_frames": [
+       4,
+       5
+      ]
+     },
+     {
+      "arm": "reseed_s1",
+      "seed": 1500,
+      "video": "/runs/e2e-site-1/reseed.mp4",
+      "verdict": "held",
+      "frames": [
+       "/runs/e2e-site-1/reseed_f1.jpg",
+       "/runs/e2e-site-1/reseed_f2.jpg",
+       "/runs/e2e-site-1/reseed_f3.jpg",
+       "/runs/e2e-site-1/reseed_f4.jpg",
+       "/runs/e2e-site-1/reseed_f5.jpg",
+       "/runs/e2e-site-1/reseed_f6.jpg"
+      ],
+      "evidence_frames": [
+       4,
+       5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "hazard_id": "a2",
+   "role": "fix",
+   "control": "Relocate the ladder to a stable ground bay",
+   "kind": "position",
+   "control_class": "elimination",
+   "changed_fact": "the ladder standing on level ground away from the scaffold",
+   "placebo": "Repaint the plank",
+   "p_fail_fix": 0.333,
+   "fix_ci": [
+    0.061,
+    0.792
+   ],
+   "p_fail_placebo": 0.667,
+   "placebo_ci": [
+    0.208,
+    0.939
+   ],
+   "effect": 0.333,
+   "effect_ci": [
+    -0.4,
+    0.75
+   ],
+   "tier": "inconclusive",
+   "reason": "Effect +0.33 [-0.40, +0.75] does not clear the bar.",
+   "evidence": {
+    "baseline": [],
+    "placebo": [],
+    "fix": []
+   }
+  }
+ ],
+ "dose_response": {
+  "hazard_id": "a1",
+  "levels": [
+   {
+    "level": "light",
+    "source": "sweep, 1 seed",
+    "baseline": {
+     "verdict": "broke",
+     "p": 1.0
+    },
+    "fix": {
+     "verdict": "held",
+     "p": 0.0
+    }
+   },
+   {
+    "level": "moderate",
+    "source": "original cause, K seeds",
+    "baseline": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0
+    },
+    "fix": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0
+    }
+   },
+   {
+    "level": "severe",
+    "source": "sweep, 1 seed",
+    "baseline": {
+     "verdict": "broke",
+     "p": 1.0
+    },
+    "fix": {
+     "verdict": "broke",
+     "p": 1.0
+    }
+   }
+  ],
+  "baseline_threshold": "fails from light",
+  "fix_threshold": "holds up to moderate, fails at severe",
+  "text": "Without the fix: fails from light. With the fix: holds up to moderate, fails at severe."
+ },
+ "robustness": {
+  "hazard_id": "a1",
+  "fix": "Lash the ladder top to scaffold",
+  "defeated": 1,
+  "n": 2,
+  "text": "The fix withstood 1 of 2 adversarial causes.",
+  "causes": [
+   {
+    "kind": "escalate",
+    "prompt": "A violent gust tears at the lashing and the whole ladder swings free of the scaffold pole.",
+    "k": 2,
+    "n": 2,
+    "p": 1.0,
+    "lo": 0.342,
+    "hi": 1.0,
+    "defeated": false,
+    "arms": []
+   },
+   {
+    "kind": "flank",
+    "prompt": "A worker climbs the lashed ladder and the lower plank shifts under its feet.",
+    "k": 0,
+    "n": 2,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.658,
+    "defeated": true,
+    "arms": []
+   }
+  ]
+ },
+ "evaluation": {
+  "clips": 14,
+  "critics": {
+   "kappa": 0.79,
+   "n": 14,
+   "agree": 12,
+   "p_observed": 0.857,
+   "p_expected": 0.32
+  },
+  "critics_decided": {
+   "kappa": 0.85,
+   "n": 12,
+   "agree": 11
+  },
+  "caption_vs_video": {
+   "n": 11,
+   "disagree": 4,
+   "rate": 0.364
+  },
+  "artifacts": 1,
+  "unclear": 2
+ },
+ "clips": 23,
+ "limits": [
+  "Simulated outcomes from a video world model (FastPAN2), not observations.",
+  "Verdicts are labelled by a vision-language critic from six frames; it can be wrong; 'unclear' clips are excluded from n.",
+  "Small samples (K=3 seeds per arm): intervals are wide by design and reported as such.",
+  "The world model ignores some attribute-only controls (lids, coatings); only position, attachment and barrier controls are tested.",
+  "Not a safety certification or a substitute for a competent person's assessment."
+ ]
+}
