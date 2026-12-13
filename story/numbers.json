@@ -1,0 +1,21 @@
+{
+ "SW_B1": "0/1 · held",
+ "SW_B2": "3/3 failed",
+ "SW_B3": "1 seed · unclear",
+ "SW_F1": "0/1 · held",
+ "SW_F2": "0/3 · held",
+ "SW_F3": "1/1 failed",
+ "SW_B3C": "",
+ "THRESHOLD": "without the cage the ladder fails at moderate; caged, it holds up to moderate and fails at severe",
+ "ADV_K": "1",
+ "ADV_N": "2",
+ "ADV_NOTE": "Escalation = a double violent jolt; flank = a worker jumping onto the rungs (0 of 2).",
+ "QA_K": "42",
+ "QA_N": "44",
+ "QA_PCT": "95",
+ "QA_CAP_K": "28",
+ "PAIRS_N": "24",
+ "REPORT_NOTE": "Placebo = an irrelevant change (colour, label) on the same seeds; it measures how often seed noise alone looks like a fix. No playbook lift: hazard planner without vs with the learned playbook broke 14/28 (50%) vs 36/70 (51%). Reported as measured, including failures.",
+ "TEAM": "Hatem · built with a fleet of Claude agents",
+ "GENERATED": "13 Dec 2026, 15:00"
+}

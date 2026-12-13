@@ -1,6 +1,6 @@
 # Posts
 
-The posts are scored on social traction (views and engagement on X). Post 1 goes out by 3:30 with the three-row trial clip, or the `/stage` counterfactual screen if the clip isn't ready. Edit in the numbers at 3:50 (X allows edits within 1 h), or post the numbers as the first reply.
+The posts are scored on social traction (views and engagement on X). Numbers are final (frozen 15:10). Benchmark numbers are scoped as "12 real scenes"; the pooled all-runs figure (+30 pp [12, 46]) matches the `/report` headline. Fill in `<REACTOR>` before posting.
 
 ## Handles (checked 13 Dec 2026)
 | Who | X handle | Verified how |
@@ -17,28 +17,37 @@ Tag these on X: `@IFM_AI` `<Reactor handle>` `@gxchris95`. On LinkedIn, tag the 
 ---
 
 ## Post 1 — X (≤ 280; URL counts as 23)
-Media: the three-row trial clip (baseline / placebo / control, same seeds), 10–15 s, with the P(failure) labels burned in. If the share clip isn't ready, use a screenshot of the counterfactual screen.
+Media: the demo video (https://fishing-watching-performer-biotechnology.trycloudflare.com/runs/_deck/murphy_demo.mp4, 86 s; X allows ≤ 140 s), or the counterfactual screen alone (`record.py --only 4`).
 
 ```
-Anything that can go wrong, will. So we measured it.
+Anything that can go wrong, will. We measured it.
 
-Murphy: photograph a real site. PAN 2 plays out how it fails across seeds; a placebo-controlled test shows which fix works.
+Murphy: photograph a real site. PAN 2 plays out how it fails; a placebo-controlled test shows which fix works.
 
-Fix averted {{FIX_K}}/{{FIX_N}}. Placebo: {{PLA_K}}/{{PLA_N}}.
+12 real scenes: fix averted 19/26 failures, placebo 7/26.
 
 @IFM_AI <REACTOR> @gxchris95
-{{PUBLIC_URL}}
+https://fishing-watching-performer-biotechnology.trycloudflare.com
 ```
-(About 265 characters with a 12-character Reactor handle. Before 3:50, drop the "Fix averted" line and post the numbers as a reply once they're frozen.)
+(274 characters with the 9-character `<REACTOR>` placeholder; a handle up to 15 characters still fits.)
 
-Reply 1 (thread, numbers + method):
+Reply 1 (thread, method + numbers):
 ```
-How it works: cause-only prompts (PAN 2 is never told the outcome), K seeds per arm, a blind critic that never sees the prompt, and a placebo arm that changes only the colour.
-{{SCENES}} scenes, {{CLIPS}} clips. Critic agreement {{KAPPA}}. Full report: {{PUBLIC_URL}}/report
+How it works: cause-only prompts (PAN 2 never hears the outcome), 3 seeds per arm, a blind critic that never sees the prompt, and a placebo that changes only the colour.
+All runs pooled: fix cuts failure 30 pp [95% CI 12–46]. Critic κ 0.64.
+https://fishing-watching-performer-biotechnology.trycloudflare.com/report
 ```
-Reply 2 (dataset):
+Reply 2 (what we learned about PAN 2):
 ```
-Every analysis also exports labelled failure/success pairs: same frame, same seeds, one clause apart. Murphy Pairs: {{PUBLIC_URL}}/dataset
+What we learned about PAN 2, for @IFM_AI:
+• its caption disagrees with its own video on 29% of clips
+• a placebo on the same seed still "averts" 27%
+• cages and relocation render; lids and ropes are ignored
+We publish the REFUTED runs too.
+```
+Reply 3 (dataset):
+```
+Every analysis also exports labelled failure/success pairs: same frame, same seeds, one clause apart. Murphy Pairs: https://fishing-watching-performer-biotechnology.trycloudflare.com/dataset
 ```
 
 ## Post 1 — LinkedIn
@@ -55,13 +64,16 @@ Murphy is a counterfactual risk-analysis engine built on PAN 2, IFM's open world
 
 A blind critic judges every clip without seeing the prompt. Two critics from different models judge the benchmark, and we publish how often they agree, as well as how often PAN 2's own caption disagrees with its video.
 
-Benchmark: {{SCENES}} real scenes, {{CLIPS}} clips. The fix averted the failure in {{FIX_K}}/{{FIX_N}} cases and the placebo in {{PLA_K}}/{{PLA_N}}.
+Benchmark: 12 openly licensed real scenes in 6 domains, 183 clips. The fix averted the failure in 19/26 cases and the placebo in 7/26 (+46 pp). Pooled over every run we made today, the fix lowers the failure rate by 30 pp (95% CI 12 to 46). The two critics agree at Cohen's κ 0.64, and in a hand audit the critic matched human labels on 42/44 clips.
+
+What we learned about PAN 2: its caption disagrees with its own video on 29% of clips, a placebo on the same seed still "averts" the failure 27% of the time, and barriers and relocation render while lids and ropes are ignored. We publish the runs that came back REFUTED too.
 
 Every run also becomes labelled failure/success pairs for training agents and robots (Murphy Pairs).
 
 It's a simulation, not a safety certification, and a human still decides. But it means a site lead can look at the failure before the shift starts, not after.
 
-Live: {{PUBLIC_URL}}
+Live: https://fishing-watching-performer-biotechnology.trycloudflare.com
+Demo video: https://fishing-watching-performer-biotechnology.trycloudflare.com/runs/_deck/murphy_demo.mp4
 
 Thanks to IFM (Institute of Foundation Models, MBZUAI), Reactor, and the hosts B.E.L.L.E Community, Lenka Huang, Anna Hong and Kris Gao.
 
@@ -76,7 +88,7 @@ Media: a 2×2 grid of four attendee runs from `/wall` (the photo plus its P(fail
 The room at the PAN 2 Build Day, analysed. Scan the QR and shoot your table, and a world model estimates how it fails and which fix holds, with a placebo arm.
 
 Every run is on the wall:
-{{PUBLIC_URL}}/wall
+https://fishing-watching-performer-biotechnology.trycloudflare.com/wall
 
 @IFM_AI <REACTOR> @gxchris95
 ```

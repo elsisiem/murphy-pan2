@@ -114,10 +114,17 @@ def from_metrics(path):
         x = m.get(key)
         if isinstance(x, dict) and "n" in x:
             v[pre + "_K"], v[pre + "_N"] = x["k"], x["n"]
-            if "pct" in x:
-                v[pre + "_PCT"] = f'{x["pct"]:.0f}'
-    kn("break", "BREAK"); kn("fix_averted", "FIX"); kn("placebo_averted", "PLA"); kn("verified", "VERIFIED")
-    kn("robust", "ROBUST")
+            pct = x.get("pct", 100 * x["rate"] if "rate" in x else None)
+            if pct is not None:
+                v[pre + "_PCT"] = f'{pct:.0f}'
+    for key, pre in (("break", "BREAK"), ("break_rate", "BREAK"), ("fix_averted", "FIX"), ("placebo_averted", "PLA"),
+                     ("verified", "VERIFIED"), ("verified_rate", "VERIFIED"), ("robust", "ROBUST"), ("robust_rate", "ROBUST"),
+                     ("caption_video_disagreement", "CAPDIS"), ("critic_ab_agreement", "AGREE")):
+        kn(key, pre)
+    if isinstance(m.get("critic_ab_agreement"), dict):
+        m.setdefault("critic_agree", m["critic_ab_agreement"])
+        if "cohen_kappa" in m["critic_ab_agreement"]:
+            m.setdefault("kappa", m["critic_ab_agreement"]["cohen_kappa"])
     for k, dst in (("scenes", "SCENES"), ("clips", "CLIPS"), ("hazards", "HAZARDS"), ("generated", "GENERATED")):
         if k in m:
             v[dst] = m[k]
@@ -131,7 +138,7 @@ def from_metrics(path):
     if kap is not None:
         v["KAPPA"] = f"κ {float(kap):.2f}"
         if isinstance(ca, dict):
-            v["AGREE_NOTE"] = f'Cohen\'s κ · raw agreement {ca["k"]}/{ca["n"]}'
+            v["AGREE_NOTE"] = f'Cohen\'s κ · raw agreement {ca["k"]}/{ca["n"]} ({100*ca["k"]/ca["n"]:.0f}%)'
         else:
             v["AGREE_NOTE"] = "Cohen's κ, two blind critics"
     elif isinstance(ca, dict):
@@ -294,6 +301,12 @@ if __name__ == "__main__":
             vals.update(from_metrics(mp)); print("metrics <-", mp)
     if a.run:
         vals.update(from_run(a.run, {"hazard": a.hazard_arm, "placebo": a.placebo_arm, "fix": a.fix_arm}))
+    rm = REPO / "web/report/metrics.json"  # the pooled headline exactly as /report shows it
+    if rm.exists():
+        h = json.loads(rm.read_text()).get("headline") or {}
+        if h.get("effect_pp") is not None:
+            vals.update(POOL_PP=str(h["effect_pp"]), POOL_LO=str(h["lo_pp"]), POOL_HI=str(h["hi_pp"]), POOL_RUNS=str(h["runs"]),
+                        POOL_FIX=f'{h["fix_fail"]["k"]}/{h["fix_fail"]["n"]}', POOL_PLA=f'{h["placebo_fail"]["k"]}/{h["placebo_fail"]["n"]}')
     nj = STORY / "numbers.json"
     if nj.exists():
         vals.update(from_numbers(nj)); print("numbers <-", nj)

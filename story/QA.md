@@ -6,13 +6,13 @@
 The prompt PAN 2 gets is cause-only: it ends at the moment of contact, and a lint blocks outcome words. That box is on screen as "Told PAN 2". The failure is PAN 2's prediction from a photo it had never seen. Then one clause changes while seeds and frame stay fixed, and we measure the difference against a placebo. A text-to-video prompt has no control arm.
 
 **"How do you know the fix caused it, not seed noise?"**
-That is what the placebo arm is for. It runs on the same seeds with an irrelevant change (colour, a label). Effect = P(fail | placebo) − P(fail | control), with a 95% interval. VERIFIED only if the intervals separate, or the effect is ≥ 2/3 with every baseline seed failing. Otherwise the tier is INCONCLUSIVE, and we show it as such. On the benchmark the placebo "worked" {{PLA_K}}/{{PLA_N}} times; that is our noise floor, and it's published.
+That is what the placebo arm is for. It runs on the same seeds with an irrelevant change (colour, a label). Effect = P(fail | placebo) − P(fail | control), with a 95% interval. VERIFIED only if the intervals separate, or the effect is ≥ 2/3 with every baseline seed failing. Otherwise the tier is INCONCLUSIVE, and we show it as such. On the benchmark the placebo "worked" 7/26 times; that is our noise floor, and it's published.
 
 **"Only 3 seeds? Those intervals are wide."**
-Yes, and the interval is shown, so the width is visible rather than hidden. Live runs use K = 3 because of the rate limit (10 clips/min); the benchmark uses K = 5. The tiers are deliberately conservative: a wide interval gives INCONCLUSIVE, never a false VERIFIED. More seeds is just more budget.
+Yes, and the interval is shown, so the width is visible rather than hidden. Live runs use K = 3 because of the rate limit (10 clips/min); the benchmark also uses K = 3, for budget. The tiers are deliberately conservative: a wide interval gives INCONCLUSIVE, never a false VERIFIED. More seeds is just more budget.
 
 **"How do you know the critic is right?"**
-It is blind to the prompt, the caption and the arm, it must cite frames, and it can say "unclear", which scores for nobody. On the benchmark two critics from different models judge every clip: Cohen's κ = {{KAPPA}}. We also publish how often PAN 2's own caption disagrees with its video ({{CAPDIS_PCT}}%), which is why verdicts come from frames.
+It is blind to the prompt, the caption and the arm, it must cite frames, and it can say "unclear", which scores for nobody. On the benchmark two critics from different models judge every clip: Cohen's κ = 0.64. We also publish how often PAN 2's own caption disagrees with its video (29%), which is why verdicts come from frames.
 
 **"Is the physics good enough for safety decisions?"**
 No, and we never say it is. Every screen and the JHA carry "simulation, not a certification; a human decides", which matches IFM's own guidance. What it gives is evidence a safety lead would not otherwise have: the failure, seen in their own photo, and which control changed it. We also publish what breaks it: soft verbs, attribute-only fixes (a lid is ignored), small events in wide shots, and camera drift.
@@ -53,7 +53,7 @@ All of it was built today, by one person directing a fleet of Claude Code agents
 5. (1:40) Counterfactual screen: "Now the experiment. Same seeds: the baseline, a placebo, the fix. One clause apart." Let the rows land. **Stop talking.** Point at the effect interval and the tier.
 6. (2:30) Dose and robustness: "How hard does the hit have to be, and can an adversary find a cause that beats the fix?"
 7. (3:00) JHA screen: "This is the output, in the format safety leads already file."
-8. (3:20) `/report`: "Across {{SCENES}} real scenes: the fix averted {{FIX_K}}/{{FIX_N}}, the placebo {{PLA_K}}/{{PLA_N}}. Critic κ {{KAPPA}}. Every run is also training data: `/dataset`."
+8. (3:20) `/report`: "Across 12 real scenes: the fix averted 19/26, the placebo 7/26. Pooled over all runs, +30 pp, 95% CI [12, 46]. Critic κ 0.64. Every run is also training data: `/dataset`."
 9. (3:50) Close: "See the failure before it happens."
 
 **Fallback ladder**

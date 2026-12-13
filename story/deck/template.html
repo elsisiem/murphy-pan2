@@ -109,7 +109,7 @@ p.lead{font-size:34px;line-height:1.4;color:var(--paper);max-width:1300px}
 .kpi .k{font:600 22px/1.4 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-top:10px}
 .kpi .c{font:400 21px/1.4 Plex,monospace;color:var(--dim);margin-top:6px}
 .kpi.fix .v{color:var(--green)}.kpi.pla .v{color:var(--grey)}.kpi.eff .v{color:var(--amber)}
-.row2{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}
+.row2{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:22px}
 .row2 .kpi .v{font-size:76px}
 /* dataset */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -225,8 +225,8 @@ table.jha td.num{font:500 22px/1.4 Plex,monospace;color:var(--paper);white-space
   <h2 style="font-size:80px">Propose, simulate, judge blind,<br><em>estimate with a control.</em></h2>
   <div class="pipe">
     <div class="box"><div class="n">01</div><h3>Hazards</h3><p>A planner reads the photo and writes three cause-only prompts: actor, violent trigger, named fragile fact. A lint rejects outcome words.</p><div class="who">claude-opus-5-5</div></div>
-    <div class="box"><div class="n">02</div><h3>Monte Carlo</h3><p>PAN 2 rolls each cause forward from the photo on K seeds (K=3 live, 5 bench). P(failure) with a Wilson 95% interval.</p><div class="who">reactor/fast-pan2</div></div>
-    <div class="box"><div class="n">03</div><h3>Blind critics</h3><p>Six frames only: no prompt, no caption, no arm. Failed / held / unclear with cited frames. Two models; Cohen's κ.</p><div class="who">sonnet-5-5 + opus-5-5</div></div>
+    <div class="box"><div class="n">02</div><h3>Monte Carlo</h3><p>PAN 2 rolls each cause forward from the photo on K = 3 seeds, live and in the benchmark. P(failure) with a Wilson 95% interval.</p><div class="who">reactor/fast-pan2</div></div>
+    <div class="box"><div class="n">03</div><h3>Blind critics</h3><p>Eight frames only: no prompt, no caption, no arm. Failed / held / unclear with cited frames. Two models; Cohen's κ.</p><div class="who">sonnet-5-5 + opus-5-5</div></div>
     <div class="box"><div class="n">04</div><h3>Controls</h3><p>One changed fact (elimination, engineering, administrative) and a placebo that changes only colour or label, on the same seeds.</p><div class="who">claude-opus-5-5</div></div>
     <div class="box"><div class="n">05</div><h3>Stress</h3><p>Dose–response sweep of trigger intensity, then an adversarial search for new causes that defeat the control.</p><div class="who">→ JHA report</div></div>
   </div>
@@ -275,7 +275,7 @@ table.jha td.num{font:500 22px/1.4 Plex,monospace;color:var(--paper);white-space
   <p class="lead" style="margin-top:34px;font-size:30px">Threshold: <b style="color:var(--amber)">{{THRESHOLD}}</b></p>
   <div class="cols" style="grid-template-columns:1fr 1fr;gap:60px;margin-top:30px">
     <div class="why"><h3>Adversarial search</h3><p>A planner looks for a <b>new cause</b> the control does not cover (escalate the force, or flank it), each tested on seeds.</p></div>
-    <div class="why"><h3>Robustness</h3><p><b style="font-size:40px;color:var(--amber)">{{ADV_K}} of {{ADV_N}}</b> adversarial causes defeated by the control. {{ADV_NOTE}}</p></div>
+    <div class="why"><h3>Robustness</h3><p><b style="font-size:40px;color:var(--amber)">{{ADV_K}} of {{ADV_N}}</b> escalation seeds broke the control; flanking attacks never did. {{ADV_NOTE}}</p></div>
   </div>
   <div class="tape"></div>
   <div class="foot"><span>Trigger intensity is written as the cause verb (brushes / kicks / slams), everything else byte-identical</span><span>06</span></div>
@@ -299,19 +299,42 @@ table.jha td.num{font:500 22px/1.4 Plex,monospace;color:var(--paper);white-space
   <div class="kicker">07 · The Murphy Report · benchmark and honesty layer</div>
   <h2 style="font-size:76px">{{SCENES}} real scenes. {{CLIPS}} clips. <em>Every number has an n.</em></h2>
   <div class="kpis">
-    <div class="kpi fix"><div class="v">{{FIX_K}}<small>/{{FIX_N}}</small></div><div class="k">Control averted the failure</div><div class="c">{{FIX_PCT}}%</div></div>
-    <div class="kpi pla"><div class="v">{{PLA_K}}<small>/{{PLA_N}}</small></div><div class="k">Placebo “averted” it</div><div class="c">{{PLA_PCT}}% · the noise floor</div></div>
-    <div class="kpi eff"><div class="v">+{{EFFECT_PP}}<small> pp</small></div><div class="k">Effect of the control</div><div class="c">control minus placebo</div></div>
+    <div class="kpi eff"><div class="v">+{{POOL_PP}}<small> pp</small></div><div class="k">Effect of the control · all runs pooled</div><div class="c">95% CI [{{POOL_LO}}, {{POOL_HI}}] · {{POOL_RUNS}} runs · fix failed {{POOL_FIX}}, placebo {{POOL_PLA}}</div></div>
+    <div class="kpi fix"><div class="v">{{FIX_K}}<small>/{{FIX_N}}</small></div><div class="k">Benchmark: control averted it</div><div class="c">{{FIX_PCT}}% · {{SCENES}} scenes, K = 3</div></div>
+    <div class="kpi pla"><div class="v">{{PLA_K}}<small>/{{PLA_N}}</small></div><div class="k">Benchmark: placebo “averted” it</div><div class="c">{{PLA_PCT}}% noise floor · benchmark effect +{{EFFECT_PP}} pp</div></div>
   </div>
   <div class="row2">
-    <div class="kpi"><div class="v">{{BREAK_K}}<small>/{{BREAK_N}}</small></div><div class="k">Hazards that failed</div></div>
-    <div class="kpi"><div class="v">{{VERIFIED_K}}<small>/{{VERIFIED_N}}</small></div><div class="k">Controls verified</div></div>
+    <div class="kpi"><div class="v">{{BREAK_K}}<small>/{{BREAK_N}}</small></div><div class="k">Bench hazards that failed</div></div>
+    <div class="kpi"><div class="v">{{VERIFIED_K}}<small>/{{VERIFIED_N}}</small></div><div class="k">Bench controls verified</div></div>
     <div class="kpi"><div class="v">{{KAPPA}}</div><div class="k">Critic agreement</div><div class="c">{{AGREE_NOTE}}</div></div>
-    <div class="kpi"><div class="v">{{CAPDIS_PCT}}<small>%</small></div><div class="k">PAN 2 caption ≠ video</div></div>
+    <div class="kpi"><div class="v">{{CAPDIS_PCT}}<small>%</small></div><div class="k">PAN 2 caption ≠ video</div><div class="c">{{CAPDIS_K}}/{{CAPDIS_N}} clips</div></div>
+    <div class="kpi"><div class="v">{{QA_K}}<small>/{{QA_N}}</small></div><div class="k">Critic = human label</div><div class="c">{{QA_PCT}}% frame-by-frame audit</div></div>
   </div>
   <p class="small" style="margin-top:22px">{{REPORT_NOTE}}</p>
   <div class="tape"></div>
   <div class="foot"><span>Live at {{PUBLIC_URL}}/report · frozen {{GENERATED}}</span><span>08</span></div>
+</section>
+
+<!-- 8b WHAT WE LEARNED ABOUT PAN 2 -->
+<section class="slide">
+  <div class="kicker">08 · What we learned about PAN 2 · feedback for IFM</div>
+  <h2 style="font-size:76px">What PAN 2 renders,<br><em>and what it ignores.</em></h2>
+  <div class="kpis" style="grid-template-columns:1fr 1fr 1.25fr">
+    <div class="kpi"><div class="v" style="color:var(--amber)">{{CAPDIS_PCT}}<small>%</small></div><div class="k">Caption disagrees with its own video</div>
+      <div class="c">{{CAPDIS_K}}/{{CAPDIS_N}} clips. Against human frame-by-frame labels, PAN 2's caption was right on {{QA_CAP_K}}/{{QA_N}}; the blind frame critic on {{QA_K}}/{{QA_N}}. Verdicts must come from pixels, not the caption.</div></div>
+    <div class="kpi"><div class="v" style="color:var(--amber)">{{PLA_PCT}}<small>%</small></div><div class="k">Placebo variance</div>
+      <div class="c">On the benchmark, an irrelevant change (a colour, a label) on the same seed “averted” the failure {{PLA_K}}/{{PLA_N}} times. One changed word moves the rollout, so a single before/after clip is an anecdote. We report this as the noise floor.</div></div>
+    <div class="kpi"><div class="k" style="margin-top:0">Controls that render</div>
+      <p style="font-size:30px;line-height:1.35;margin:10px 0 18px"><b style="color:var(--green)">Relocation</b> (laid flat, moved away) and <b style="color:var(--green)">barriers</b> (bolted cage, mesh guard).</p>
+      <div class="k">Controls that are ignored</div>
+      <p style="font-size:30px;line-height:1.35;margin-top:10px"><b style="color:var(--red)">Attribute-only</b> changes: a lid on the pot, a rope or strap. The object falls anyway.</p></div>
+  </div>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:60px;margin-top:34px">
+    <p class="small" style="font-size:24px"><b style="color:var(--paper)">Events need violent verbs.</b> “Brushes” or “nudges” produce no event; “slams” or “kicks” on a named fragile object does. The camera also drifts wider over 5 s, which shrinks small events.</p>
+    <p class="small" style="font-size:24px"><b style="color:var(--paper)">The engine refuses to overclaim.</b> Only {{VERIFIED_K}} of {{VERIFIED_N}} benchmark controls reached VERIFIED. A clamped glass rod came back REFUTED (fix failed 3/3 vs placebo 2/3), and we publish it.</p>
+  </div>
+  <div class="tape"></div>
+  <div class="foot"><span>{{SCENES}} openly licensed scenes · 6 domains · K = 3 · {{CLIPS}} clips · two blind critics</span><span>09</span></div>
 </section>
 
 <!-- 9 DATASET -->
@@ -321,12 +344,12 @@ table.jha td.num{font:500 22px/1.4 Plex,monospace;color:var(--paper);white-space
     <div>
       <h2 style="font-size:78px">Every analysis is a<br><em>labelled</em> training set.</h2>
       <p class="lead" style="font-size:28px">The event's own example: “a generator of success and failure clips for training agents.” Minimal pairs: same frame, same seeds, one clause apart, blind-labelled. For robotics and agent-learning teams: failure prediction, reward models, VLM safety evals.</p>
-      <pre class="code">{"scene": "site_03", "domain": "construction",
- "diff": {"from": <b>"a loose board on the edge"</b>,
-          "to":   <b>"a board tied with thick rope"</b>},
+      <pre class="code">{"run": "hero-construction-v2", "domain": "construction",
+ "diff": {"from": <b>"ladder leaning unsecured"</b>,
+          "to":   <b>"ladder in a bolted steel cage"</b>},
  "tier": "verified",
  "arms": {"baseline": [<b>failure</b>, failure, failure],
-          "placebo":  [failure, failure, failure],
+          "placebo":  [failure, failure],
           "control":  [<b>success</b>, success, success]},
  "seeds": [1000, 1001, 1002]}</pre>
       <p class="small" style="margin-top:18px">{{PAIRS_N}} pairs · pairs.jsonl + clips + dataset card · {{PUBLIC_URL}}/dataset</p>
@@ -342,7 +365,7 @@ table.jha td.num{font:500 22px/1.4 Plex,monospace;color:var(--paper);white-space
     </div>
   </div>
   <div class="tape"></div>
-  <div class="foot"><span>Application and tool from one loop</span><span>09</span></div>
+  <div class="foot"><span>Application and tool from one loop</span><span>10</span></div>
 </section>
 
 <!-- 10 NEXT + CLOSE -->

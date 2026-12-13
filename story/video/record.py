@@ -87,12 +87,13 @@ def card(text, sub=""):
     im = Image.new("RGB", (W, H), INK)
     d = ImageDraw.Draw(im)
     f1, f2 = font(88, True), font(38)
-    y = H // 2 - 80
+    y = max(120, H // 2 - 80 - 30 * (sub.count("\n") + 1 if sub else 0))
     for line in text.split("\n"):
         d.text((140, y), line, font=f1, fill=PAPER)
         y += 104
-    if sub:
-        d.text((140, y + 30), sub, font=f2, fill=AMBER)
+    for i, line in enumerate(sub.split("\n") if sub else []):
+        d.text((140, y + 30), line, font=f2, fill=AMBER if i == 0 else PAPER)
+        y += 54
     d.rectangle((140, y + 110, 180, y + 160), fill=AMBER)  # the cursor block
     return im
 
@@ -102,7 +103,10 @@ def caption(im, text):
         return im
     im = im.copy()
     d = ImageDraw.Draw(im, "RGBA")
-    f = font(40)
+    size = 40
+    f = font(size)
+    while d.textlength(text, font=f) > W - 160 and size > 26:  # shrink long captions to fit one line
+        size -= 2; f = font(size)
     tw = d.textlength(text, font=f)
     x, y = (W - tw) / 2, H - 230
     d.rectangle((x - 28, y - 18, x + tw + 28, y + 58), fill=(13, 13, 15, 220))
