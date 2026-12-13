@@ -1,0 +1,218 @@
+[
+ {
+  "id": "hero_site",
+  "domain": "construction",
+  "source_url": "Wikimedia Commons (see tests/RESULTS.md; tests/photos/site.jpg)",
+  "licence": "openly licensed (Wikimedia Commons)",
+  "author": "see source",
+  "title": "scaffold with worker on upper plank",
+  "description": "worker on upper scaffold plank with loose board (hero)"
+ },
+ {
+  "id": "construction_01",
+  "domain": "construction",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Painting_Time.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Sundaram Perumal",
+  "title": "Painting Time.jpg",
+  "description": "a worker on a scaffold tower by a leaning wooden ladder, loose planks and a bucket"
+ },
+ {
+  "id": "construction_02",
+  "domain": "construction",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Baustelle_Weimar_1906-0698.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Mozzihh",
+  "title": "Baustelle Weimar 1906-0698.jpg",
+  "description": "steel paint cans stacked beside a barrier on a plywood edge"
+ },
+ {
+  "id": "construction_03",
+  "domain": "construction",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Atconstruction.JPG",
+  "licence": "CC BY-SA 3.0",
+  "author": "Atconstruction28",
+  "title": "Atconstruction.JPG",
+  "description": "interior wood-stud framing with ladder and tools on a bench"
+ },
+ {
+  "id": "warehouse_01",
+  "domain": "warehouse",
+  "source_url": "https://commons.wikimedia.org/wiki/File:100116-F-2082O-0168_(4279954572).jpg",
+  "licence": "Public domain",
+  "author": "US Air Force from USA",
+  "title": "100116-F-2082O-0168 (4279954572).jpg",
+  "description": "forklift beside a wrapped pallet stack of water bottles in a large warehouse"
+ },
+ {
+  "id": "warehouse_02",
+  "domain": "warehouse",
+  "source_url": "https://commons.wikimedia.org/wiki/File:100116-F-2442B-047_(4279212821).jpg",
+  "licence": "Public domain",
+  "author": "US Air Force from USA",
+  "title": "100116-F-2442B-047 (4279212821).jpg",
+  "description": "stacked wrapped pallets with a forklift behind in a warehouse"
+ },
+ {
+  "id": "warehouse_03",
+  "domain": "warehouse",
+  "source_url": "https://commons.wikimedia.org/wiki/File:21st_TSC,_839th_Transportation_Battalion_and_%22Rakkasans%22_project_power_through_the_Port_of_Livorno_(8113455).jpg",
+  "licence": "Public domain",
+  "author": "U.S. Army photo by Elena Baladelli",
+  "title": "21st TSC, 839th Transportation Battalion and \"Rakkasans\" project power through the Port of Livorno (8113455).jpg",
+  "description": "forklift carrying a shipping container on a quay"
+ },
+ {
+  "id": "warehouse_04",
+  "domain": "warehouse",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Fruits_and_vegetables_pallets_01.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Amanda Coolidge from Victoria, Canada",
+  "title": "Fruits and vegetables pallets 01.jpg",
+  "description": "tall stack of wooden fruit crates on a pavement edge"
+ },
+ {
+  "id": "robot_01",
+  "domain": "robot",
+  "source_url": "https://commons.wikimedia.org/wiki/File:F%C3%B6rderanlage_Heute.jpg",
+  "licence": "CC BY-SA 3.0",
+  "author": "TrapoAG",
+  "title": "Förderanlage Heute.jpg",
+  "description": "robot arm palletizing at a gantry workcell"
+ },
+ {
+  "id": "robot_02",
+  "domain": "robot",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ibeltinaction.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Purple Rain 1965",
+  "title": "Ibeltinaction.jpg",
+  "description": "collaborative robot arm moving boxes on a conveyor"
+ },
+ {
+  "id": "robot_03",
+  "domain": "robot",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Bras_robotis%C3%A9s.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Gzen92",
+  "title": "Bras robotisés.jpg",
+  "description": "three robot arms on desks in a glass showcase"
+ },
+ {
+  "id": "lab_01",
+  "domain": "lab",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Analytics.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "ElNokko",
+  "title": "Analytics.jpg",
+  "description": "flasks and bottles of coloured liquid on a lab bench tray"
+ },
+ {
+  "id": "lab_02",
+  "domain": "lab",
+  "source_url": "https://commons.wikimedia.org/wiki/File:03.20_%E7%B8%BD%E7%B5%B1%E8%A6%96%E5%AF%9F%E8%A1%9B%E7%94%9F%E7%A6%8F%E5%88%A9%E9%83%A8%E7%96%BE%E7%97%85%E7%AE%A1%E5%88%B6%E7%BD%B2%E6%AA%A2%E9%A9%97%E5%8F%8A%E7%96%AB%E8%8B%97%E7%A0%94%E8%A3%BD%E4%B8%AD%E5%BF%83-%E5%9A%B4%E9%87%8D%E7%89%B9%E6%AE%8A%E5%82%B3%E6%9F%93%E6%80%A7%E8%82%BA%E7%82%8E%E6%AA%A2%E9%A9%97%E5%AF%A6%E9%A9%97%E5%AE%A4_(49678219698).jpg",
+  "licence": "CC BY 2.0",
+  "author": "總統府",
+  "title": "03.20 總統視察衛生福利部疾病管制署檢驗及疫苗研製中心-嚴重特殊傳染性肺炎檢驗實驗室 (49678219698).jpg",
+  "description": "pipettes, bottles and tip boxes inside a lab hood"
+ },
+ {
+  "id": "lab_03",
+  "domain": "lab",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Chemistry_competition_MB.jpg",
+  "licence": "CC BY 4.0",
+  "author": "Miha Bukleski",
+  "title": "Chemistry competition MB.jpg",
+  "description": "glassware (funnel, burette) at the edge of a lab bench"
+ },
+ {
+  "id": "gym_01",
+  "domain": "gym",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Baldwin_Wallace_Packard_Athletic_Center_(10240204415).jpg",
+  "licence": "CC BY 2.0",
+  "author": "Erik Drost",
+  "title": "Baldwin Wallace Packard Athletic Center (10240204415).jpg",
+  "description": "barbell resting in a squat rack"
+ },
+ {
+  "id": "gym_02",
+  "domain": "gym",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Olympic_barbell_at_FIBO_2019_in_Cologne,_Germany_(47952458387).jpg",
+  "licence": "CC BY 2.0",
+  "author": "dronepicr",
+  "title": "Olympic barbell at FIBO 2019 in Cologne, Germany (47952458387).jpg",
+  "description": "loaded barbell on the gym floor, dumbbell rack behind"
+ },
+ {
+  "id": "gym_03",
+  "domain": "gym",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dumbells_and_free_weights_in_a_gym.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "KeepActive Australia from Melbourne, VIC, Australia",
+  "title": "Dumbells and free weights in a gym.jpg",
+  "description": "dumbbell racks and benches in a gym"
+ },
+ {
+  "id": "gym_04",
+  "domain": "gym",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Olympic_barbell.jpg",
+  "licence": "CC BY-SA 3.0",
+  "author": "Tomáš Pilík",
+  "title": "Olympic barbell.jpg",
+  "description": "barbell with plates on a gym floor"
+ },
+ {
+  "id": "kitchen_01",
+  "domain": "kitchen",
+  "source_url": "https://commons.wikimedia.org/wiki/File:2013-365-251_All_Burners_Going_for_Apple_Sauce_(9705348585).jpg",
+  "licence": "CC BY 2.0",
+  "author": "cogdogblog",
+  "title": "2013-365-251 All Burners Going for Apple Sauce (9705348585).jpg",
+  "description": "pots and pans on a stove with condiments behind"
+ },
+ {
+  "id": "kitchen_02",
+  "domain": "kitchen",
+  "source_url": "https://commons.wikimedia.org/wiki/File:2025-03-16_Regio-Messe_L%C3%96_024.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Ahmet Düz, Dreiländer- &amp; Oberrheinfotograf",
+  "title": "2025-03-16 Regio-Messe LÖ 024.jpg",
+  "description": "stainless pots with lids on a counter"
+ },
+ {
+  "id": "kitchen_03",
+  "domain": "kitchen",
+  "source_url": "https://commons.wikimedia.org/wiki/File:All-Clad_Copper_Core_pots.jpeg",
+  "licence": "CC BY 2.0",
+  "author": "Didriks from Cambridge, MA, USA",
+  "title": "All-Clad Copper Core pots.jpeg",
+  "description": "stack of saucepans with lids on a wooden counter"
+ },
+ {
+  "id": "office_01",
+  "domain": "office",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Aula_caritas_avila.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Fernando.rmartin",
+  "title": "Aula caritas avila.jpg",
+  "description": "row of monitors on desks in a computer room"
+ },
+ {
+  "id": "office_02",
+  "domain": "office",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Aula_de_Rob%C3%B3tica_Educativa.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Robotairon",
+  "title": "Aula de Robótica Educativa.jpg",
+  "description": "desk with equipment, a monitor and shelves in a workroom"
+ },
+ {
+  "id": "office_03",
+  "domain": "office",
+  "source_url": "https://commons.wikimedia.org/wiki/File:0X8A2797.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Divyakantl",
+  "title": "0X8A2797.jpg",
+  "description": "meeting table with chairs, wall monitor and bookshelves"
+ }
+]

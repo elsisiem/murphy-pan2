@@ -1,0 +1,5 @@
+[
+ {"id":"hero_site","scene":"hero_site","domain":"construction","why":"Proven in tests: worker on upper scaffold plank kicks a loose board; tied-with-rope fix renders cleanly. Hero 1 (construction first)."},
+ {"id":"hero_dock","scene":"warehouse_01","domain":"warehouse","why":"Forklift beside a tall shrink-wrapped pallet stack; strong causes (forklift slams the stack base); fix = strapping/barrier. Large mid-frame objects."},
+ {"id":"hero_lab","scene":"lab_01","domain":"lab","why":"Flasks and bottles of coloured liquid on a bench tray near the edge; spill/shatter is visually unambiguous; fix = move to a rimmed tray/back of bench."}
+]
