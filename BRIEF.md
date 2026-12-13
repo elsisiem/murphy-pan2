@@ -7,6 +7,6 @@
 - LLM calls go through `agents/llm.py` (L2): `call_json(model, system, user_text, images=[paths], schema)`. It uses the anthropic SDK if ANTHROPIC_API_KEY is set, else falls back to headless `claude -p` (env: unset CLAUDECODE and CLAUDE_CODE_SSE_PORT, set CLAUDE_CODE_ENTRYPOINT=claude-vscode; ~6 s per call) with images passed as file paths for it to Read.
 - Data: runs/<id>/run.json (full state after every event) + clips; event stream SSE GET /api/runs/<id>/events with events: scene, attacks, clip_ready{arm}, verdict{arm}, fix, tier, score, concession, error. JSON shapes = SCOPE.md §5.
 - No ffmpeg on box: use `imageio-ffmpeg` (pip) for any video work; OpenCV (`pip install opencv-python-headless`) for frames.
-- Python deps: pip install --user into system python is OK (fastapi uvicorn httpx pillow anthropic opencv-python-headless imageio-ffmpeg qrcode sse-starlette).
+- Python: use /home/hatem/pan2hack/venv/bin/python (deps installed: fastapi uvicorn httpx pillow anthropic opencv-python-headless imageio-ffmpeg sse-starlette qrcode python-multipart); add with its pip.
 - RAM is tight (15 GB, other jobs running): ≤1 browser, ≤2 tabs, close when done. Don't run Playwright suites with traces.
 - Clock: 2:15 interfaces, 2:45 headless E2E, 3:10 live UI, 3:30 MUST done, 4:15 freeze. Work in the foreground; don't end your turn "waiting on background work". Final message ≤10 lines: what works, what doesn't, how to run.
