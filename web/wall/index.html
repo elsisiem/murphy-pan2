@@ -63,7 +63,7 @@ function row(r,j){
    '<td>'+top+'<div class="mono">'+esc(r.domain||'')+'</div></td>'+
    '<td class="num">'+(h?ci(h.p,h.lo,h.hi)+'<div class="mono">'+h.k+'/'+h.n+' clips</div>':'–')+'</td>'+
    '<td class="num">'+(c?pp(c.effect,(c.effect_ci||[])[0],(c.effect_ci||[])[1]):pp(r.effect,null,null).replace(/ \[.*/,''))+'</td>'+
-   '<td>'+(t?'<span class="tier '+esc(t)+'">'+esc(t)+'</span>':'<span class="mono">–</span>')+'</td>'+
+   '<td>'+(t?'<span class="tier '+esc(t)+'">'+esc(t.replace(/_/g,' '))+'</span>':'<span class="mono">–</span>')+'</td>'+
    '<td class="hide mono" style="word-break:break-all">'+esc(id)+'</td>'+
    '<td><a href="jha.html?id='+encodeURIComponent(id)+'">Job Hazard Analysis</a></td></tr>'}
 async function load(){
