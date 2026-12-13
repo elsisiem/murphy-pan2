@@ -41,6 +41,14 @@ html,body{background:#0b0a09}
 .sh-title{font:700 40px/1.05 var(--f-ui);letter-spacing:-.02em;text-transform:none}
 .sh-sub{text-transform:none;letter-spacing:0}
 
+/* ---- panels: smoked glass, amber rim ---- */
+.haz,.dose-thr,.cf-band,.dose-chart,.rob-sum{border:0;border-radius:var(--g-r);corner-shape:squircle;background:rgba(18,16,13,.62);
+  box-shadow:inset 0 1px 0 rgba(255,200,96,.42),inset 0 0 0 1px rgba(255,255,255,.07),0 18px 40px -24px rgba(0,0,0,.85);
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
+.haz{padding:18px 20px 16px}
+.scene-line{font:400 19px/1.45 var(--f-ui)}
+.haz-s{text-transform:none;letter-spacing:0;font-family:var(--f-ui)}
+
 /* ---- home (idle) ---- */
 #s-idle{padding:22px 56px 20px;gap:48px;align-items:stretch}
 .idle-h{font-size:70px;margin:6px 0 0;max-width:1250px}
@@ -106,3 +114,6 @@ html,body{background:#0b0a09}
   body[data-screen="idle"] .foot-r{display:block}
   .sim-label{display:inline-flex}
 }
+.cf-band{padding:16px 22px;margin-top:8px;border-top:0}
+.vchip{border-radius:5px}
+.lint{border-radius:5px}
