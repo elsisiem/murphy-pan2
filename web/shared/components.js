@@ -1,8 +1,10 @@
 /* MURPHY shared UI helpers — web/shared/components.js (L3). No build step.
    <script src="/shared/components.js"></script>  →  window.MurphyUI
-     MurphyUI.stamp('broke')                → <span class="stamp stamp--broke land">BROKE</span>
+     MurphyUI.stamp('verified')             → <span class="stamp stamp--verified land">VERIFIED</span>  (verified | inconclusive | refuted)
      MurphyUI.pin(1, {x:.58,y:.34})         → absolutely-positioned numbered pin (parent must be position:relative)
-     MurphyUI.scoreboard(el)                → {set({murphy, you})} flip counter
+     MurphyUI.wilson(k, n)                  → {k,n,p,lo,hi}  Wilson 95% interval;  MurphyUI.diffCI(a, b) → {d,lo,hi} (Newcombe)
+     MurphyUI.ciBar(est, {tone, signed})    → 0..1 track with interval band + point; el.set(est) to update
+     MurphyUI.vchip('broke'|'held'|'unclear') → small per-clip verdict chip
      MurphyUI.typer(el, {cps})              → {say(text) → Promise, clear()}
      MurphyUI.diff(prompt, from, to, kind)  → <p class="diff"> with del/ins around the one changed clause
 */
@@ -21,7 +23,7 @@
     document.body.appendChild(d.firstChild);
   }
 
-  const STAMP_TEXT={broke:'BROKE',held:'HELD',unclear:'UNCLEAR',verified:'VERIFIED',inconclusive:'INCONCLUSIVE',broken:'BROKEN',pending:'PENDING'};
+  const STAMP_TEXT={verified:'VERIFIED',inconclusive:'INCONCLUSIVE',refuted:'REFUTED',broken:'REFUTED'};
   function stamp(kind,opts={}){
     injectInk();
     const k=String(kind||'unclear').toLowerCase();
@@ -39,24 +41,26 @@
     return e;
   }
 
-  function flipCell(){
-    const c=h('span','flip');let v=null;
-    const cur=h('span','new','0');c.append(cur);
-    return {el:c,set(n){n=String(n);if(n===v)return;const first=v===null;const prev=v;v=n;
-      c.querySelectorAll('.old').forEach(o=>o.remove());
-      if(first){cur.textContent=n;return}
-      const old=h('span','old',prev);cur.textContent=n;c.append(old);
-      c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
-      old.addEventListener('animationend',()=>old.remove(),{once:true});}};
+  /* ---- statistics: Wilson score interval, Newcombe interval for a difference of proportions */
+  function wilson(k,n,z){z=z||1.96;if(!n)return {k:0,n:0,p:null,lo:0,hi:1};
+    const p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,w=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;
+    return {k,n,p,lo:Math.max(0,c-w),hi:Math.min(1,c+w)}}
+  function diffCI(a,b){ // a.p - b.p
+    if(!a||!b||a.p==null||b.p==null)return null;const d=a.p-b.p;
+    return {d,lo:Math.max(-1,d-Math.sqrt(Math.pow(a.p-a.lo,2)+Math.pow(b.hi-b.p,2))),hi:Math.min(1,d+Math.sqrt(Math.pow(a.hi-a.p,2)+Math.pow(b.p-b.lo,2)))}}
+  const f2=x=>x==null||isNaN(x)?'–':(Math.round(x*100)/100).toFixed(2).replace(/^(-?)0\./,'$1.');
+  /* 0..1 track (or -1..1 with opts.signed) with the interval band, caps and point estimate */
+  function ciBar(est,opts={}){
+    const e=h('div','ci'+(opts.tone?' ci--'+opts.tone:''));const lo0=opts.signed?-1:0,span=opts.signed?2:1;
+    const X=v=>((v-lo0)/span*100)+'%';
+    e.append(h('i','trk'));(opts.signed?[-1,-.5,0,.5,1]:[0,.25,.5,.75,1]).forEach(v=>{const t=h('i','tk'+(v===0&&opts.signed?' z':''));t.style.left=X(v);e.append(t)});
+    const band=h('i','band'),c1=h('i','cap'),c2=h('i','cap'),pt=h('i','pt');e.append(band,c1,c2,pt);
+    if(opts.axis!==false)(opts.signed?[-1,0,1]:[0,.5,1]).forEach((v,i)=>{const a=h('span','ax'+(i===2?' r':''),opts.signed&&v>0?'+1':String(v));a.style.left=X(v);e.append(a)});
+    function set(s){const p=s&&(s.p!=null?s.p:s.d);if(!s||p==null){e.classList.add('empty');return}
+      e.classList.remove('empty');band.style.left=X(s.lo);band.style.width=((s.hi-s.lo)/span*100)+'%';c1.style.left=X(s.lo);c2.style.left='calc('+X(s.hi)+' - 2px)';pt.style.left=X(p)}
+    set(est);e.set=set;return e;
   }
-  function scoreboard(el,opts={}){
-    el.classList.add('score');if(opts.xl)el.classList.add('score--xl');el.textContent='';
-    const m=flipCell(),y=flipCell();
-    const a=h('span','side');a.append(h('span','who who--murphy','MURPHY'),m.el);
-    const b=h('span','side');b.append(y.el,h('span','who who--you',opts.youLabel||'YOU'));
-    el.append(a,h('span','dot'),b);
-    return {set(s){m.set(s&&s.murphy!=null?s.murphy:0);y.set(s&&s.you!=null?s.you:0)}};
-  }
+  function vchip(v){const k=String(v||'pending').toLowerCase();return h('span','vchip vchip--'+k,{broke:'Failed',held:'Held',unclear:'Unclear',pending:'Rendering'}[k]||k)}
 
   function typer(el,opts={}){
     const cps=opts.cps||34;let token=0;
@@ -81,5 +85,5 @@
     return p;
   }
 
-  window.MurphyUI={h,injectInk,stamp,pin,scoreboard,typer,diff,STAMP_TEXT};
+  window.MurphyUI={h,injectInk,stamp,pin,typer,diff,wilson,diffCI,ciBar,vchip,f2,STAMP_TEXT};
 })();

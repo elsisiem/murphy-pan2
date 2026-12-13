@@ -7,9 +7,9 @@
           onEvent({seq, t, type, data})  — named SSE events and plain `data:` messages both work;
           events with seq <= afterSeq (already replayed from run.json) are dropped.
      .replay(run, onEvent, {speed})        → {stop()}  re-emit run.events on their recorded clock
-   Event types: scene, attacks, wave, clip_ready, verdict, headline, fix, tier, line, score, concession, error, done */
+   Event types: scene, attacks, wave, clip_ready, verdict, headline, fix, estimate, effect, tier, dose, robustness, report_ready, error, done */
 (function(){
-  const TYPES=['scene','attacks','wave','clip_ready','verdict','headline','fix','tier','line','score','concession','error','done','queue'];
+  const TYPES=["scene","attacks","wave","clip_ready","verdict","headline","fix","estimate","effect","tier","dose","robustness","report_ready","line","score","concession","error","done","queue"];
   async function getJSON(url,opts){try{const r=await fetch(url,Object.assign({cache:'no-store'},opts));if(!r.ok)return null;return await r.json()}catch(e){return null}}
   const loadRun=id=>getJSON('/api/runs/'+encodeURIComponent(id));
   const current=()=>getJSON('/api/stage/current');

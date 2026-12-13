@@ -1,4 +1,4 @@
-/* MURPHY shared components — stamp, pin, scoreboard, cursor, tape, diff, labels.
+/* MURPHY shared components — stamp, pin, estimate bar, verdict chip, cursor, tape, diff, labels.
    Needs tokens.css. Stamps look best with MurphyUI.injectInk() (components.js). */
 
 /* ---- amber cursor + typed line ---------------------------------------- */
@@ -23,7 +23,7 @@
   padding:.16em .3em .1em;border:.085em solid var(--c);border-radius:.12em;
   box-shadow:inset 0 0 0 .05em var(--ink),inset 0 0 0 .085em var(--c);
   background:rgba(13,13,15,.78);transform:rotate(var(--rot));filter:url(#m-ink);transform-origin:50% 50%}
-.stamp--broke,.stamp--broken{--c:var(--red)}
+.stamp--refuted,.stamp--broken,.stamp--broke{--c:var(--red)}
 .stamp--held,.stamp--verified{--c:var(--green)}
 .stamp--unclear,.stamp--inconclusive,.stamp--pending{--c:var(--grey)}
 .stamp--amber{--c:var(--amber)}
@@ -43,22 +43,26 @@
 .pin--sm{--s:28px}
 .pin-chip{display:inline-grid;place-items:center;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--amber);color:var(--ink);font:700 1em/1 var(--f-ui);font-variant-numeric:tabular-nums}
 
-/* ---- flip scoreboard --------------------------------------------------- */
-.score{display:inline-flex;align-items:center;gap:14px;font-family:var(--f-stamp);font-size:30px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
-.score .side{display:inline-flex;align-items:center;gap:10px}
-.score .who--murphy{color:var(--amber)}
-.score .who--you{color:var(--paper)}
-.score .dot{width:.2em;height:.2em;background:var(--grey);border-radius:50%}
-.flip{position:relative;display:inline-block;width:1.25em;height:1.55em;font-size:1.25em;background:var(--ink-2);border:1px solid var(--ink-4);border-radius:.1em;perspective:6em;font-variant-numeric:tabular-nums}
-.flip span{position:absolute;inset:0;display:grid;place-items:center;color:var(--paper);padding-top:.06em}
-.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--ink);z-index:4}
-.flip .old{clip-path:inset(0 0 50% 0);transform-origin:50% 50%;z-index:3;background:var(--ink-2)}
-.flip.go .old{animation:m-flip .32s ease-in both}
-.flip.go .new{animation:m-flip-in .32s steps(1) both}
-@keyframes m-flip{to{transform:rotateX(-90deg)}}
-@keyframes m-flip-in{0%{clip-path:inset(50% 0 0 0)}100%{clip-path:none}}
-.score--xl{font-size:84px;gap:40px}
-.score--xl .side{gap:28px}
+/* ---- estimate: P(failure) with a 95% interval on a 0..1 track ------------ */
+.ci{--c:var(--paper);position:relative;height:34px;min-width:120px}
+.ci--fail{--c:var(--red)}.ci--ok{--c:var(--green)}.ci--placebo{--c:var(--grey)}.ci--amber{--c:var(--amber)}
+.ci .trk{position:absolute;left:0;right:0;top:12px;height:1px;background:var(--ink-4)}
+.ci .tk{position:absolute;top:7px;width:1px;height:11px;background:var(--ink-4)}
+.ci .tk.z{background:var(--grey);top:3px;height:19px}
+.ci .band{position:absolute;top:9px;height:7px;background:var(--c);opacity:.38}
+.ci .cap{position:absolute;top:5px;width:2px;height:15px;background:var(--c)}
+.ci .pt{position:absolute;top:4px;width:17px;height:17px;margin-left:-8.5px;background:var(--c);border:3px solid var(--ink);border-radius:50%}
+.ci .ax{position:absolute;top:24px;font:500 10px/1 var(--f-murphy);color:var(--grey);transform:translateX(-50%)}
+.ci .ax:first-of-type{transform:none}.ci .ax.r{transform:translateX(-100%)}
+.ci.empty .band,.ci.empty .cap,.ci.empty .pt{display:none}
+.est-p{font:600 54px/1 var(--f-ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.est-p small{font:500 15px/1 var(--f-murphy);color:var(--grey);letter-spacing:0;margin-left:10px}
+.est-ci{font:500 15px/1 var(--f-murphy);color:var(--paper-2);font-variant-numeric:tabular-nums}
+
+/* ---- per-clip verdict chip (stamps are reserved for VERIFIED / INCONCLUSIVE / REFUTED) */
+.vchip{display:inline-block;font:700 11px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;padding:4px 6px;color:var(--ink);background:var(--grey)}
+.vchip--broke{background:var(--red)}.vchip--held{background:var(--green)}.vchip--unclear{background:var(--grey)}
+.vchip--pending{background:none;color:var(--grey);box-shadow:inset 0 0 0 1px var(--ink-4)}
 
 /* ---- one-clause diff --------------------------------------------------- */
 .diff{font-family:var(--f-murphy);font-size:20px;line-height:1.6;color:var(--paper-2)}
@@ -72,4 +76,4 @@
 .lint--bad{color:var(--red)}
 .lint--bad::before{width:8px;height:8px;border:0;transform:none;background:linear-gradient(45deg,transparent 42%,currentColor 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,currentColor 42% 58%,transparent 58%)}
 
-@media (prefers-reduced-motion:reduce){.stamp.land,.pin.drop,.pin.drop::after,.flip.go .old,.flip.go .new{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.stamp.land,.pin.drop,.pin.drop::after{animation-duration:.01s}}

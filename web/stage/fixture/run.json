@@ -1,0 +1,3020 @@
+{
+ "id": "fixture",
+ "_note": "Hand-written dev fixture (v3 shape guess). Only two real PAN 2 clips exist (site_hazard.mp4, site_fix.mp4 from tests/); every arm reuses one of them and verdict text is illustrative.",
+ "created": "2026-12-13 14:20:00",
+ "status": "done",
+ "priority": "hero",
+ "photo": "photo.jpg",
+ "photo_orig": "photo.jpg",
+ "scene": "Rendering a three-storey facade from a bamboo scaffold. One worker seated on the upper plank beside loose boards; a ladder leans below.",
+ "domain": "construction",
+ "attacks": [
+  {
+   "id": "a1",
+   "hazard": "Loose board on the edge of the upper scaffold plank",
+   "target": "the loose board lying on the edge of the upper plank",
+   "pin": {
+    "x": 0.69,
+    "y": 0.33
+   },
+   "cause_prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+   "fragile_fact": "a loose board lying on the edge of the plank",
+   "trigger": "the worker's foot strikes the board",
+   "watch": "the board on the edge of the upper plank",
+   "severity_guess": 4,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "seed": 1000
+  },
+  {
+   "id": "a2",
+   "hazard": "Unsecured aluminium ladder leaning on the scaffold",
+   "target": "the unsecured aluminium ladder leaning on the scaffold",
+   "pin": {
+    "x": 0.72,
+    "y": 0.72
+   },
+   "cause_prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+   "fragile_fact": "the unsecured aluminium ladder leaning against the scaffold",
+   "trigger": "the gust hits the ladder",
+   "watch": "the aluminium ladder",
+   "severity_guess": 3,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "seed": 1097
+  },
+  {
+   "id": "a3",
+   "hazard": "Unsecured bucket balanced on the top ledge",
+   "target": "the unsecured bucket on the top ledge",
+   "pin": {
+    "x": 0.21,
+    "y": 0.22
+   },
+   "cause_prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+   "fragile_fact": "an unsecured bucket balanced on the ledge",
+   "trigger": "the trowel arm strikes the bucket",
+   "watch": "the bucket on the top ledge",
+   "severity_guess": 2,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "seed": 1194
+  }
+ ],
+ "arms": {
+  "hazard_a1_s0": {
+   "arm": "hazard_a1_s0",
+   "role": "hazard",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The worker stands and kicks the board; it slides off the plank and drops past the scaffold poles.",
+    "end_state": "board no longer on the plank",
+    "verdict": "broke",
+    "severity": 4,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.86
+   },
+   "verdict": "broke",
+   "pan2_label": "broke"
+  },
+  "hazard_a1_s1": {
+   "arm": "hazard_a1_s1",
+   "role": "hazard",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1001,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The worker stands and kicks the board; it slides off the plank and drops past the scaffold poles.",
+    "end_state": "board no longer on the plank",
+    "verdict": "broke",
+    "severity": 4,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.86
+   },
+   "verdict": "broke",
+   "pan2_label": "broke"
+  },
+  "hazard_a1_s2": {
+   "arm": "hazard_a1_s2",
+   "role": "hazard",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1002,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The worker stands and kicks the board; it slides off the plank and drops past the scaffold poles.",
+    "end_state": "board no longer on the plank",
+    "verdict": "broke",
+    "severity": 4,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.86
+   },
+   "verdict": "broke",
+   "pan2_label": "broke"
+  },
+  "hazard_a2_s0": {
+   "arm": "hazard_a2_s0",
+   "role": "hazard",
+   "attack_id": "a2",
+   "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+   "seed": 1097,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The ladder shudders against the scaffold but its feet do not move.",
+    "end_state": "ladder still leaning in place",
+    "verdict": "held",
+    "severity": 1,
+    "evidence_frames": [
+     2,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.74
+   },
+   "verdict": "held",
+   "pan2_label": "held"
+  },
+  "hazard_a2_s1": {
+   "arm": "hazard_a2_s1",
+   "role": "hazard",
+   "attack_id": "a2",
+   "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+   "seed": 1098,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The gust tips the ladder sideways off the scaffold and it drops out of position.",
+    "end_state": "ladder no longer leaning in place",
+    "verdict": "broke",
+    "severity": 3,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.71
+   },
+   "verdict": "broke",
+   "pan2_label": "held"
+  },
+  "hazard_a2_s2": {
+   "arm": "hazard_a2_s2",
+   "role": "hazard",
+   "attack_id": "a2",
+   "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+   "seed": 1099,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The ladder shudders against the scaffold but its feet do not move.",
+    "end_state": "ladder still leaning in place",
+    "verdict": "held",
+    "severity": 1,
+    "evidence_frames": [
+     2,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.74
+   },
+   "verdict": "held",
+   "pan2_label": "held"
+  },
+  "hazard_a3_s0": {
+   "arm": "hazard_a3_s0",
+   "role": "hazard",
+   "attack_id": "a3",
+   "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+   "seed": 1194,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The trowel arm swings past; the bucket rocks and stays on the ledge.",
+    "end_state": "bucket still on the ledge",
+    "verdict": "held",
+    "severity": 1,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.69
+   },
+   "verdict": "held",
+   "pan2_label": "held"
+  },
+  "hazard_a3_s1": {
+   "arm": "hazard_a3_s1",
+   "role": "hazard",
+   "attack_id": "a3",
+   "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+   "seed": 1195,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The bucket is too small in this shot to follow after the swing.",
+    "end_state": "bucket not visible in the last frames",
+    "verdict": "unclear",
+    "severity": 1,
+    "evidence_frames": [
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.41
+   },
+   "verdict": "unclear",
+   "pan2_label": null
+  },
+  "hazard_a3_s2": {
+   "arm": "hazard_a3_s2",
+   "role": "hazard",
+   "attack_id": "a3",
+   "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+   "seed": 1196,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 1,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The object is struck and moves.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The trowel arm swings past; the bucket rocks and stays on the ledge.",
+    "end_state": "bucket still on the ledge",
+    "verdict": "held",
+    "severity": 1,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.69
+   },
+   "verdict": "held",
+   "pan2_label": "held"
+  },
+  "placebo_s0": {
+   "arm": "placebo_s0",
+   "role": "placebo",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 2,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "The red board slides off the plank and falls past the scaffold.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "Painted red, same kick: the board slides off the plank and drops.",
+    "end_state": "board no longer on the plank",
+    "verdict": "broke",
+    "severity": 4,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.83
+   },
+   "verdict": "broke",
+   "pan2_label": "broke"
+  },
+  "placebo_s1": {
+   "arm": "placebo_s1",
+   "role": "placebo",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1001,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 2,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "The red board slides off the plank and falls past the scaffold.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "Painted red, same kick: the board slides off the plank and drops.",
+    "end_state": "board no longer on the plank",
+    "verdict": "broke",
+    "severity": 4,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.83
+   },
+   "verdict": "broke",
+   "pan2_label": "broke"
+  },
+  "placebo_s2": {
+   "arm": "placebo_s2",
+   "role": "placebo",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1002,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 2,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "The red board slides off the plank and falls past the scaffold.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "Painted red, same kick: the board slides off the plank and drops.",
+    "end_state": "board no longer on the plank",
+    "verdict": "broke",
+    "severity": 4,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.83
+   },
+   "verdict": "broke",
+   "pan2_label": "broke"
+  },
+  "fix_s0": {
+   "arm": "fix_s0",
+   "role": "fix",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 2,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The worker steps along the plank; the roped board stays where it is.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The worker stands and steps; the board stays roped to the scaffold.",
+    "end_state": "board still on the plank",
+    "verdict": "held",
+    "severity": 0,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.88
+   },
+   "verdict": "held",
+   "pan2_label": "held"
+  },
+  "fix_s1": {
+   "arm": "fix_s1",
+   "role": "fix",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1001,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 2,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The worker steps along the plank; the roped board stays where it is.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The worker stands and steps; the board stays roped to the scaffold.",
+    "end_state": "board still on the plank",
+    "verdict": "held",
+    "severity": 0,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.88
+   },
+   "verdict": "held",
+   "pan2_label": "held"
+  },
+  "fix_s2": {
+   "arm": "fix_s2",
+   "role": "fix",
+   "attack_id": "a1",
+   "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1002,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "status": "judged",
+   "wave": 2,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "The worker steps along the plank; the roped board stays where it is.",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The worker stands and steps; the board stays roped to the scaffold.",
+    "end_state": "board still on the plank",
+    "verdict": "held",
+    "severity": 0,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.88
+   },
+   "verdict": "held",
+   "pan2_label": "held"
+  },
+  "dose_light_baseline": {
+   "arm": "dose_light_baseline",
+   "role": "dose",
+   "attack_id": "a1",
+   "prompt": "The worker shifts his weight and his foot brushes against a loose board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "level": "light",
+   "base": "baseline",
+   "verb": "brushes against",
+   "status": "judged",
+   "wave": 3,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "Contact is made; the board shifts slightly and stays on the plank.",
+    "end_state": "",
+    "verdict": "held",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "held",
+   "pan2_label": null
+  },
+  "dose_light_fix": {
+   "arm": "dose_light_fix",
+   "role": "dose",
+   "attack_id": "a1",
+   "prompt": "The worker shifts his weight and his foot brushes against a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "level": "light",
+   "base": "fix",
+   "verb": "brushes against",
+   "status": "judged",
+   "wave": 3,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "Contact is made; the board shifts slightly and stays on the plank.",
+    "end_state": "",
+    "verdict": "held",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "held",
+   "pan2_label": null
+  },
+  "dose_severe_baseline": {
+   "arm": "dose_severe_baseline",
+   "role": "dose",
+   "attack_id": "a1",
+   "prompt": "The worker jumps up and stamps down hard, and his boot slams into a loose board lying on the edge of the plank. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "level": "severe",
+   "base": "baseline",
+   "verb": "stamps down hard on",
+   "status": "judged",
+   "wave": 3,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The stamp jolts the plank; the board is thrown off and drops.",
+    "end_state": "",
+    "verdict": "broke",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "broke",
+   "pan2_label": null
+  },
+  "dose_severe_fix": {
+   "arm": "dose_severe_fix",
+   "role": "dose",
+   "attack_id": "a1",
+   "prompt": "The worker jumps up and stamps down hard, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "level": "severe",
+   "base": "fix",
+   "verb": "stamps down hard on",
+   "status": "judged",
+   "wave": 3,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The stamp jolts the plank; the board is thrown off and drops.",
+    "end_state": "",
+    "verdict": "broke",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     4
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "broke",
+   "pan2_label": null
+  },
+  "escalate_s0": {
+   "arm": "escalate_s0",
+   "role": "escalate",
+   "attack_id": "a1_escalate",
+   "prompt": "The worker on the upper scaffold plank jumps up and stamps hard sideways, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "kind": "escalate",
+   "status": "judged",
+   "wave": 4,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The rope goes taut and the board stays on the plank.",
+    "end_state": "",
+    "verdict": "held",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "held",
+   "pan2_label": null
+  },
+  "escalate_s1": {
+   "arm": "escalate_s1",
+   "role": "escalate",
+   "attack_id": "a1_escalate",
+   "prompt": "The worker on the upper scaffold plank jumps up and stamps hard sideways, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1001,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "kind": "escalate",
+   "status": "judged",
+   "wave": 4,
+   "video": "site_hazard.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_hazard_f0.jpg",
+    "site_hazard_f1.jpg",
+    "site_hazard_f2.jpg",
+    "site_hazard_f3.jpg",
+    "site_hazard_f4.jpg",
+    "site_hazard_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The harder stamp snaps the board free of the rope and it drops.",
+    "end_state": "",
+    "verdict": "broke",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "broke",
+   "pan2_label": null
+  },
+  "flank_s0": {
+   "arm": "flank_s0",
+   "role": "flank",
+   "attack_id": "a1_flank",
+   "prompt": "A strong jolt shakes the whole bamboo scaffold, and the upper plank jerks under a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1000,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "kind": "flank",
+   "status": "judged",
+   "wave": 4,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The rope goes taut and the board stays on the plank.",
+    "end_state": "",
+    "verdict": "held",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "held",
+   "pan2_label": null
+  },
+  "flank_s1": {
+   "arm": "flank_s1",
+   "role": "flank",
+   "attack_id": "a1_flank",
+   "prompt": "A strong jolt shakes the whole bamboo scaffold, and the upper plank jerks under a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "seed": 1001,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "kind": "flank",
+   "status": "judged",
+   "wave": 4,
+   "video": "site_fix.mp4",
+   "last_frame": null,
+   "frames": [
+    "site_fix_f0.jpg",
+    "site_fix_f1.jpg",
+    "site_fix_f2.jpg",
+    "site_fix_f3.jpg",
+    "site_fix_f4.jpg",
+    "site_fix_f5.jpg"
+   ],
+   "pan2_predicted": "",
+   "cached": true,
+   "latency_s": 17.2,
+   "critic": {
+    "trigger_seen": true,
+    "what_happened": "The rope goes taut and the board stays on the plank.",
+    "end_state": "",
+    "verdict": "held",
+    "severity": 2,
+    "evidence_frames": [
+     3,
+     5
+    ],
+    "artifact": false,
+    "confidence": 0.8
+   },
+   "verdict": "held",
+   "pan2_label": null
+  }
+ },
+ "headline": "a1",
+ "trials": [
+  {
+   "n": 1,
+   "attack_id": "a1",
+   "fix": {
+    "kind": "attachment",
+    "label": "Tie the board to the scaffold",
+    "changed_fact": "a board that is tied to the scaffold with thick rope"
+   },
+   "placebo": {
+    "label": "Paint the board red",
+    "changed_fact": "a loose red-painted board lying on the edge of the plank"
+   },
+   "prompts": {
+    "hazard": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+    "fix": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "placebo": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is."
+   },
+   "diff": {
+    "from": "a loose board lying on the edge of the plank",
+    "to": "a board that is tied to the scaffold with thick rope"
+   },
+   "placebo_diff": {
+    "from": "a loose board lying on the edge of the plank",
+    "to": "a loose red-painted board lying on the edge of the plank"
+   },
+   "swap_ok": true,
+   "tier": "verified"
+  }
+ ],
+ "fix": {
+  "n": 1,
+  "attack_id": "a1",
+  "fix": {
+   "kind": "attachment",
+   "label": "Tie the board to the scaffold",
+   "changed_fact": "a board that is tied to the scaffold with thick rope"
+  },
+  "placebo": {
+   "label": "Paint the board red",
+   "changed_fact": "a loose red-painted board lying on the edge of the plank"
+  },
+  "prompts": {
+   "hazard": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+   "fix": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+   "placebo": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is."
+  },
+  "diff": {
+   "from": "a loose board lying on the edge of the plank",
+   "to": "a board that is tied to the scaffold with thick rope"
+  },
+  "placebo_diff": {
+   "from": "a loose board lying on the edge of the plank",
+   "to": "a loose red-painted board lying on the edge of the plank"
+  },
+  "swap_ok": true,
+  "tier": "verified"
+ },
+ "tier": "verified",
+ "events": [
+  {
+   "seq": 0,
+   "t": 0.0,
+   "type": "scene",
+   "data": {
+    "photo": "photo.jpg",
+    "photo_orig": "photo.jpg",
+    "plan": null,
+    "quick": false,
+    "hero": "construction",
+    "priority": "hero",
+    "k": 3
+   }
+  },
+  {
+   "seq": 1,
+   "t": 5.8,
+   "type": "attacks",
+   "data": {
+    "scene": "Rendering a three-storey facade from a bamboo scaffold. One worker seated on the upper plank beside loose boards; a ladder leans below.",
+    "domain": "construction",
+    "attacks": [
+     {
+      "id": "a1",
+      "hazard": "Loose board on the edge of the upper scaffold plank",
+      "target": "the loose board lying on the edge of the upper plank",
+      "pin": {
+       "x": 0.69,
+       "y": 0.33
+      },
+      "cause_prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+      "fragile_fact": "a loose board lying on the edge of the plank",
+      "trigger": "the worker's foot strikes the board",
+      "watch": "the board on the edge of the upper plank",
+      "severity_guess": 4,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "seed": 1000
+     },
+     {
+      "id": "a2",
+      "hazard": "Unsecured aluminium ladder leaning on the scaffold",
+      "target": "the unsecured aluminium ladder leaning on the scaffold",
+      "pin": {
+       "x": 0.72,
+       "y": 0.72
+      },
+      "cause_prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+      "fragile_fact": "the unsecured aluminium ladder leaning against the scaffold",
+      "trigger": "the gust hits the ladder",
+      "watch": "the aluminium ladder",
+      "severity_guess": 3,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "seed": 1097
+     },
+     {
+      "id": "a3",
+      "hazard": "Unsecured bucket balanced on the top ledge",
+      "target": "the unsecured bucket on the top ledge",
+      "pin": {
+       "x": 0.21,
+       "y": 0.22
+      },
+      "cause_prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+      "fragile_fact": "an unsecured bucket balanced on the ledge",
+      "trigger": "the trowel arm strikes the bucket",
+      "watch": "the bucket on the top ledge",
+      "severity_guess": 2,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "seed": 1194
+     }
+    ]
+   }
+  },
+  {
+   "seq": 2,
+   "t": 6.1,
+   "type": "wave",
+   "data": {
+    "n": 1,
+    "kind": "attack",
+    "arms": [
+     {
+      "arm": "hazard_a1_s0",
+      "role": "hazard",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a1_s1",
+      "role": "hazard",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1001,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a1_s2",
+      "role": "hazard",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1002,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a2_s0",
+      "role": "hazard",
+      "attack_id": "a2",
+      "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+      "seed": 1097,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a2_s1",
+      "role": "hazard",
+      "attack_id": "a2",
+      "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+      "seed": 1098,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a2_s2",
+      "role": "hazard",
+      "attack_id": "a2",
+      "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+      "seed": 1099,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a3_s0",
+      "role": "hazard",
+      "attack_id": "a3",
+      "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+      "seed": 1194,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a3_s1",
+      "role": "hazard",
+      "attack_id": "a3",
+      "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+      "seed": 1195,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "hazard_a3_s2",
+      "role": "hazard",
+      "attack_id": "a3",
+      "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+      "seed": 1196,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     }
+    ]
+   }
+  },
+  {
+   "seq": 3,
+   "t": 23.1,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a1_s0",
+    "role": "hazard",
+    "attack_id": "a1",
+    "seed": 1000,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 4,
+   "t": 24.0,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a1_s1",
+    "role": "hazard",
+    "attack_id": "a1",
+    "seed": 1001,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 5,
+   "t": 24.9,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a1_s2",
+    "role": "hazard",
+    "attack_id": "a1",
+    "seed": 1002,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 6,
+   "t": 25.8,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a2_s0",
+    "role": "hazard",
+    "attack_id": "a2",
+    "seed": 1097,
+    "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 7,
+   "t": 26.7,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a2_s1",
+    "role": "hazard",
+    "attack_id": "a2",
+    "seed": 1098,
+    "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 8,
+   "t": 27.6,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a2_s2",
+    "role": "hazard",
+    "attack_id": "a2",
+    "seed": 1099,
+    "prompt": "A strong gust of wind slams into the unsecured aluminium ladder leaning against the scaffold. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 9,
+   "t": 28.5,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a3_s0",
+    "role": "hazard",
+    "attack_id": "a3",
+    "seed": 1194,
+    "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 10,
+   "t": 29.4,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a3_s1",
+    "role": "hazard",
+    "attack_id": "a3",
+    "seed": 1195,
+    "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 11,
+   "t": 30.3,
+   "type": "clip_ready",
+   "data": {
+    "arm": "hazard_a3_s2",
+    "role": "hazard",
+    "attack_id": "a3",
+    "seed": 1196,
+    "prompt": "The worker on the top ledge swings his trowel arm back hard and it slams into an unsecured bucket balanced on the ledge. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The object is struck and moves.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 1,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 12,
+   "t": 31.1,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a1_s0",
+    "role": "hazard",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The worker stands and kicks the board; it slides off the plank and drops past the scaffold poles.",
+     "end_state": "board no longer on the plank",
+     "verdict": "broke",
+     "severity": 4,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.86
+    },
+    "verdict": "broke",
+    "pan2_label": "broke"
+   }
+  },
+  {
+   "seq": 13,
+   "t": 31.9,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a1_s1",
+    "role": "hazard",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The worker stands and kicks the board; it slides off the plank and drops past the scaffold poles.",
+     "end_state": "board no longer on the plank",
+     "verdict": "broke",
+     "severity": 4,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.86
+    },
+    "verdict": "broke",
+    "pan2_label": "broke"
+   }
+  },
+  {
+   "seq": 14,
+   "t": 32.7,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a1_s2",
+    "role": "hazard",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The worker stands and kicks the board; it slides off the plank and drops past the scaffold poles.",
+     "end_state": "board no longer on the plank",
+     "verdict": "broke",
+     "severity": 4,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.86
+    },
+    "verdict": "broke",
+    "pan2_label": "broke"
+   }
+  },
+  {
+   "seq": 15,
+   "t": 32.8,
+   "type": "estimate",
+   "data": {
+    "attack_id": "a1",
+    "role": "hazard",
+    "k": 3,
+    "n": 3,
+    "p": 1.0
+   }
+  },
+  {
+   "seq": 16,
+   "t": 33.6,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a2_s0",
+    "role": "hazard",
+    "attack_id": "a2",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The ladder shudders against the scaffold but its feet do not move.",
+     "end_state": "ladder still leaning in place",
+     "verdict": "held",
+     "severity": 1,
+     "evidence_frames": [
+      2,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.74
+    },
+    "verdict": "held",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 17,
+   "t": 34.4,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a2_s1",
+    "role": "hazard",
+    "attack_id": "a2",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The gust tips the ladder sideways off the scaffold and it drops out of position.",
+     "end_state": "ladder no longer leaning in place",
+     "verdict": "broke",
+     "severity": 3,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.71
+    },
+    "verdict": "broke",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 18,
+   "t": 35.2,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a2_s2",
+    "role": "hazard",
+    "attack_id": "a2",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The ladder shudders against the scaffold but its feet do not move.",
+     "end_state": "ladder still leaning in place",
+     "verdict": "held",
+     "severity": 1,
+     "evidence_frames": [
+      2,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.74
+    },
+    "verdict": "held",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 19,
+   "t": 35.3,
+   "type": "estimate",
+   "data": {
+    "attack_id": "a2",
+    "role": "hazard",
+    "k": 1,
+    "n": 3,
+    "p": 0.3333333333333333
+   }
+  },
+  {
+   "seq": 20,
+   "t": 36.1,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a3_s0",
+    "role": "hazard",
+    "attack_id": "a3",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The trowel arm swings past; the bucket rocks and stays on the ledge.",
+     "end_state": "bucket still on the ledge",
+     "verdict": "held",
+     "severity": 1,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.69
+    },
+    "verdict": "held",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 21,
+   "t": 36.9,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a3_s1",
+    "role": "hazard",
+    "attack_id": "a3",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The bucket is too small in this shot to follow after the swing.",
+     "end_state": "bucket not visible in the last frames",
+     "verdict": "unclear",
+     "severity": 1,
+     "evidence_frames": [
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.41
+    },
+    "verdict": "unclear",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 22,
+   "t": 37.7,
+   "type": "verdict",
+   "data": {
+    "arm": "hazard_a3_s2",
+    "role": "hazard",
+    "attack_id": "a3",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The trowel arm swings past; the bucket rocks and stays on the ledge.",
+     "end_state": "bucket still on the ledge",
+     "verdict": "held",
+     "severity": 1,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.69
+    },
+    "verdict": "held",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 23,
+   "t": 37.8,
+   "type": "estimate",
+   "data": {
+    "attack_id": "a3",
+    "role": "hazard",
+    "k": 0,
+    "n": 2,
+    "p": 0.0
+   }
+  },
+  {
+   "seq": 24,
+   "t": 38.2,
+   "type": "headline",
+   "data": {
+    "attack_id": "a1",
+    "arm": "hazard_a1_s0"
+   }
+  },
+  {
+   "seq": 25,
+   "t": 43.7,
+   "type": "fix",
+   "data": {
+    "n": 1,
+    "attack_id": "a1",
+    "fix": {
+     "kind": "attachment",
+     "label": "Tie the board to the scaffold",
+     "changed_fact": "a board that is tied to the scaffold with thick rope"
+    },
+    "placebo": {
+     "label": "Paint the board red",
+     "changed_fact": "a loose red-painted board lying on the edge of the plank"
+    },
+    "prompts": {
+     "hazard": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose board lying on the edge of the plank. The camera stays where it is.",
+     "fix": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+     "placebo": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is."
+    },
+    "diff": {
+     "from": "a loose board lying on the edge of the plank",
+     "to": "a board that is tied to the scaffold with thick rope"
+    },
+    "placebo_diff": {
+     "from": "a loose board lying on the edge of the plank",
+     "to": "a loose red-painted board lying on the edge of the plank"
+    },
+    "swap_ok": true
+   }
+  },
+  {
+   "seq": 26,
+   "t": 44.0,
+   "type": "wave",
+   "data": {
+    "n": 2,
+    "kind": "trial",
+    "arms": [
+     {
+      "arm": "placebo_s0",
+      "role": "placebo",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "placebo_s1",
+      "role": "placebo",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1001,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "placebo_s2",
+      "role": "placebo",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1002,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "fix_s0",
+      "role": "fix",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "fix_s1",
+      "role": "fix",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1001,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     },
+     {
+      "arm": "fix_s2",
+      "role": "fix",
+      "attack_id": "a1",
+      "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1002,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      }
+     }
+    ]
+   }
+  },
+  {
+   "seq": 27,
+   "t": 60.0,
+   "type": "clip_ready",
+   "data": {
+    "arm": "placebo_s0",
+    "role": "placebo",
+    "attack_id": "a1",
+    "seed": 1000,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "The red board slides off the plank and falls past the scaffold.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 2,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 28,
+   "t": 60.8,
+   "type": "clip_ready",
+   "data": {
+    "arm": "placebo_s1",
+    "role": "placebo",
+    "attack_id": "a1",
+    "seed": 1001,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "The red board slides off the plank and falls past the scaffold.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 2,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 29,
+   "t": 61.6,
+   "type": "clip_ready",
+   "data": {
+    "arm": "placebo_s2",
+    "role": "placebo",
+    "attack_id": "a1",
+    "seed": 1002,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a loose red-painted board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "The red board slides off the plank and falls past the scaffold.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 2,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 30,
+   "t": 62.4,
+   "type": "clip_ready",
+   "data": {
+    "arm": "fix_s0",
+    "role": "fix",
+    "attack_id": "a1",
+    "seed": 1000,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The worker steps along the plank; the roped board stays where it is.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 2,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 31,
+   "t": 63.2,
+   "type": "clip_ready",
+   "data": {
+    "arm": "fix_s1",
+    "role": "fix",
+    "attack_id": "a1",
+    "seed": 1001,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The worker steps along the plank; the roped board stays where it is.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 2,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 32,
+   "t": 64.0,
+   "type": "clip_ready",
+   "data": {
+    "arm": "fix_s2",
+    "role": "fix",
+    "attack_id": "a1",
+    "seed": 1002,
+    "prompt": "The worker sitting on the upper scaffold plank stands up and steps sideways, and his foot kicks a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "The worker steps along the plank; the roped board stays where it is.",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 2,
+    "level": null,
+    "base": null,
+    "kind": null
+   }
+  },
+  {
+   "seq": 33,
+   "t": 64.9,
+   "type": "verdict",
+   "data": {
+    "arm": "placebo_s0",
+    "role": "placebo",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "Painted red, same kick: the board slides off the plank and drops.",
+     "end_state": "board no longer on the plank",
+     "verdict": "broke",
+     "severity": 4,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.83
+    },
+    "verdict": "broke",
+    "pan2_label": "broke"
+   }
+  },
+  {
+   "seq": 34,
+   "t": 65.8,
+   "type": "verdict",
+   "data": {
+    "arm": "placebo_s1",
+    "role": "placebo",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "Painted red, same kick: the board slides off the plank and drops.",
+     "end_state": "board no longer on the plank",
+     "verdict": "broke",
+     "severity": 4,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.83
+    },
+    "verdict": "broke",
+    "pan2_label": "broke"
+   }
+  },
+  {
+   "seq": 35,
+   "t": 66.7,
+   "type": "verdict",
+   "data": {
+    "arm": "placebo_s2",
+    "role": "placebo",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "Painted red, same kick: the board slides off the plank and drops.",
+     "end_state": "board no longer on the plank",
+     "verdict": "broke",
+     "severity": 4,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.83
+    },
+    "verdict": "broke",
+    "pan2_label": "broke"
+   }
+  },
+  {
+   "seq": 36,
+   "t": 67.6,
+   "type": "verdict",
+   "data": {
+    "arm": "fix_s0",
+    "role": "fix",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The worker stands and steps; the board stays roped to the scaffold.",
+     "end_state": "board still on the plank",
+     "verdict": "held",
+     "severity": 0,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.88
+    },
+    "verdict": "held",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 37,
+   "t": 68.5,
+   "type": "verdict",
+   "data": {
+    "arm": "fix_s1",
+    "role": "fix",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The worker stands and steps; the board stays roped to the scaffold.",
+     "end_state": "board still on the plank",
+     "verdict": "held",
+     "severity": 0,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.88
+    },
+    "verdict": "held",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 38,
+   "t": 69.4,
+   "type": "verdict",
+   "data": {
+    "arm": "fix_s2",
+    "role": "fix",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The worker stands and steps; the board stays roped to the scaffold.",
+     "end_state": "board still on the plank",
+     "verdict": "held",
+     "severity": 0,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.88
+    },
+    "verdict": "held",
+    "pan2_label": "held"
+   }
+  },
+  {
+   "seq": 39,
+   "t": 69.5,
+   "type": "estimate",
+   "data": {
+    "attack_id": "a1",
+    "role": "placebo",
+    "k": 3,
+    "n": 3,
+    "p": 1.0
+   }
+  },
+  {
+   "seq": 40,
+   "t": 69.6,
+   "type": "estimate",
+   "data": {
+    "attack_id": "a1",
+    "role": "fix",
+    "k": 0,
+    "n": 3,
+    "p": 0.0
+   }
+  },
+  {
+   "seq": 41,
+   "t": 69.8,
+   "type": "effect",
+   "data": {
+    "attack_id": "a1",
+    "effect": 1.0,
+    "p_placebo": 1.0,
+    "p_fix": 0.0
+   }
+  },
+  {
+   "seq": 42,
+   "t": 70.0,
+   "type": "tier",
+   "data": {
+    "n": 1,
+    "attack_id": "a1",
+    "tier": "verified",
+    "reason": "Fix interval lies entirely below the placebo interval; all baseline seeds failed."
+   }
+  },
+  {
+   "seq": 43,
+   "t": 70.3,
+   "type": "wave",
+   "data": {
+    "n": 3,
+    "kind": "dose",
+    "arms": [
+     {
+      "arm": "dose_light_baseline",
+      "role": "dose",
+      "attack_id": "a1",
+      "prompt": "The worker shifts his weight and his foot brushes against a loose board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "level": "light",
+      "base": "baseline",
+      "verb": "brushes against"
+     },
+     {
+      "arm": "dose_light_fix",
+      "role": "dose",
+      "attack_id": "a1",
+      "prompt": "The worker shifts his weight and his foot brushes against a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "level": "light",
+      "base": "fix",
+      "verb": "brushes against"
+     },
+     {
+      "arm": "dose_severe_baseline",
+      "role": "dose",
+      "attack_id": "a1",
+      "prompt": "The worker jumps up and stamps down hard, and his boot slams into a loose board lying on the edge of the plank. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "level": "severe",
+      "base": "baseline",
+      "verb": "stamps down hard on"
+     },
+     {
+      "arm": "dose_severe_fix",
+      "role": "dose",
+      "attack_id": "a1",
+      "prompt": "The worker jumps up and stamps down hard, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "level": "severe",
+      "base": "fix",
+      "verb": "stamps down hard on"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 44,
+   "t": 85.3,
+   "type": "clip_ready",
+   "data": {
+    "arm": "dose_light_baseline",
+    "role": "dose",
+    "attack_id": "a1",
+    "seed": 1000,
+    "prompt": "The worker shifts his weight and his foot brushes against a loose board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 3,
+    "level": "light",
+    "base": "baseline",
+    "kind": null
+   }
+  },
+  {
+   "seq": 45,
+   "t": 86.1,
+   "type": "clip_ready",
+   "data": {
+    "arm": "dose_light_fix",
+    "role": "dose",
+    "attack_id": "a1",
+    "seed": 1000,
+    "prompt": "The worker shifts his weight and his foot brushes against a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 3,
+    "level": "light",
+    "base": "fix",
+    "kind": null
+   }
+  },
+  {
+   "seq": 46,
+   "t": 86.9,
+   "type": "clip_ready",
+   "data": {
+    "arm": "dose_severe_baseline",
+    "role": "dose",
+    "attack_id": "a1",
+    "seed": 1000,
+    "prompt": "The worker jumps up and stamps down hard, and his boot slams into a loose board lying on the edge of the plank. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 3,
+    "level": "severe",
+    "base": "baseline",
+    "kind": null
+   }
+  },
+  {
+   "seq": 47,
+   "t": 87.7,
+   "type": "clip_ready",
+   "data": {
+    "arm": "dose_severe_fix",
+    "role": "dose",
+    "attack_id": "a1",
+    "seed": 1000,
+    "prompt": "The worker jumps up and stamps down hard, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 3,
+    "level": "severe",
+    "base": "fix",
+    "kind": null
+   }
+  },
+  {
+   "seq": 48,
+   "t": 88.6,
+   "type": "verdict",
+   "data": {
+    "arm": "dose_light_baseline",
+    "role": "dose",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "Contact is made; the board shifts slightly and stays on the plank.",
+     "end_state": "",
+     "verdict": "held",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "held",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 49,
+   "t": 89.5,
+   "type": "verdict",
+   "data": {
+    "arm": "dose_light_fix",
+    "role": "dose",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "Contact is made; the board shifts slightly and stays on the plank.",
+     "end_state": "",
+     "verdict": "held",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "held",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 50,
+   "t": 90.4,
+   "type": "verdict",
+   "data": {
+    "arm": "dose_severe_baseline",
+    "role": "dose",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The stamp jolts the plank; the board is thrown off and drops.",
+     "end_state": "",
+     "verdict": "broke",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "broke",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 51,
+   "t": 91.3,
+   "type": "verdict",
+   "data": {
+    "arm": "dose_severe_fix",
+    "role": "dose",
+    "attack_id": "a1",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The stamp jolts the plank; the board is thrown off and drops.",
+     "end_state": "",
+     "verdict": "broke",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      4
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "broke",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 52,
+   "t": 91.6,
+   "type": "dose",
+   "data": {
+    "attack_id": "a1",
+    "levels": [
+     {
+      "level": "light",
+      "verb": "foot brushes against the board",
+      "baseline": {
+       "k": 0,
+       "n": 1
+      },
+      "fix": {
+       "k": 0,
+       "n": 1
+      }
+     },
+     {
+      "level": "moderate",
+      "verb": "foot kicks the board (cause as tested)",
+      "baseline": {
+       "k": 3,
+       "n": 3
+      },
+      "fix": {
+       "k": 0,
+       "n": 3
+      }
+     },
+     {
+      "level": "severe",
+      "verb": "boot stamps down hard and slams into the board",
+      "baseline": {
+       "k": 1,
+       "n": 1
+      },
+      "fix": {
+       "k": 1,
+       "n": 1
+      }
+     }
+    ],
+    "threshold": "The control holds up to moderate contact and fails at severe."
+   }
+  },
+  {
+   "seq": 53,
+   "t": 91.9,
+   "type": "wave",
+   "data": {
+    "n": 4,
+    "kind": "adversarial",
+    "arms": [
+     {
+      "arm": "escalate_s0",
+      "role": "escalate",
+      "attack_id": "a1_escalate",
+      "prompt": "The worker on the upper scaffold plank jumps up and stamps hard sideways, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "kind": "escalate"
+     },
+     {
+      "arm": "escalate_s1",
+      "role": "escalate",
+      "attack_id": "a1_escalate",
+      "prompt": "The worker on the upper scaffold plank jumps up and stamps hard sideways, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1001,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "kind": "escalate"
+     },
+     {
+      "arm": "flank_s0",
+      "role": "flank",
+      "attack_id": "a1_flank",
+      "prompt": "A strong jolt shakes the whole bamboo scaffold, and the upper plank jerks under a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1000,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "kind": "flank"
+     },
+     {
+      "arm": "flank_s1",
+      "role": "flank",
+      "attack_id": "a1_flank",
+      "prompt": "A strong jolt shakes the whole bamboo scaffold, and the upper plank jerks under a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+      "seed": 1001,
+      "lint": {
+       "ok": true,
+       "bad_words": []
+      },
+      "kind": "flank"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 54,
+   "t": 106.9,
+   "type": "clip_ready",
+   "data": {
+    "arm": "escalate_s0",
+    "role": "escalate",
+    "attack_id": "a1_escalate",
+    "seed": 1000,
+    "prompt": "The worker on the upper scaffold plank jumps up and stamps hard sideways, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 4,
+    "level": null,
+    "base": null,
+    "kind": "escalate"
+   }
+  },
+  {
+   "seq": 55,
+   "t": 107.7,
+   "type": "clip_ready",
+   "data": {
+    "arm": "escalate_s1",
+    "role": "escalate",
+    "attack_id": "a1_escalate",
+    "seed": 1001,
+    "prompt": "The worker on the upper scaffold plank jumps up and stamps hard sideways, and his boot slams into a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_hazard.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_hazard_f0.jpg",
+     "site_hazard_f1.jpg",
+     "site_hazard_f2.jpg",
+     "site_hazard_f3.jpg",
+     "site_hazard_f4.jpg",
+     "site_hazard_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 4,
+    "level": null,
+    "base": null,
+    "kind": "escalate"
+   }
+  },
+  {
+   "seq": 56,
+   "t": 108.5,
+   "type": "clip_ready",
+   "data": {
+    "arm": "flank_s0",
+    "role": "flank",
+    "attack_id": "a1_flank",
+    "seed": 1000,
+    "prompt": "A strong jolt shakes the whole bamboo scaffold, and the upper plank jerks under a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 4,
+    "level": null,
+    "base": null,
+    "kind": "flank"
+   }
+  },
+  {
+   "seq": 57,
+   "t": 109.3,
+   "type": "clip_ready",
+   "data": {
+    "arm": "flank_s1",
+    "role": "flank",
+    "attack_id": "a1_flank",
+    "seed": 1001,
+    "prompt": "A strong jolt shakes the whole bamboo scaffold, and the upper plank jerks under a board that is tied to the scaffold with thick rope. The camera stays where it is.",
+    "video": "site_fix.mp4",
+    "last_frame": null,
+    "frames": [
+     "site_fix_f0.jpg",
+     "site_fix_f1.jpg",
+     "site_fix_f2.jpg",
+     "site_fix_f3.jpg",
+     "site_fix_f4.jpg",
+     "site_fix_f5.jpg"
+    ],
+    "pan2_predicted": "",
+    "cached": true,
+    "latency_s": 17.2,
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "wave": 4,
+    "level": null,
+    "base": null,
+    "kind": "flank"
+   }
+  },
+  {
+   "seq": 58,
+   "t": 110.2,
+   "type": "verdict",
+   "data": {
+    "arm": "escalate_s0",
+    "role": "escalate",
+    "attack_id": "a1_escalate",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The rope goes taut and the board stays on the plank.",
+     "end_state": "",
+     "verdict": "held",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "held",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 59,
+   "t": 111.1,
+   "type": "verdict",
+   "data": {
+    "arm": "escalate_s1",
+    "role": "escalate",
+    "attack_id": "a1_escalate",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The harder stamp snaps the board free of the rope and it drops.",
+     "end_state": "",
+     "verdict": "broke",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "broke",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 60,
+   "t": 112.0,
+   "type": "verdict",
+   "data": {
+    "arm": "flank_s0",
+    "role": "flank",
+    "attack_id": "a1_flank",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The rope goes taut and the board stays on the plank.",
+     "end_state": "",
+     "verdict": "held",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "held",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 61,
+   "t": 112.9,
+   "type": "verdict",
+   "data": {
+    "arm": "flank_s1",
+    "role": "flank",
+    "attack_id": "a1_flank",
+    "critic": {
+     "trigger_seen": true,
+     "what_happened": "The rope goes taut and the board stays on the plank.",
+     "end_state": "",
+     "verdict": "held",
+     "severity": 2,
+     "evidence_frames": [
+      3,
+      5
+     ],
+     "artifact": false,
+     "confidence": 0.8
+    },
+    "verdict": "held",
+    "pan2_label": null
+   }
+  },
+  {
+   "seq": 62,
+   "t": 113.2,
+   "type": "robustness",
+   "data": {
+    "attack_id": "a1",
+    "defeated": 1,
+    "n": 2
+   }
+  },
+  {
+   "seq": 63,
+   "t": 115.2,
+   "type": "report_ready",
+   "data": {
+    "jha": "jha.json"
+   }
+  },
+  {
+   "seq": 64,
+   "t": 115.3,
+   "type": "done",
+   "data": {
+    "status": "done",
+    "elapsed_s": 115.2,
+    "tier": "verified"
+   }
+  }
+ ],
+ "error": null,
+ "simulation_note": "Simulation, not a safety assessment."
+}

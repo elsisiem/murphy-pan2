@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MURPHY — stage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="/shared/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/shared/fonts/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/components.css">
+<link rel="stylesheet" href="/stage/stage.css">
+</head>
+<body data-screen="idle">
+<div id="fit"><div id="stage">
+
+  <header id="top">
+    <div class="brand"><span class="wordmark">MURPHY</span><span class="cursor"></span></div>
+    <div id="exhibit" class="exhibit">counterfactual risk analysis on PAN 2</div>
+    <ol id="rail" class="rail">
+      <li data-p="hazards"><b>01</b>Hazards</li>
+      <li data-p="seeds"><b>02</b>Seeds</li>
+      <li data-p="cf"><b>03</b>Counterfactual</li>
+      <li data-p="dose"><b>04</b>Dose–response</li>
+      <li data-p="robust"><b>05</b>Robustness</li>
+      <li data-p="jha"><b>06</b>JHA</li>
+    </ol>
+    <div class="top-right"><span id="clock" class="clock"></span><span id="mode" class="badge" hidden>REPLAY</span></div>
+  </header>
+  <div class="tape"></div>
+
+  <main id="main">
+
+    <!-- idle -->
+    <section class="screen" id="s-idle">
+      <div class="idle-l">
+        <p class="kicker">Counterfactual risk analysis on a world model · built on PAN 2</p>
+        <h1 class="idle-h">What fails here.<br>How often.<br><em>What stops it.</em></h1>
+        <p class="idle-line">Photograph a real workplace. Murphy simulates each hazard over several seeds, runs a placebo-controlled counterfactual to measure the fix, stress-tests it, and files the Job Hazard Analysis.</p>
+        <div class="heroes" id="heroes"></div>
+        <p id="counter" class="counter" hidden></p>
+      </div>
+      <aside class="qr-card">
+        <p class="qr-k">Form M-1 · Submit a site photo</p>
+        <h2 class="qr-h">Analyse<br>this room.</h2>
+        <div class="qr-box"><img id="qr" alt="QR code to the capture page"><canvas id="qr-ph" width="29" height="29" hidden></canvas></div>
+        <p class="qr-url" id="qr-url"></p>
+        <ol class="qr-steps"><li>Scan the code.</li><li>Landscape. Step back. Keep the floor in frame.</li><li>Results appear on this screen.</li></ol>
+        <div id="queue" class="queue" hidden></div>
+      </aside>
+    </section>
+
+    <!-- 01 hazards -->
+    <section class="screen" id="s-hazards">
+      <div class="haz-l">
+        <figure class="exhibit-photo" id="haz-fig"><img id="haz-img" alt=""><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></figure>
+        <p class="scene-line"><span class="kicker">Exhibit A</span><span id="scene-text">Photo received. Identifying hazards.</span></p>
+      </div>
+      <div class="haz-r"><div class="col-h"><span class="kicker">Hazards, ranked by severity estimate</span><span class="kicker" id="haz-k"></span></div><div id="haz-list" class="haz-list"></div></div>
+    </section>
+
+    <!-- 02 seeds -->
+    <section class="screen col" id="s-seeds">
+      <div class="sec-h"><h2>Monte Carlo over seeds</h2><p>Each hazard is simulated on K seeds from the same photo. PAN 2 is told the cause, never the outcome.</p><span class="hint">Z full frame / 2× detail</span></div>
+      <div id="seed-rows" class="grow"></div>
+    </section>
+
+    <!-- 03 counterfactual -->
+    <section class="screen col" id="s-cf">
+      <div class="sec-h"><h2>Controlled counterfactual</h2><p>Same photo, same seeds, same cause. One clause apart.</p><span class="hint" id="cf-hint"></span></div>
+      <div id="cf-rows"></div>
+      <div class="cf-band">
+        <div class="cf-diff" id="cf-diff"></div>
+        <div class="cf-effect" id="cf-effect"></div>
+        <div class="cf-tier" id="cf-tier"></div>
+      </div>
+    </section>
+
+    <!-- 04 dose–response -->
+    <section class="screen col" id="s-dose">
+      <div class="sec-h"><h2>Dose–response</h2><p>Failure rate against contact intensity, with and without the control.</p></div>
+      <div class="dose">
+        <div class="dose-chart"><div id="dose-svg"></div><p class="dose-thr" id="dose-thr"></p></div>
+        <div class="dose-grid" id="dose-grid"></div>
+      </div>
+    </section>
+
+    <!-- 05 robustness -->
+    <section class="screen col" id="s-robust">
+      <div class="sec-h"><h2>Adversarial robustness</h2><p>An adversarial planner searches for new causes that defeat the control.</p></div>
+      <div class="robust">
+        <div class="rob-sum" id="rob-sum"></div>
+        <div class="rob-rows" id="rob-rows"></div>
+      </div>
+    </section>
+
+    <!-- 06 JHA -->
+    <section class="screen" id="s-jha"><div class="sheet" id="sheet"></div></section>
+
+  </main>
+
+  <div class="tape"></div>
+  <footer id="bottom">
+    <div class="say"><span class="prompt">log&gt;</span><span id="line"></span></div>
+    <div class="foot-r">
+      <span class="keys" id="keys">R replay · F fullscreen · Z zoom · 1–9 scenes</span>
+      <span class="sim-label"><b>SIMULATION</b> not a safety assessment</span>
+    </div>
+  </footer>
+
+</div></div>
+<script src="/shared/components.js"></script>
+<script src="/shared/event-client.js"></script>
+<script src="/stage/stage.js"></script>
+</body>
+</html>
