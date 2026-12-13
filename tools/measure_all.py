@@ -53,6 +53,8 @@ def main():
          "cv_vs_A": acc([(c['cv'], c['critic_A']) for c in clips]),
          "cv_vs_B": acc([(c['cv'], c['critic_B']) for c in clips]),
          "A_vs_B": acc([(c['critic_A'], c['critic_B']) for c in clips])}
+    both = [c for c in clips if c['critic_A'] and c['critic_B']]
+    S["A_vs_B_all"] = {"n": len(both), "agree": sum(c['critic_A'] == c['critic_B'] for c in both), "pct": round(100 * sum(c['critic_A'] == c['critic_B'] for c in both) / max(1, len(both)), 1)}
     three = [c for c in clips if all(c[k] in V for k in ('critic_A', 'critic_B', 'cv'))]
     S["three_way"] = {"n": len(three), "all_agree": sum(c['critic_A'] == c['critic_B'] == c['cv'] for c in three),
                       "pct": round(100 * sum(c['critic_A'] == c['critic_B'] == c['cv'] for c in three) / max(1, len(three)), 1)}

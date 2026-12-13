@@ -95,7 +95,7 @@ function measured(g){
  $('mgnote').textContent=`Deterministic OpenCV measurement of whether the watched object moved (ORB homography camera compensation, ROI difference, residual optical flow). Third juror next to critic A (Sonnet) and critic B (Opus); a clip is admitted to the dataset only if at least 2 jurors agree. Thresholds fitted on ${h.n} human-audited decided clips, so accuracy is in-sample.`;
  $('mg').innerHTML=T('CV vs human label',P(h),`${N(h)} decided human-labelled clips; CV decided ${g.cv_decided} of ${g.clips} clips (rest unclear)`)
   +T('CV vs critic A',P(g.cv_vs_A),N(g.cv_vs_A))+T('CV vs critic B',P(g.cv_vs_B),N(g.cv_vs_B))
-  +T('Critic A vs B',P(g.A_vs_B),N(g.A_vs_B))+T('Three-way agreement',t.n?`${t.pct}%`:'n/a',`${t.all_agree} of ${t.n} clips with all three decided`)
+  +T(`A vs B, clips where both decided (n=${g.A_vs_B.n})`,P(g.A_vs_B),N(g.A_vs_B)+'; unclear excluded')+T(`A vs B, all clips with both critics (n=${g.A_vs_B_all.n})`,P(g.A_vs_B_all),N(g.A_vs_B_all)+'; unclear counts as disagreement, the basis of the 78% in the benchmark panel above')+T('Three-way agreement',t.n?`${t.pct}%`:'n/a',`${t.all_agree} of ${t.n} clips with all three decided`)
   +T('Jury yield',`${j.yield_pct}%`,`${j.admitted} admitted of ${g.clips}`)+T('Sent to human review',j.review,'no 2-of-3 agreement')
   +T('Admitted vs human',P(j.admitted_vs_human),N(j.admitted_vs_human)+' on labelled admitted clips')
   +Object.entries(g.by_domain).map(([d,x])=>T('Yield: '+d,`${x.yield_pct}%`,`${x.admitted} of ${x.total}`)).join('');
