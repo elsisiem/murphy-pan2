@@ -40,12 +40,12 @@ def main():
     ap.add_argument("--priority", default="hero"); ap.add_argument("--user-fix"); ap.add_argument("-K", type=int)
     ap.add_argument("--critics", default="A"); ap.add_argument("--no-memo", action="store_true")
     ap.add_argument("--no-dose", action="store_true"); ap.add_argument("--no-adv", action="store_true")
-    ap.add_argument("--all-hazards", action="store_true"); ap.add_argument("--run-id")
+    ap.add_argument("--all-hazards", action="store_true"); ap.add_argument("--run-id"); ap.add_argument("--hero")
     a = ap.parse_args()
     d = asyncio.run(run_scene(a.photo, plan=a.plan, priority=a.priority, critics=tuple(a.critics.split(",")),
                               quick=a.quick, K=a.K, user_fix=a.user_fix, memo=not a.no_memo, run_id=a.run_id,
                               dose=False if a.no_dose else None, adversarial=False if a.no_adv else None,
-                              all_hazards=a.all_hazards or None))
+                              all_hazards=a.all_hazards or None, hero=a.hero))
     print(summary(d))
 
 

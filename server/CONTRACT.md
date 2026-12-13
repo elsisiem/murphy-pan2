@@ -1,14 +1,14 @@
 # Murphy server contract (L1, SCOPE_V3). Server: tools/server.sh start|stop|restart|status (127.0.0.1:9790, log runs/_server.log)
 
 ## HTTP
-- POST /api/runs  multipart: photo (file) | hero (id); plan; quick=1; user_fix; priority=live|hero|bench  -> {id, run_id}
+- POST /api/runs  multipart: photo (file) | hero (id); plan; full=1 (default is QUICK: K=2, no dose/adversarial, ~70 s); user_fix; priority  -> {id, run_id}
   Live/hero runs execute one at a time (queue); newest submitted becomes stage current.
 - GET /api/runs -> [{id, status, tier, K, effect, domain, scene, photo, jha, share, ...}] newest first
 - GET /api/runs/{id} -> run.json   |  GET /api/runs/{id}/events (SSE: replays past events, then live; ends after `done`)
 - GET /api/replay/{id}?speed=1 (SSE, recorded clock, gaps capped 8 s, each event has replay:true)
 - POST /api/runs/{id}/userfix (or /user_fix) {text}  -> tested as an extra control (K seeds) after the trial
 - GET /api/stage/current -> {id, status, queue, last_done, fallback_run, heroes[{id,label,run_id}], public_url, counter}
-- POST /api/stage/queue {id}  |  POST /api/stage/hero {hero, fresh?} -> {run_id, replay}  |  GET /api/qr  |  GET /api/spend
+- POST /api/stage/queue {id}  |  POST /api/stage/hero {hero, fresh?, full?} -> {run_id, replay} (cached hero runs: runs/_heroes.json; R-key fallback: runs/_fallback.json)  |  GET /api/qr  |  GET /api/spend
 - Static: /stage /m /wall /report /dataset /shared (web/*, symlinks followed), /runs (runs/ files)
 
 ## Run layout: runs/<id>/
@@ -39,5 +39,8 @@ Tiers: verified | inconclusive | refuted (| no_failure when nothing failed even 
 
 ## Python
 from server.orchestrator import run_scene
-await run_scene(photo, plan=None, priority="bench", playbook=None, critics=("A","B"), K=None (5 bench/3 live/2 quick),
-                dose=None, adversarial=None, all_hazards=None)  # bench: trial per failing hazard, no dose/adv
+await run_scene(photo, plan=None, priority="bench", playbook=None, critics=("A","B"), k=3, trial_scope="headline"|"all",
+                dose=False, adversarial=False)
+Gateway is global: any process other than the server proxies renders through POST /api/gateway/generate, so the
+3-concurrent / 10-per-min limits hold across server, bench and headless runs. While a live run is active, bench keeps
+1 slot and 1 token free for it (bench never delays live by more than one clip).

@@ -23,6 +23,7 @@ DEFAULT_HEROES = {
 }
 
 app = FastAPI(title="Murphy")
+pan.IS_SERVER = True
 LIVE_LOCK = asyncio.Lock()   # one live/hero run executes at a time (one stage, a queue)
 TASKS: set = set()
 
@@ -145,9 +146,17 @@ def _truthy(v):
     return str(v).lower() in ("1", "true", "yes", "on")
 
 
+def _is_quick(quick=None, full=None, mode=None):
+    """Live default is quick (K=2, no sweep/adversarial, ~70 s). full=1, mode=full or quick=0 runs the full analysis."""
+    if _truthy(full) or str(mode).lower() == "full" or str(quick).lower() in ("0", "false", "no", "off"):
+        return False
+    return True
+
+
 @app.post("/api/runs")
 async def create_run(photo: UploadFile | None = File(None), hero: str | None = Form(None), plan: str | None = Form(None),
-                     quick: str | None = Form(None), user_fix: str | None = Form(None), priority: str = Form("live")):
+                     quick: str | None = Form(None), user_fix: str | None = Form(None), priority: str = Form("live"),
+                     full: str | None = Form(None), mode: str | None = Form(None)):
     if photo is not None and photo.filename is not None:
         suffix = Path(photo.filename or "photo.jpg").suffix or ".jpg"
         tmp = Path(tempfile.mkdtemp(prefix="murphy_up_")) / f"upload{suffix}"
@@ -161,7 +170,7 @@ async def create_run(photo: UploadFile | None = File(None), hero: str | None = F
     else:
         raise HTTPException(400, "need photo or hero")
     try:
-        run = _start_run(src, plan, priority if priority in pan.PRIO else "live", _truthy(quick), user_fix, hero)
+        run = _start_run(src, plan, priority if priority in pan.PRIO else "live", _is_quick(quick, full, mode), user_fix, hero)
     except Exception as e:
         raise HTTPException(400, f"bad photo: {e}")
     return {"id": run.id, "run_id": run.id, "url": f"/api/runs/{run.id}", "events": f"/api/runs/{run.id}/events"}
@@ -317,7 +326,7 @@ async def stage_queue(request: Request):
 async def stage_hero(request: Request):
     body = await request.json()
     hid = body.get("hero") or body.get("id")
-    fresh = _truthy(body.get("fresh", False))
+    fresh = _truthy(body.get("fresh", False)) or _truthy(body.get("full", False))
     if not fresh:
         hs = heroes().get(hid, {})
         rid = hs.get("run_id") or next((d["id"] for d in all_runs() if d.get("hero") == hid and d.get("status") == "done"), None)
@@ -327,7 +336,7 @@ async def stage_hero(request: Request):
     src = _hero_photo(hid)
     if not src:
         raise HTTPException(404, f"unknown hero {hid}")
-    run = _start_run(src, body.get("plan"), "live", _truthy(body.get("quick", False)), None, hid)
+    run = _start_run(src, body.get("plan"), "live", _is_quick(body.get("quick"), body.get("full"), body.get("mode")), None, hid)
     return {"run_id": run.id, "id": run.id, "replay": False, "cached": False}
 
 
@@ -342,6 +351,18 @@ async def qr():
     if not p.exists():
         raise HTTPException(404)
     return FileResponse(p, headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/gateway/generate")
+async def gateway_generate(request: Request):
+    """Out-of-process callers (headless runner, bench) render through this process's single gate."""
+    b = await request.json()
+    try:
+        return await pan.generate(b.get("image"), b["prompt"], seed=b.get("seed", 1000), seconds=b.get("seconds", 5),
+                                  priority=b.get("priority", "bench"), dest=b.get("dest"), mode=b.get("mode", "rewrite"),
+                                  use_cache=b.get("use_cache", True), _local=True)
+    except Exception as e:
+        raise HTTPException(502, f"{type(e).__name__}: {e}")
 
 
 @app.get("/api/spend")

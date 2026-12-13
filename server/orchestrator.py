@@ -304,7 +304,7 @@ def _rank(run, attacks):
     for att in attacks:
         e = run.d["estimates"].get(att["id"], {}).get("baseline") or estimate(run, att["id"], "baseline", emit=False)
         sev = _severity(run, att)
-        rows.append({"hazard_id": att["id"], "law": att.get("law"), "target": att.get("target"), "p": e["p"],
+        rows.append({"hazard_id": att["id"], "hazard": att.get("hazard") or att.get("law"), "target": att.get("target"), "p": e["p"],
                      "lo": e["lo"], "hi": e["hi"], "k": e["k"], "n": e["n"], "severity": sev,
                      "risk": _r((e["p"] or 0) * sev)})
     rows.sort(key=lambda r: (r["risk"] or 0, r["p"] or 0, r["severity"]), reverse=True)
@@ -492,7 +492,7 @@ async def _adversarial(run, att, t, seeds, critics, memo):
             continue
         role = f"adv_{kd}"
         causes.append({"kind": kd, "role": role, "prompt": r["cause_prompt"], "trigger": r.get("trigger"),
-                       "law": r.get("law"), "arms": []})
+                       "hazard": r.get("hazard") or r.get("law"), "arms": []})
         for k, s in enumerate(seeds):
             a = _new_arm(run, f"{role}_{att['id']}_s{k}", role, r, r["cause_prompt"], s, len(run.d["waves"]) + 1, k,
                          hazard_id=att["id"])
@@ -549,7 +549,7 @@ def _jha(run, attacks):
     hazards = []
     for r in d["hazards"]:
         att = by.get(r["hazard_id"], {})
-        hazards.append(dict(r, hazard=att.get("law"), cause=att.get("cause_prompt"), fragile_fact=att.get("fragile_fact"),
+        hazards.append(dict(r, hazard=att.get("hazard") or att.get("law"), cause=att.get("cause_prompt"), fragile_fact=att.get("fragile_fact"),
                             trigger=att.get("trigger"), pin=att.get("pin"), evidence=clips(r["hazard_id"], "baseline")))
     controls = []
     for t in d["trials"]:
@@ -652,7 +652,7 @@ async def execute(run: Run, playbook=None, critics=("A",), all_hazards=False, K=
     by = {a["id"]: a for a in attacks}
     head = by[rank[0]["hazard_id"]]
     d["headline"] = head["id"]
-    run.emit("headline", {"hazard_id": head["id"], "law": head.get("law"), "risk": rank[0]["risk"], "p": rank[0]["p"]})
+    run.emit("headline", {"hazard_id": head["id"], "hazard": head.get("hazard") or head.get("law"), "risk": rank[0]["risk"], "p": rank[0]["p"]})
 
     # ---- controlled counterfactual on the headline (+ dose baseline in parallel)
     final_t = asyncio.get_running_loop().create_future()
@@ -726,6 +726,9 @@ async def execute(run: Run, playbook=None, critics=("A",), all_hazards=False, K=
 
 
 async def start(run: Run, **kw):
+    live = run.d["priority"] == "live"
+    if live:
+        pan.GATE.live_runs += 1
     try:
         await execute(run, **kw)
         run.d["status"] = "done"
@@ -733,6 +736,9 @@ async def start(run: Run, **kw):
         run.d["status"] = "error"
         run.d["error"] = f"{type(e).__name__}: {e}"
         run.emit("error", {"where": "run", "message": run.d["error"], "trace": traceback.format_exc()[-1500:]})
+    finally:
+        if live:
+            pan.GATE.live_runs -= 1
     run.d["elapsed_s"] = round(time.time() - run.t0, 1)
     run.emit("done", {"status": run.d["status"], "elapsed_s": run.d["elapsed_s"], "tier": run.d["tier"],
                       "clips": run.d["clips_used"], "jha": run.d.get("jha")})
@@ -757,9 +763,12 @@ def defaults(priority="live", quick=False, K=None, dose=None, adversarial=None, 
 
 async def run_scene(photo, plan=None, priority="bench", playbook=None, critics=("A",), quick=False, K=None,
                     dose=None, adversarial=None, all_hazards=None, user_fix=None, run_id=None, memo=True,
-                    hero=None) -> dict:
-    """Full loop headless. Bench defaults: K=5, a trial for every failing hazard, no dose sweep, no adversarial."""
-    opts = defaults(priority, quick, K, dose, adversarial, all_hazards)
+                    hero=None, k=None, trial_scope=None) -> dict:
+    """Full loop headless. k = seeds per arm; trial_scope 'headline'|'all'; dose / adversarial bools.
+    Bench defaults: K=5, trial for every failing hazard, no dose sweep, no adversarial."""
+    if trial_scope is not None:
+        all_hazards = trial_scope == "all"
+    opts = defaults(priority, quick, k or K, dose, adversarial, all_hazards)
     run = create(photo, plan, priority, quick, user_fix, hero, run_id,
                  opts=dict(opts, critics=list(critics), playbook=bool(playbook)))
     return await start(run, playbook=playbook, critics=tuple(critics), memo=memo, **opts)

@@ -37,6 +37,8 @@ class _Gate:
     def __init__(self):
         self.heap, self.seq = [], itertools.count()
         self.active = 0
+        self.active_by: dict = {}
+        self.live_runs = 0   # live runs in progress (set by the orchestrator); bench keeps 1 slot + 1 token free
         self.tokens, self.t_last = BURST, time.monotonic()
         self.cond = None
 
@@ -54,9 +56,14 @@ class _Gate:
             try:
                 while True:
                     self._refill()
-                    if self.heap[0] == me and self.active < MAX_CONCURRENT and self.tokens >= 1:
+                    if self.live_runs > 0 and me[0] == PRIO["bench"]:
+                        cap, need = MAX_CONCURRENT - 1, 2
+                    else:
+                        cap, need = MAX_CONCURRENT, 1
+                    if self.heap[0] == me and self.active < cap and self.tokens >= need:
                         heapq.heappop(self.heap)
                         self.active += 1
+                        self.active_by[me[0]] = self.active_by.get(me[0], 0) + 1
                         self.tokens -= 1
                         self.cond.notify_all()
                         return
@@ -70,14 +77,17 @@ class _Gate:
                     self.cond.notify_all()
                 raise
 
-    async def release(self):
+    async def release(self, priority="bench"):
         async with self.cond:
             self.active -= 1
+            pv = PRIO.get(priority, 2)
+            self.active_by[pv] = max(0, self.active_by.get(pv, 0) - 1)
             self.cond.notify_all()
 
     def status(self):
         self._refill()
-        return {"active": self.active, "waiting": len(self.heap), "tokens": round(self.tokens, 2),
+        return {"active": self.active, "live_runs": self.live_runs,
+                "active_by_priority": {p: self.active_by.get(v, 0) for p, v in PRIO.items()}, "waiting": len(self.heap), "tokens": round(self.tokens, 2),
                 "waiting_by_priority": {p: sum(1 for h in self.heap if h[0] == v) for p, v in PRIO.items()}}
 
 
@@ -207,7 +217,7 @@ async def _produce(key, image, prompt, seed, seconds, mode, priority):
             else:
                 raise
     except BaseException:
-        await GATE.release()
+        await GATE.release(priority)
         _bump(failed=1)
         raise
     # slot is held for the whole job (Reactor counts concurrent generations)
@@ -225,7 +235,7 @@ async def _produce(key, image, prompt, seed, seconds, mode, priority):
         _bump(failed=1)
         raise
     finally:
-        await GATE.release()
+        await GATE.release(priority)
     cdir = CACHE / key
     if cdir.exists():
         shutil.rmtree(cdir)
@@ -237,8 +247,29 @@ async def _produce(key, image, prompt, seed, seconds, mode, priority):
     return cdir, meta
 
 
+IS_SERVER = False          # server.app sets True; other processes proxy through it so the limits are global
+SERVER = os.environ.get("MURPHY_SERVER", "http://127.0.0.1:9790")
+
+
+async def _proxy(body):
+    async with httpx.AsyncClient(timeout=httpx.Timeout(1800, connect=3)) as c:
+        r = await c.post(f"{SERVER}/api/gateway/generate", json=body)
+        if r.status_code != 200:
+            raise RuntimeError(f"gateway proxy {r.status_code}: {r.text[:300]}")
+        return r.json()
+
+
 async def generate(image, prompt, seed=1000, seconds=5, priority="bench", dest=None,
-                   mode="rewrite", use_cache=True) -> dict:
+                   mode="rewrite", use_cache=True, _local=False) -> dict:
+    if not IS_SERVER and not _local and not os.environ.get("MURPHY_GATEWAY_LOCAL"):
+        key = cache_key(image, prompt, seed, seconds, mode)
+        if not (use_cache and _hit(key)):
+            body = {"image": str(image) if image else None, "prompt": prompt, "seed": seed, "seconds": seconds,
+                    "priority": priority, "dest": str(dest) if dest else None, "mode": mode, "use_cache": use_cache}
+            try:
+                return await _proxy(body)
+            except httpx.ConnectError:
+                print("[gateway] server not reachable; generating in-process (limits are per-process now)")
     key = cache_key(image, prompt, seed, seconds, mode)
     t0 = time.time()
     d = _hit(key) if use_cache else None
