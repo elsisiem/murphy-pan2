@@ -14,11 +14,35 @@ td img{width:128px;aspect-ratio:16/9;object-fit:cover;display:block;background:#
 .tier{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid;padding:1px 6px}
 .verified{color:var(--green)}.refuted,.broken{color:var(--red)}.inconclusive{color:var(--amber)}.none{color:var(--grey)}
 @media(max-width:760px){.hide{display:none}body{padding:16px}}
-</style></head><body>
-<h1>Analyses</h1>
-<div class="mono">Counterfactual risk analyses. P(failure) is the Wilson 95% interval over decided clips on K seeds. Simulated; not a safety certification.</div>
-<table><thead><tr><th>Photo</th><th>Top hazard</th><th class="num">P(failure) [95% CI]</th><th class="num">Fix effect [95% CI]</th><th>Tier</th><th class="hide">Run</th><th>Report</th></tr></thead>
-<tbody id="b"><tr><td colspan="7" class="mono">Loading.</td></tr></tbody></table>
+
+/* liquid-glass pass */
+body{padding:0 28px 48px;font-size:15px}
+.gnav{display:flex;align-items:center;justify-content:space-between;min-height:64px;max-width:1280px;margin:0 auto}
+.gnav a{color:#C9C5BD;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px}
+.gnav a.brand{font:700 24px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--paper);padding:0}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font:650 clamp(30px,4vw,46px)/1.08 Inter,system-ui,sans-serif;letter-spacing:-.022em;text-transform:none;margin:6px 0 8px}
+.mono{font:13px/1.45 Inter,system-ui,sans-serif}
+.lead{color:#C9C5BD;font-size:16px;max-width:820px;margin:0}
+.panel{margin-top:20px;padding:8px 16px 12px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{margin-top:0}th{font:500 12px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;border-bottom:1px solid var(--line);padding:12px 10px}
+td{border-bottom:1px solid var(--line);padding:10px}tbody tr:last-child td{border-bottom:0}
+td img{border-radius:10px;width:136px}
+td a{display:inline-flex;align-items:center;min-height:44px}
+.tier{background:rgba(255,255,255,.08);color:#C9C5BD;border:0;padding:5px 10px;border-radius:999px;font:600 11px/1 Inter,system-ui,sans-serif;text-transform:capitalize;letter-spacing:.02em;display:inline-block}
+.verified{background:rgba(43,213,118,.14);color:#7ef0ae}.refuted,.broken{background:rgba(255,59,48,.16);color:#ff9a93}.inconclusive{background:rgba(255,176,0,.14);color:#ffcf66}
+@media(max-width:760px){body{padding:0 12px 40px}.panel{padding:4px 8px 8px}
+ thead{display:none}tbody tr{display:grid;grid-template-columns:112px 1fr;gap:2px 12px;padding:12px 4px;border-bottom:1px solid var(--line)}tbody tr:last-child{border-bottom:0}
+ td{border:0;padding:0;text-align:left!important;white-space:normal!important}td:first-child{grid-row:1 / span 5}td img{width:112px}
+ td.num:nth-child(3)::before{content:"P(failure) ";color:var(--grey);font-size:12px}td.num:nth-child(4)::before{content:"Fix effect ";color:var(--grey);font-size:12px}td.num .mono{display:inline;margin-left:6px}}
+</style>
+<link rel="stylesheet" href="/shared/glass.css"></head><body>
+<div class="gnav"><a class="brand" href="/">Murphy</a><span><a href="/">Home</a><a href="/report/">Report</a></span></div>
+<div class="wrap"><h1>Every analysis, with its Job Hazard Analysis</h1>
+<p class="lead">P(failure) is a Wilson 95% interval over the judged clips for the top hazard. Simulated and critic-labelled; not a safety certification.</p>
+<div class="panel glass"><div class="scroll"><table><thead><tr><th>Photo</th><th>Top hazard</th><th class="num">P(failure) [95% CI]</th><th class="num">Fix effect [95% CI]</th><th>Tier</th><th class="hide">Run</th><th>Report</th></tr></thead>
+<tbody id="b"><tr><td colspan="7" class="mono">Loading.</td></tr></tbody></table></div></div></div>
 <script>
 const $=i=>document.getElementById(i);
 const hz=h=>{const f=h.fragile_fact;return f?f.charAt(0).toUpperCase()+f.slice(1):(h.hazard||h.target||h.hazard_id)};

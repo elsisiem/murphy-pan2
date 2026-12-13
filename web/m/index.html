@@ -27,9 +27,33 @@ textarea{width:100%;background:#17171a;color:var(--paper);border:1px solid var(-
 .done a{color:var(--amber);font:14px "IBM Plex Mono",monospace;word-break:break-all}
 .err{color:var(--red);font:14px "IBM Plex Mono",monospace;min-height:1em}
 .tape{height:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,var(--ink) 10px 20px)}
-</style></head><body>
-<div class="tape"></div>
-<h1>Murphy</h1><div class="hint">Counterfactual risk analysis from a single photo.</div>
+
+/* liquid-glass pass */
+body{padding:16px 16px 40px;gap:14px}
+.tape{display:none}
+h1{font:700 30px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:none}
+.hint,.say,.err,.done a{font-family:Inter,system-ui,sans-serif}
+.hint{color:#C9C5BD;font-size:15px;line-height:1.45}
+.say{color:var(--paper);font-size:17px;font-weight:600}
+.cam{min-height:168px;border:0;border-radius:var(--g-r-lg,26px);corner-shape:squircle;color:var(--paper);font:650 24px/1.2 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:-.01em;
+ background:rgba(18,16,13,.5);box-shadow:inset 0 1px 0 rgba(255,200,96,.6),inset 0 0 0 1px rgba(255,176,0,.22),0 22px 54px -22px rgba(0,0,0,.85);-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);flex-direction:column;gap:10px}
+.cam::before{content:"";width:46px;height:46px;border-radius:50%;background:var(--amber) center/24px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317130a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
+.cam:active{background:rgba(255,176,0,.2);color:var(--paper)}
+canvas{border:0;border-radius:var(--g-r,18px)}
+.small{font-size:13px;color:#C9C5BD}
+textarea{border:0;border-radius:var(--g-r-sm,12px);background:rgba(18,16,13,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:14px}
+.chip{min-height:44px;border:0;border-radius:999px;padding:0 16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.chip.on{background:var(--amber);color:#17130a;box-shadow:none}
+.send{min-height:60px;border-radius:var(--g-r,18px);corner-shape:squircle;font:650 19px/1 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;background:linear-gradient(180deg,#ffc440,#f5a400)}
+.done a{min-height:48px;display:inline-flex;align-items:center;font-size:16px;font-weight:600}
+.mnav{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.mnav a{color:#C9C5BD;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.mnav a.brand{font:700 22px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--paper)}
+.wrapm{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+</style>
+<link rel="stylesheet" href="/shared/glass.css"></head><body>
+<div class="mnav"><a class="brand" href="/">Murphy</a><a href="/report/">Benchmark report</a></div>
+<h1>Photograph a work area. Get its hazard analysis.</h1><div class="hint">Murphy simulates what can fail in your photo and measures a fix against a placebo.</div>
 <div class="say" id="say">Photograph the work area.</div>
 <label class="cam" id="cam">Take photo<input id="file" type="file" accept="image/*" capture="environment"></label>
 <div class="hint">Landscape orientation. Step back so the floor and the equipment are in frame.</div>
