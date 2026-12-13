@@ -66,11 +66,11 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const pc=x=>x==null?'n/a':(x*100).toFixed(0)+'%';
 const CI=(p,l,h)=>p==null?'n/a':pc(p)+' <span class="meta">['+pc(l)+', '+pc(h)+']</span>';
 const PP=(e,l,h)=>e==null?'n/a':(e>0?'+':'')+(e*100).toFixed(0)+' pp <span class="meta">['+(l*100).toFixed(0)+', '+(h*100).toFixed(0)+']</span>';
-const HIER={elimination:'1 Elimination',substitution:'2 Substitution',engineering:'3 Engineering control',administrative:'4 Administrative',ppe:'5 PPE'};
+const HIER={elimination:'Elimination (level 1)',substitution:'Substitution (level 2)',engineering:'Engineering control (level 3)',administrative:'Administrative (level 4)',ppe:'PPE (level 5)'};
 const url=u=>u?String(u).replace(/\?.*$/,''):'';
 function thumb(e){
  const fr=e.frames||[],ef=(e.evidence_frames||[]).filter(x=>Number.isInteger(x)),i=ef.length?ef[ef.length-1]:fr.length;
- const f=fr[Math.min(Math.max(i-1,0),fr.length-1)]||fr[fr.length-1]||'';
+ const f=e.video?String(e.video).replace(/\.mp4.*$/,'_f'+Math.min(8,Math.max(1,ef.length?ef[ef.length-1]:8))+'.jpg'):(fr[Math.min(Math.max(i-1,0),fr.length-1)]||fr[fr.length-1]||'');
  const v=(e.verdict||'unclear');
  return '<a class="'+esc(v)+'" href="'+esc(e.video||'#')+'" target="_blank" rel="noopener" title="Open clip: '+esc(e.arm)+'">'+(f?'<img loading="lazy" src="'+esc(f)+'" alt="">':'<img alt="">')+'<span>'+esc(v)+' · seed '+esc(e.seed)+'</span></a>'}
 const thumbs=a=>a&&a.length?'<div class="th">'+a.map(thumb).join('')+'</div>':'<span class="meta">no clips</span>';
@@ -78,7 +78,7 @@ function sec(t,b){return '<h2>'+t+'</h2>'+b}
 function render(j){
  const H=j.hazards||[],C=j.controls||[],ev=j.evaluation||{},d=j.dose_response,r=j.robustness;
  let o='<div class="head"><div><h1>'+esc(j.title||'Job Hazard Analysis')+'</h1><div class="meta">Murphy counterfactual risk analysis · run '+esc(j.run_id||id)+' · '+esc(j.generated||'')+'</div>'+
- '<dl><dt>Task</dt><dd>'+esc(j.task||'not stated')+'</dd><dt>Work area</dt><dd>'+esc(j.scene||'')+'</dd><dt>Domain</dt><dd>'+esc(j.domain||'')+'</dd><dt>Clips rendered</dt><dd>'+esc(j.clips||'n/a')+'</dd></dl></div>'+
+ '<dl><dt>Task</dt><dd>'+esc(j.task||'not stated')+'</dd>'+(j.scene&&j.scene!==j.task?'<dt>Work area</dt><dd>'+esc(j.scene)+'</dd>':'')+'<dt>Domain</dt><dd>'+esc(j.domain||'')+'</dd><dt>Clips rendered</dt><dd>'+esc(j.clips||'n/a')+'</dd></dl></div>'+
  '<img src="'+esc(j.photo||'/runs/'+encodeURIComponent(id)+'/photo.jpg')+'" alt="Work area photo"></div>';
  o+='<div class="note">Simulated by a video world model and labelled by AI critics. This is not an inspection, certification or substitute for a competent person.</div>';
  // hazards

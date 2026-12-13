@@ -28,20 +28,26 @@ const ci=(p,l,h)=>p==null?'–':pc(p)+' ['+pc(l)+', '+pc(h)+']';
 const pp=(e,l,h)=>e==null?'–':(e>0?'+':'')+Math.round(e*100)+' pp ['+Math.round(l*100)+', '+Math.round(h*100)+']';
 const cache={};
 async function detail(r){if(!r.jha)return null;if(cache[r.id])return cache[r.id];try{return cache[r.id]=await (await fetch(r.jha)).json()}catch(e){return null}}
-async function load(){
- let L;try{const d=await (await fetch('/api/runs')).json();L=Array.isArray(d)?d:(d.runs||[])}catch(e){$('b').innerHTML='<tr><td colspan="7" class="mono">Could not load runs.</td></tr>';return}
- const rows=await Promise.all(L.map(async r=>{
-  const id=r.id||r.run_id,j=await detail(r),h=j&&j.hazards&&j.hazards[0],c=j&&j.controls&&j.controls[0];
+function evf(e){if(!e||!e.video)return null;const ef=(e.evidence_frames||[]).filter(Number.isInteger);return String(e.video).replace(/\.mp4.*$/,'_f'+Math.min(8,Math.max(1,ef.length?ef[ef.length-1]:8))+'.jpg')}
+function row(r,j){
+  const id=r.id||r.run_id,h=j&&j.hazards&&j.hazards[0],c=j&&j.controls&&j.controls[0];
   const t=String((c&&c.tier)||(r.tier&&(r.tier.tier||r.tier))||'').toLowerCase();
-  const top=h?esc(hz(h)):(r.status&&r.status!=='done'?'<span class="mono">'+esc(r.status)+'</span>':'–');
-  return '<tr><td><a href="jha.html?id='+encodeURIComponent(id)+'"><img loading="lazy" src="/runs/'+encodeURIComponent(id)+'/photo.jpg" alt=""></a></td>'+
+  const top=h?esc(hz(h)):(r.status&&r.status!=='done'?'<span class="mono">'+esc(r.status)+(r.domain?' · '+esc(r.domain):'')+'</span>':'–');
+  const ev=h&&(h.evidence||[]).find(e=>e.verdict==='broke')||(h&&(h.evidence||[])[0]);
+  const img=evf(ev)||'/runs/'+encodeURIComponent(id)+'/photo.jpg';
+  return '<tr data-id="'+esc(id)+'"><td><a href="jha.html?id='+encodeURIComponent(id)+'"><img loading="lazy" src="'+esc(img)+'" onerror="this.onerror=null;this.src=\'/runs/'+encodeURIComponent(id)+'/photo.jpg\'" alt=""></a></td>'+
    '<td>'+top+'<div class="mono">'+esc(r.domain||'')+'</div></td>'+
    '<td class="num">'+(h?ci(h.p,h.lo,h.hi)+'<div class="mono">'+h.k+'/'+h.n+' clips</div>':'–')+'</td>'+
    '<td class="num">'+(c?pp(c.effect,(c.effect_ci||[])[0],(c.effect_ci||[])[1]):pp(r.effect,null,null).replace(/ \[.*/,''))+'</td>'+
    '<td>'+(t?'<span class="tier '+esc(t)+'">'+esc(t)+'</span>':'<span class="mono">–</span>')+'</td>'+
-   '<td class="hide mono">'+esc(String(id).slice(0,14))+'</td>'+
-   '<td><a href="jha.html?id='+encodeURIComponent(id)+'">Job Hazard Analysis</a></td></tr>'}));
- $('b').innerHTML=rows.join('')||'<tr><td colspan="7" class="mono">No analyses yet.</td></tr>';
+   '<td class="hide mono" style="word-break:break-all">'+esc(id)+'</td>'+
+   '<td><a href="jha.html?id='+encodeURIComponent(id)+'">Job Hazard Analysis</a></td></tr>'}
+async function load(){
+ let L;try{const d=await (await fetch('/api/runs')).json();L=Array.isArray(d)?d:(d.runs||[])}catch(e){$('b').innerHTML='<tr><td colspan="7" class="mono">Could not load runs.</td></tr>';return}
+ const rank=r=>(r.status==='done'?0:1)+(r.priority==='bench'?2:0);
+ L=L.slice().sort((a,b)=>rank(a)-rank(b));
+ const B=$('b');B.innerHTML=L.map(r=>row(r,cache[r.id||r.run_id])).join('')||'<tr><td colspan="7" class="mono">No analyses yet.</td></tr>';
+ L.forEach(async r=>{const id=r.id||r.run_id;const j=await detail(r);if(!j)return;const tr=B.querySelector('tr[data-id="'+CSS.escape(id)+'"]');if(tr)tr.outerHTML=row(r,j)});
 }
 load();setInterval(load,15000);
 </script></body></html>

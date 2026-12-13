@@ -322,6 +322,14 @@ def metrics(recs, raw=()):
                   "verified": [sum(r.get("tier") == "verified" for r in br), len([r for r in br if r.get("tier")])]}
     m["by_domain"] = dom
     m["rigor"] = rigor(raw)
+    # one headline computation: pooled multi-seed estimates when present, else single-seed pairs
+    e = (m["rigor"] or {}).get("estimates") or {}; ef = (m["rigor"] or {}).get("effect")
+    if m["rigor"].get("runs") and ef and e.get("fix", {}).get("n"):
+        m["headline"] = {"source": "multi-seed", "fix_fail": e["fix"], "placebo_fail": e["placebo"],
+                         "effect_pp": round(ef["effect"] * 100), "lo_pp": round(ef["lo"] * 100), "hi_pp": round(ef["hi"] * 100),
+                         "runs": m["rigor"]["runs"], "verified": m["verified"]}
+    else:
+        m["headline"] = None
     return m
 
 

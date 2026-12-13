@@ -85,10 +85,11 @@ setInterval(()=>{const c=$('#clock');if(!S||mode==='idle'){c.textContent='';retu
   c.textContent='T+'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+(n?' · '+n+' clips':'')},500);
 
 /* ---------------------------------------------------------------- clip cells */
+function evFrame(a){const u=a&&(a.video||a.url);if(!u)return null;const ef=((a.critic&&a.critic.evidence_frames)||a.evidence_frames||[]).filter(Number.isInteger);const n=Math.min(8,Math.max(1,ef.length?ef[ef.length-1]:8));return String(u).replace(/\.mp4.*$/,'_f'+n+'.jpg')}
 function makeVid(arm){
   const v=h('div','vid');const pin=pinOf(arm);
-  const poster=h('img','poster');poster.src=S.photo||'';poster.alt='';
-  const video=h('video');video.muted=true;video.playsInline=true;video.loop=true;video.preload='auto';
+  const poster=h('img','poster');poster.src=evFrame(arm)||S.photo||'';poster.alt='';poster.onerror=()=>{poster.onerror=null;poster.src=S.photo||''};
+  const video=h('video');video.muted=true;video.playsInline=true;video.loop=false;video.preload='auto';
   const o=pin?(pin.x*100)+'% '+(pin.y*100)+'%':'50% 50%';video.style.transformOrigin=o;poster.style.transformOrigin=o;
   if(pin){v.classList.add('zoomable');if(zoomAll)v.classList.add('zoom')}
   const sim=h('div','sim');sim.append(h('i','sim-dot'),h('span',null,'rendering'));
@@ -97,7 +98,7 @@ function makeVid(arm){
 }
 function loadVid(V,url){
   if(!url||V.video.dataset.src===url)return;V.video.dataset.src=url;V.video.src=url;
-  V.video.addEventListener('loadeddata',()=>{V.el.classList.add('ready');V.video.dataset.ready='1';
+  V.video.addEventListener('loadeddata',()=>{V.el.classList.add('ready');V.video.dataset.ready='1';try{if(V.video.duration)V.video.currentTime=Math.max(0,V.video.duration-0.15)}catch(e){}
     const sc=V.el.closest('.screen');if(sc&&sc.id==='s-'+cur()){V.video.play().catch(()=>{});clearTimeout(resync.t);resync.t=setTimeout(resync,150)}},{once:true});
 }
 function cellFor(arm,cont,opts={}){
@@ -261,7 +262,7 @@ function refresh(){ if(!S)return;const hid=headId();
 }
 
 /* ---------------------------------------------------------------- 06 JHA (renders server jha.json; falls back to the same shape built from state) */
-function armEv(a){return {arm:a.arm,seed:a.seed,verdict:a.verdict,frames:a.frames,evidence_frames:a.critic&&a.critic.evidence_frames}}
+function armEv(a){return {arm:a.arm,seed:a.seed,verdict:a.verdict,frames:a.frames,video:a.video||a.url,evidence_frames:a.critic&&a.critic.evidence_frames}}
 function stateJ(){const hid=headId(),t=S.trial;
   const hz=S.attacks.map(a=>{const list=setArms('baseline',a.id),e=est(list);const sv=list.filter(x=>x.verdict==='broke').map(x=>(x.critic&&x.critic.severity)||0);const sev=sv.length?Math.max(...sv):(a.severity_guess||1);
     return {hazard_id:a.id,hazard:hazTitle(a),trigger:a.trigger,cause:a.cause_prompt,pin:a.pin,p:e.p,lo:e.lo,hi:e.hi,k:e.k,n:e.n,severity:sev,risk:(e.p||0)*sev,evidence:list.map(armEv)}});
@@ -275,10 +276,10 @@ function stateJ(){const hid=headId(),t=S.trial;
   return {task:S.scene,domain:S.domain,generated:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16).replace('T',' '),hazards:hz,controls:ctl,clips:nClips(),
     dose_response:S.srv.dose||(arms(a=>kindOf(a)==='dose').length?{text:doseSentence(D)}:null),robustness:S.srv.robust||(R.n?{defeated:R.k,n:R.n}:null),
     evaluation:{clips:judged.length,caption_vs_video:{n:cap.length,disagree:cap.filter(a=>lab(a)!==a.verdict).length},artifacts:judged.filter(a=>a.critic&&a.critic.artifact).length,unclear:judged.filter(a=>a.verdict==='unclear').length}}}
-function thumb(ev,pin,label){const fr=(ev&&ev.frames)||[];if(!fr.length)return null;let i=ev.evidence_frames&&ev.evidence_frames.length?ev.evidence_frames[ev.evidence_frames.length-1]:fr.length-2;i=Math.min(fr.length-1,Math.max(0,i|0));
-  const t=h('i',ev.verdict||'');t.style.backgroundImage='url("'+fr[i]+'")';if(pin&&pin.x!=null)t.style.backgroundPosition=(pin.x*100)+'% '+(pin.y*100)+'%';else t.style.backgroundSize='cover';
+function thumb(ev,pin,label){const fr=(ev&&ev.frames)||[];const ef8=evFrame(ev);if(!fr.length&&!ef8)return null;let i=ev.evidence_frames&&ev.evidence_frames.length?ev.evidence_frames[ev.evidence_frames.length-1]:fr.length-2;i=Math.min(fr.length-1,Math.max(0,i|0));
+  const t=h('i',ev.verdict||'');t.style.backgroundImage='url("'+(ef8||fr[i])+'")';if(pin&&pin.x!=null)t.style.backgroundPosition=(pin.x*100)+'% '+(pin.y*100)+'%';else t.style.backgroundSize='cover';
   t.append(h('em',null,(label?label+' · ':'')+(VTXT[ev.verdict]||'no verdict')));return t}
-function pick(list,v){list=list||[];return list.find(e=>e.verdict===v&&e.frames&&e.frames.length)||list.find(e=>e.frames&&e.frames.length)}
+function pick(list,v){list=list||[];return list.find(e=>e.verdict===v&&(e.video||(e.frames&&e.frames.length)))||list.find(e=>e.video||(e.frames&&e.frames.length))}
 function buildJHA(){
   const J=S.jha||stateJ(),sh=$('#sheet');sh.textContent='';sh.className='sheet';
   const top=h('div','sh-top');const tl=h('div');tl.append(h('h2','sh-title','Job Hazard Analysis'),h('p','sh-sub','Counterfactual simulation record · run '+S.id));
@@ -436,7 +437,7 @@ async function replayFallback(){ // R: the recorded run of the same room, else t
   if(!id||!(await startRun(id,'replay')))startFixture()}
 
 /* ---------------------------------------------------------------- idle: QR, heroes, queue, polling */
-let heroes=[{id:'construction',label:'Construction site'},{id:'warehouse',label:'Loading dock'},{id:'office',label:'Office desk'}];
+let heroes=[{id:'construction',label:'Construction scaffold'},{id:'warehouse',label:'Warehouse aisle'}];
 function renderHeroes(){const box=$('#heroes');box.textContent='';heroes.slice(0,9).forEach((x,i)=>{const b=h('button','hero'+(x.run_id?' cached':''));b.type='button';
   b.append(h('kbd',null,i+1),h('span',null,x.label||x.id||('Scene '+(i+1))));b.onclick=()=>startHero(i);box.append(b)})}
 async function startHero(i){const x=heroes[i];if(!x)return;if(FIXTURE)return startFixture();
@@ -451,9 +452,9 @@ function initQR(){const img=$('#qr');$('#qr-url').textContent=location.host+'/m'
   const srcs=['/m/qr.png?'+Date.now(),'/api/qr'];let i=0;img.onerror=()=>{i++;if(i<srcs.length)img.src=srcs[i];else qrPlaceholder()};img.src=srcs[0]}
 function applyStageInfo(c){ if(!c)return;
   const url=c.public_url;if(url){const u=String(url).replace(/^https?:\/\//,'').replace(/\/$/,'');$('#qr-url').textContent=/\/m$/.test(u)?u:u+'/m'}
-  if(Array.isArray(c.heroes)&&c.heroes.length){const sig=JSON.stringify(c.heroes);if(sig!==renderHeroes.sig){renderHeroes.sig=sig;heroes=c.heroes.map(x=>typeof x==='string'?{id:x,label:x}:x);renderHeroes()}}
+  if(Array.isArray(c.heroes)&&c.heroes.length){const sig=JSON.stringify(c.heroes);if(sig!==renderHeroes.sig){renderHeroes.sig=sig;heroes=c.heroes.map(x=>typeof x==='string'?{id:x,label:x}:x).filter(x=>x.run_id&&x.id!=='lab');renderHeroes()}}
   fallbackId=c.fallback_run||fallbackId;
-  const n=c.counter,el=$('#counter');if(n&&n.futures){el.hidden=false;el.textContent='';el.append(h('b',null,String(n.futures)),' clips simulated and judged. ',h('b',null,String(n.verified||0)),n.verified===1?' control verified.':' controls verified.')}
+  const n=c.counter,el=$('#counter');if(n&&n.futures){fetch('/report/metrics.json?'+Date.now()).then(r=>r.json()).then(m=>{const v=m.verified||{};el.hidden=false;el.textContent='';el.append(h('b',null,String(m.clips||n.futures)),' clips simulated and judged. ',h('b',null,String(v.k||0)),' of '+(v.n||0)+' broken hazards verified (same count as the report).')}).catch(()=>{})}
   const q=c.queue||[],qe=$('#queue');if(q.length>1){qe.hidden=false;qe.textContent='Queued: '+(q.length-1)+(q.length===2?' photo':' photos')}else qe.hidden=true}
 let seenCurrent;
 async function poll(){ if(FIXTURE||qs.get('run')||qs.get('sse'))return;

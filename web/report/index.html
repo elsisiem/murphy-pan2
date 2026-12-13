@@ -37,7 +37,7 @@ footer{padding:40px 28px;color:var(--grey);text-align:center}a{color:var(--amber
 <section class="hero">
  <div class="big fix"><div class="n cond" id="fixn">–</div><div class="l">Failures averted by the fix (same seed, same photo, one changed clause)</div></div>
  <div class="big plc"><div class="n cond" id="plcn">–</div><div class="l">Failures averted by the placebo (an irrelevant change: colour, label)</div></div>
- <div class="big eff"><div class="n cond" id="effn">–</div><div class="l">Effect: fix minus placebo, percentage points (single-seed pairs)</div></div>
+ <div class="big eff"><div class="n cond" id="effn">–</div><div class="l">Effect: fix minus placebo, percentage points <span id="effsrc"></span></div></div>
 </section>
 <div class="honest mono" id="honest"></div>
 <section class="grid4" id="small"></section>
@@ -69,6 +69,15 @@ function render(m){
  let h='Fix averted '+(m.fix_averted.k||0)+' of '+m.fix_averted.n+' · Placebo averted '+(m.placebo_averted.k||0)+' of '+m.placebo_averted.n+' · effect '+(m.effect_pp==null?'n/a':(m.effect_pp>0?'+':'')+m.effect_pp+' pp')+'. ';
  if(m.effect_pp!=null&&m.placebo_averted.pct>=40)h+='The placebo "works" often. That is a finding: part of what looks like a fix is noise or caption leakage. ';
  else h+='Counts are shown so the sample size is visible. ';
+ const H=m.headline;
+ if(H){const pc=x=>`${x.k}<small> of ${x.n} clips</small>`;
+  $('fixn').innerHTML=pc(H.fix_fail);$('plcn').innerHTML=pc(H.placebo_fail);
+  $('effn').textContent=(H.effect_pp>0?'+':'')+H.effect_pp+' pp';
+  $('effsrc').textContent=`[${H.lo_pp}, ${H.hi_pp}] 95% CI, multi-seed over ${H.runs} runs`;
+  document.querySelector('.fix .l').textContent='Clips still failing with the fix (same photo, one changed clause)';
+  document.querySelector('.plc .l').textContent='Clips still failing with the placebo (irrelevant change)';
+  h='Pooled multi-seed: fix fails '+H.fix_fail.k+'/'+H.fix_fail.n+', placebo fails '+H.placebo_fail.k+'/'+H.placebo_fail.n+', effect '+(H.effect_pp>0?'+':'')+H.effect_pp+' pp ['+H.lo_pp+', '+H.hi_pp+'], the same figure as the table below. ';}
+ else $('effsrc').textContent='(single-seed pairs)';
  $('honest').textContent=h;
  const S=[['Break rate',m.break,'hazards that broke'],['Verified rate',m.verified,'of broken hazards, tier VERIFIED'],['Robust rate',m.robust,'fix also held on a new seed'],['Caption–video disagreement',m.caption_disagree,'PAN 2 caption vs. what the frames show'],['Critic A/B agreement',m.critic_agree,'Sonnet vs Opus, same clip']];
  $('small').innerHTML=S.map(([l,x,d])=>`<div class="sm"><div class="l">${l}</div><div class="n cond">${f(x)}</div><div class="k">${x.k} of ${x.n} · ${d}</div></div>`).join('');
