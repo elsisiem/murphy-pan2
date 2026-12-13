@@ -48,6 +48,7 @@ footer{padding:40px 28px;color:var(--grey);text-align:center}a{color:var(--amber
 <h2 class="cond">Dose–response</h2><div class="mono" style="color:var(--grey);font-size:12px">Failures / clips by contact intensity, pooled over runs with a sweep (light and severe are single-seed).</div>
 <table><thead><tr><th>Intensity</th><th>Baseline</th><th>With fix</th></tr></thead><tbody id="dose"></tbody></table>
 <h2 class="cond">Adversarial robustness and critic reliability</h2><section class="grid4" id="rob"></section>
+<h2 class="cond">Measured gate (non-LLM juror)</h2><div class="mono" style="color:var(--grey);font-size:12px;margin-bottom:10px" id="mgnote"></div><section class="grid4" id="mg"></section>
 <h2 class="cond">Batch A vs B (playbook lift)</h2><div id="batch" class="grid4"></div>
 <h2 class="cond">By domain</h2>
 <table><thead><tr><th>Domain</th><th>Scenes</th><th>Broke</th><th>Fix averted</th><th>Placebo averted</th><th>Verified</th></tr></thead><tbody id="dom"></tbody></table>
@@ -86,6 +87,19 @@ function render(m){
  $('dom').innerHTML=Object.entries(m.by_domain).map(([d,x])=>`<tr><td>${d}</td><td>${x.scenes}</td><td>${c(x.broke)}</td><td>${c(x.fix)}</td><td>${c(x.placebo)}</td><td>${c(x.verified)}</td></tr>`).join('');
 }
 const W=x=>!x||x.p==null?'n/a':`${(x.p*100).toFixed(0)}% [${(x.lo*100).toFixed(0)}, ${(x.hi*100).toFixed(0)}] <span style="color:var(--grey)">${x.k}/${x.n}</span>`;
+function measured(g){
+ if(!g){$('mgnote').textContent='runs/_qa/measure.json not generated yet (tools/measure_all.py).';return}
+ const T=(l,v,s)=>`<div class="sm"><div class="l">${l}</div><div class="n cond" style="font-size:28px">${v}</div><div class="k">${s||''}</div></div>`;
+ const P=o=>o&&o.n?`${o.pct}%`:'n/a',N=o=>o&&o.n?`${o.agree} of ${o.n}`:'';
+ const h=g.cv_vs_human,j=g.jury,t=g.three_way;
+ $('mgnote').textContent=`Deterministic OpenCV measurement of whether the watched object moved (ORB homography camera compensation, ROI difference, residual optical flow). Third juror next to critic A (Sonnet) and critic B (Opus); a clip is admitted to the dataset only if at least 2 jurors agree. Thresholds fitted on ${h.n} human-audited decided clips, so accuracy is in-sample.`;
+ $('mg').innerHTML=T('CV vs human label',P(h),`${N(h)} decided human-labelled clips; CV decided ${g.cv_decided} of ${g.clips} clips (rest unclear)`)
+  +T('CV vs critic A',P(g.cv_vs_A),N(g.cv_vs_A))+T('CV vs critic B',P(g.cv_vs_B),N(g.cv_vs_B))
+  +T('Critic A vs B',P(g.A_vs_B),N(g.A_vs_B))+T('Three-way agreement',t.n?`${t.pct}%`:'n/a',`${t.all_agree} of ${t.n} clips with all three decided`)
+  +T('Jury yield',`${j.yield_pct}%`,`${j.admitted} admitted of ${g.clips}`)+T('Sent to human review',j.review,'no 2-of-3 agreement')
+  +T('Admitted vs human',P(j.admitted_vs_human),N(j.admitted_vs_human)+' on labelled admitted clips')
+  +Object.entries(g.by_domain).map(([d,x])=>T('Yield: '+d,`${x.yield_pct}%`,`${x.admitted} of ${x.total}`)).join('');
+}
 function rigor(r){
  if(!r||!r.runs){$('rignote').textContent='No K-seed runs recorded yet.';return}
  $('rignote').textContent=`${r.runs} runs with K = ${[...new Set(r.K)].join(', ')} seeds per arm. Intervals are Wilson 95%; effect interval is Newcombe 95%. Wide intervals reflect small K.`;
@@ -106,7 +120,7 @@ function drawPairs(){
  const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(!v.src)v.src=v.dataset.s+'#t=0.5';io.unobserve(v)}}),{rootMargin:'300px'}));document.querySelectorAll('.cell video').forEach(v=>{io.observe(v);const c=v.parentNode;c.onmouseenter=()=>{if(!v.src)v.src=v.dataset.s+'#t=0.5';v.play()};c.onmouseleave=()=>{v.pause()};});
 }
 $('chips').onclick=e=>{if(e.target.dataset.d){dom=e.target.dataset.d;drawPairs()}};
-async function poll(){try{{const m=await (await fetch('metrics.json?'+Date.now())).json();render(m);rigor(m.rigor)}
+async function poll(){try{{const m=await (await fetch('metrics.json?'+Date.now())).json();render(m);rigor(m.rigor);measured(m.measured)}
  const t=await (await fetch('pairs.json?'+Date.now())).text();if(t!==lastP){lastP=t;pairs=JSON.parse(t);drawPairs()}}catch(e){$('sub').textContent='waiting for bench output…'}}
 poll();setInterval(poll,10000);
 </script></body></html>

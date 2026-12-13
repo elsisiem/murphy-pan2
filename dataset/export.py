@@ -213,11 +213,16 @@ def rigor(runs):
         from agents.critic import cohen_kappa
     except Exception:
         cohen_kappa = None
+    seen_runs, counted = set(), set()
     for run in runs:
         est = run.get("estimates") or {}
         eff = run.get("effects") or {}
         if not est and not eff:
             continue
+        rid = run.get("id") or run.get("run_id") or run.get("_rid")
+        if rid in seen_runs:  # bench/results/<scene>.json duplicates runs/<run_id>/run.json
+            continue
+        seen_runs.add(rid)
         out["runs"] += 1
         if run.get("K"):
             out["K"].append(run["K"])
@@ -229,10 +234,13 @@ def rigor(runs):
             if not (pl.get("n") and fx.get("n")):
                 continue
             d, lo, hi = newcombe(pl["k"], pl["n"], fx["k"], fx["n"])
-            out["rows"].append({"run": run.get("id"), "hazard": hid, "baseline": _est(b.get("k", 0), b.get("n", 0)) if b.get("n") else None,
+            out["rows"].append({"run": rid, "fix_role": e.get("fix_role", "fix"), "hazard": hid, "baseline": _est(b.get("k", 0), b.get("n", 0)) if b.get("n") else None,
                                 "placebo": _est(pl["k"], pl["n"]), "fix": _est(fx["k"], fx["n"]),
                                 "effect": None if d is None else [round(d, 3), round(lo, 3), round(hi, 3)], "tier": e.get("tier")})
-            for r, x in (("baseline", b), ("placebo", pl), ("fix", fx)):
+            for r, x, tag in (("baseline", b, "baseline"), ("placebo", pl, "placebo"), ("fix", fx, e.get("fix_role", "fix"))):
+                if (rid, hid, tag) in counted:  # a second fix shares the baseline and placebo arms; count them once
+                    continue
+                counted.add((rid, hid, tag))
                 tot[r][0] += x.get("k", 0) or 0; tot[r][1] += x.get("n", 0) or 0
         dz = run.get("dose")
         if dz:
@@ -322,6 +330,10 @@ def metrics(recs, raw=()):
                   "verified": [sum(r.get("tier") == "verified" for r in br), len([r for r in br if r.get("tier")])]}
     m["by_domain"] = dom
     m["rigor"] = rigor(raw)
+    mp = Path(__file__).resolve().parent.parent / "runs" / "_qa" / "measure.json"
+    if mp.is_file():
+        try: m["measured"] = jload(str(mp))["summary"]
+        except Exception: pass
     # one headline computation: pooled multi-seed estimates when present, else single-seed pairs
     e = (m["rigor"] or {}).get("estimates") or {}; ef = (m["rigor"] or {}).get("effect")
     if m["rigor"].get("runs") and ef and e.get("fix", {}).get("n"):
@@ -345,6 +357,8 @@ def main():
         d = jload(f)
         if not isinstance(d, dict):
             continue
+        rp = Path(f)
+        d.setdefault("_rid", rp.parent.name if rp.name == "run.json" else rp.stem)
         raw.append(d)
         for r in normalize(d, f, root):
             k = (r["scene"], r["hazard_id"], r["run"])
