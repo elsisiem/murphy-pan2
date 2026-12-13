@@ -16,6 +16,7 @@ RUNS = REPO / "runs"
 AGENT_CACHE = RUNS / "_agentcache"
 LIVE_CAP = 12
 FRAME_TIMES = (0.2, 1.2, 2.2, 3.2, 4.2, 4.9)
+HOOKS: list = []  # fn(run, event) called after every emit (server adds share hook)
 FIX_ROLES = ("fix", "reseed", "escalate", "flank", "userfix", "seed3")
 
 
@@ -136,6 +137,11 @@ class Run:
         self.save()
         for q in list(self.subs):
             q.put_nowait(ev)
+        for h in HOOKS:
+            try:
+                h(self, ev)
+            except Exception as e:  # noqa
+                print(f"[hook] {e!r}")
         return ev
 
     def rescore(self):
@@ -185,12 +191,12 @@ async def _clip(run: Run, arm: dict, critics=("A",), memo=True):
         run.emit("error", {"arm": name, "where": "render", "message": str(e)[:500]})
         return arm
     frames = await asyncio.to_thread(_extract_frames, r["video"], str(run.dir / "frames" / name))
-    arm.update(status="ready", video=run.url(r["video"]) + f"?s={arm['seed']}",
+    arm.update(status="ready", video=run.url(r["video"]), url=run.url(r["video"]),
                last_frame=run.url(r["last_frame"]) if r.get("last_frame") else None,
                frames=[run.url(f) for f in frames], caption=r.get("caption"),
                pan2_predicted=pan.caption_last_event(r.get("caption")), rewrite_status=r.get("rewrite_status"),
                cached=r.get("cached"), latency_s=r.get("latency_s"), gen_latency_s=r.get("gen_latency_s"),
-               clip_key=r.get("key"), video_path=r["video"])
+               clip_key=r.get("key"))
     run.emit("clip_ready", {k: arm.get(k) for k in ("arm", "role", "attack_id", "seed", "prompt", "video", "last_frame",
                                                     "frames", "pan2_predicted", "cached", "latency_s", "lint", "wave")})
     judge = _agent("critic", "judge")
