@@ -1,0 +1,70 @@
+/* MURPHY liquid glass — ported from Qamat Glass.kt / ContinuousShape.kt via the sleigh web port.
+   Smoked glass over a blurred, darkened still from a real clip. Amber rim, soft specular, squircle corners.
+   Link AFTER a page's own styles: <link rel="stylesheet" href="/shared/glass.css"> */
+:root{
+  --g-fill:rgba(18,16,13,.5);
+  --g-strong:rgba(24,22,18,.9);
+  --g-rim:rgba(255,200,96,.62);
+  --g-edge:rgba(255,176,0,.17);
+  --g-edge-lo:rgba(255,255,255,.07);
+  --g-lens:rgba(255,232,190,.08);
+  --g-float:0 22px 54px -22px rgba(0,0,0,.85);
+  --g-r-sm:12px;--g-r:18px;--g-r-lg:26px;
+  --g-still:url("/runs/hero-construction-v2/baseline_a1_s0_f8.jpg");
+  --line:rgba(255,255,255,.09);
+}
+@supports (corner-shape:squircle){:root{--g-r-sm:18px;--g-r:28px;--g-r-lg:40px}}
+
+/* what the glass refracts: a real clip frame, out of focus and dimmed */
+html{background:#0b0a09}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:-80px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,10,9,.1),rgba(11,10,9,.55)),var(--g-still) center/cover no-repeat #0b0a09;
+  filter:blur(28px) brightness(.62) saturate(1.25)}
+
+/* the one glass recipe */
+.glass{position:relative;background:var(--g-fill);border:0;border-radius:var(--g-r-lg);corner-shape:squircle;
+  box-shadow:var(--g-float),inset 0 -10px 18px -14px var(--g-lens),inset 0 14px 22px -18px var(--g-lens);
+  -webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25)}
+/* rim: 1px stroke, amber and brightest along the top, a hairline by 26px down */
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;padding:1px;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,var(--g-rim) 0,var(--g-edge) 26px,var(--g-edge-lo) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* specular: one soft pool of light from the upper left */
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;pointer-events:none;z-index:0;height:auto;
+  background:radial-gradient(90% 70% at 14% -12%,rgba(255,228,176,.13),transparent 60%)}
+.glass>*{position:relative;z-index:1}
+/* glass on glass and long lists: solid smoked form, same rim, no second blur */
+.glass .glass,.glass--solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-strong);box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
+.glass--sm{border-radius:var(--g-r)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--g-strong)}}
+@media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#191713}}
+
+/* buttons: 48px tap targets */
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--g-r);corner-shape:squircle;
+  font:600 16px/1.2 var(--f-ui,Inter,system-ui,sans-serif);letter-spacing:0;text-transform:none;text-decoration:none!important;cursor:pointer;
+  color:var(--paper,#F2EEE6);background:rgba(255,255,255,.07);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.1);
+  -webkit-tap-highlight-color:transparent;transition:background .18s,transform .18s}
+.gbtn:hover{background:rgba(255,255,255,.12)}
+.gbtn:active{transform:scale(.985)}
+.gbtn--primary{color:#17130a;background:linear-gradient(180deg,#ffc440,#f5a400);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -12px rgba(255,176,0,.6)}
+.gbtn--primary:hover{background:linear-gradient(180deg,#ffcd5c,#ffb000)}
+.gbtn svg{width:18px;height:18px;flex:none}
+
+/* far less hazard tape: a single amber hairline, nothing striped */
+.tape{height:1px!important;margin:0;background:linear-gradient(90deg,transparent,rgba(255,176,0,.45) 18%,rgba(255,176,0,.45) 82%,transparent)!important}
+
+/* headlines: sentence case, no stencil caps */
+.gh{font-family:var(--f-ui,Inter,system-ui,sans-serif);font-weight:650;letter-spacing:-.022em;text-transform:none;line-height:1.08;text-wrap:balance}
+.gh em{font-style:normal;color:var(--amber,#FFB000)}
+.gmuted{color:var(--paper-2,#C9C5BD)}
+
+/* tier legend */
+.tiers{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.tiers li{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:baseline;font-size:15px;line-height:1.45;color:var(--paper-2,#C9C5BD)}
+.tiers b{font:600 13px/1 var(--f-ui,Inter,sans-serif);padding:7px 10px;border-radius:999px;text-align:center;letter-spacing:.02em}
+.tiers .v{color:#7ef0ae;background:rgba(43,213,118,.14)}.tiers .i{color:#ffcf66;background:rgba(255,176,0,.14)}.tiers .r{color:#ff9a93;background:rgba(255,59,48,.16)}
+@media (max-width:560px){.tiers li{grid-template-columns:1fr;gap:6px}.tiers b{justify-self:start}}
+
+/* video tiles never show a black box: poster underneath, play when in view */
+video[poster]{background:#141210 center/cover no-repeat}

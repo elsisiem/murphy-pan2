@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>MURPHY — stage</title>
+<title>Murphy: counterfactual risk analysis on a world model</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <link rel="preload" href="/shared/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -10,12 +10,14 @@
 <link rel="stylesheet" href="/shared/tokens.css">
 <link rel="stylesheet" href="/shared/components.css">
 <link rel="stylesheet" href="/stage/stage.css">
+<link rel="stylesheet" href="/shared/glass.css">
+<link rel="stylesheet" href="/stage/glass-stage.css">
 </head>
 <body data-screen="idle">
 <div id="fit"><div id="stage">
 
   <header id="top">
-    <div class="brand"><span class="wordmark">MURPHY</span><span class="cursor"></span></div>
+    <div class="brand"><span class="wordmark">Murphy</span><span class="cursor"></span></div>
     <div id="exhibit" class="exhibit">counterfactual risk analysis on PAN 2</div>
     <ol id="rail" class="rail">
       <li data-p="hazards"><b>01</b>Hazards</li>
@@ -31,21 +33,32 @@
 
   <main id="main">
 
-    <!-- idle -->
+    <!-- idle / home -->
     <section class="screen" id="s-idle">
       <div class="idle-l">
-        <p class="kicker">Counterfactual risk analysis on a world model · built on PAN 2</p>
-        <h1 class="idle-h">What fails here.<br>How often.<br><em>What stops it.</em></h1>
-        <p class="idle-line">Photograph a real workplace. Murphy simulates each hazard over several seeds, runs a placebo-controlled counterfactual to measure the fix, stress-tests it, and files the Job Hazard Analysis.</p>
+        <h1 class="idle-h gh">What fails here, how often, and <em>what stops it.</em></h1>
+        <p class="idle-line">Murphy takes one photo of a real workplace, simulates each hazard on a video world model, and measures a fix against a placebo. Counterfactual risk analysis, built on PAN 2.</p>
+        <a class="gbtn gbtn--primary cta-top" href="/m">Try it on your own photo</a>
+        <div class="trip glass" id="trip">
+        <figure class="trip-f is-broke"><div class="trip-v"><video muted loop autoplay playsinline preload="metadata" poster="/runs/hero-construction-v2/baseline_a1_s0_f8.jpg" src="/runs/hero-construction-v2/baseline_a1_s0.mp4"></video></div><figcaption><b>Baseline</b><span>The scaffold jolts the loose ladder. Judged: fails.</span></figcaption></figure>
+        <figure class="trip-f is-placebo"><div class="trip-v"><video muted loop autoplay playsinline preload="metadata" poster="/runs/hero-construction-v2/placebo_a1_s0_f8.jpg" src="/runs/hero-construction-v2/placebo_a1_s0.mp4"></video></div><figcaption><b>Placebo: paint the ladder red</b><span>Same jolt, same seed. Judged: still fails.</span></figcaption></figure>
+        <figure class="trip-f is-held"><div class="trip-v"><video muted loop autoplay playsinline preload="metadata" poster="/runs/hero-construction-v2/fix_a1_s0_f8.jpg" src="/runs/hero-construction-v2/fix_a1_s0.mp4"></video></div><figcaption><b>Fix: cage the ladder to the wall</b><span>Same jolt, same seed. Judged: holds.</span></figcaption></figure>
+        </div>
+        <p class="trip-line">Same photo, same seeds, one clause changed. Across 12 real scenes the fix averts 73% of failures; a placebo, 27% (+46 pp).</p>
+        <div class="cta">
+          <a class="gbtn" href="/wall/jha.html?id=hero-construction-v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download the Job Hazard Analysis (PDF)</a>
+          <a class="gbtn" href="/report/">Benchmark report</a>
+          <a class="gbtn cta-more" href="/wall/">All analyses</a>
+        </div>
+        <p class="heroes-k">Replay a recorded analysis</p>
         <div class="heroes" id="heroes"></div>
         <p id="counter" class="counter" hidden></p>
       </div>
-      <aside class="qr-card">
-        <p class="qr-k">Form M-1 · Submit a site photo</p>
-        <h2 class="qr-h">Analyse<br>this room.</h2>
+      <aside class="qr-card glass">
+        <h2 class="qr-h gh">Analyse the room you are in</h2>
         <div class="qr-box"><img id="qr" alt="QR code to the capture page"><canvas id="qr-ph" width="29" height="29" hidden></canvas></div>
-        <p class="qr-url" id="qr-url"></p>
-        <ol class="qr-steps"><li>Scan the code.</li><li>Landscape. Step back. Keep the floor in frame.</li><li>Results appear on this screen.</li></ol>
+        <p class="qr-url" id="qr-url">Scan to try it</p>
+        <ol class="qr-steps"><li>Scan the code and take a landscape photo.</li><li>Step back so the floor is in frame.</li><li>Results appear on this screen.</li></ol>
         <div id="queue" class="queue" hidden></div>
       </aside>
     </section>
@@ -54,7 +67,7 @@
     <section class="screen" id="s-hazards">
       <div class="haz-l">
         <figure class="exhibit-photo" id="haz-fig"><img id="haz-img" alt=""><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></figure>
-        <p class="scene-line"><span class="kicker">Exhibit A</span><span id="scene-text">Photo received. Identifying hazards.</span></p>
+        <p class="scene-line"><span id="scene-text">Photo received. Identifying hazards.</span></p>
       </div>
       <div class="haz-r"><div class="col-h"><span class="kicker">Hazards, ranked by severity estimate</span><span class="kicker" id="haz-k"></span></div><div id="haz-list" class="haz-list"></div></div>
     </section>
@@ -104,7 +117,7 @@
     <div class="say"><span class="prompt">log&gt;</span><span id="line"></span></div>
     <div class="foot-r">
       <span class="keys" id="keys">1–9 scene · R replay · F fullscreen · Z zoom · → next · U judge's control</span>
-      <span class="sim-label"><b>SIMULATION</b> not a safety assessment</span>
+      <span class="sim-label"><b>Simulation</b> not a safety assessment</span>
     </div>
   </footer>
 

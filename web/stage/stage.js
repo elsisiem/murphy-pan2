@@ -14,6 +14,7 @@ const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 const SPEED=Math.max(.25,parseFloat(qs.get('speed'))||1);
 const AT=qs.get('at');
+const PHONE=()=>innerWidth<900;
 const FIXTURE=qs.get('fixture')==='1';
 const SCREENS=['hazards','seeds','cf','dose','robust','jha'];
 const IDX=s=>SCREENS.indexOf(s);
@@ -448,17 +449,17 @@ function qrPlaceholder(){const c=$('#qr-ph');c.hidden=false;$('#qr').hidden=true
   let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(rnd()>.52)x.fillRect(i,j,1,1);
   [[0,0],[n-7,0],[0,n-7]].forEach(([a,b])=>{x.fillStyle='#fff';x.fillRect(a-1,b-1,9,9);x.fillStyle='#0D0D0F';x.fillRect(a,b,7,7);x.fillStyle='#fff';x.fillRect(a+1,b+1,5,5);x.fillStyle='#0D0D0F';x.fillRect(a+2,b+2,3,3)});
   $('#qr-url').textContent='QR not generated yet · open '+location.host+'/m'}
-function initQR(){const img=$('#qr');$('#qr-url').textContent=location.host+'/m';
+function initQR(){const img=$('#qr');$('#qr-url').textContent='Scan to try it';
   const srcs=['/m/qr.png?'+Date.now(),'/api/qr'];let i=0;img.onerror=()=>{i++;if(i<srcs.length)img.src=srcs[i];else qrPlaceholder()};img.src=srcs[0]}
 function applyStageInfo(c){ if(!c)return;
-  const url=c.public_url;if(url){const u=String(url).replace(/^https?:\/\//,'').replace(/\/$/,'');$('#qr-url').textContent=/\/m$/.test(u)?u:u+'/m'}
+  
   if(Array.isArray(c.heroes)&&c.heroes.length){const sig=JSON.stringify(c.heroes);if(sig!==renderHeroes.sig){renderHeroes.sig=sig;heroes=c.heroes.map(x=>typeof x==='string'?{id:x,label:x}:x).filter(x=>x.run_id&&x.id!=='lab');renderHeroes()}}
   fallbackId=c.fallback_run||fallbackId;
-  const n=c.counter,el=$('#counter');if(n&&n.futures){fetch('/report/metrics.json?'+Date.now()).then(r=>r.json()).then(m=>{const v=m.verified||{};el.hidden=false;el.textContent='';el.append(h('b',null,String(m.clips||n.futures)),' clips simulated and judged. ',h('b',null,String(v.k||0)),' of '+(v.n||0)+' broken hazards verified (same count as the report).')}).catch(()=>{})}
+  const el=$('#counter');if(!applyStageInfo.done){applyStageInfo.done=1;fetch('/report/metrics.json?'+Date.now()).then(r=>r.json()).then(m=>{const B=m.benchmark,v=B&&B.verified_rate;if(!v)return;el.hidden=false;el.textContent='';el.append(h('b',null,v.k+' of '+v.n),' benchmark controls verified · '+B.scenes+' scenes, '+B.clips+' clips, 3 seeds per arm')}).catch(()=>{})}
   const q=c.queue||[],qe=$('#queue');if(q.length>1){qe.hidden=false;qe.textContent='Queued: '+(q.length-1)+(q.length===2?' photo':' photos')}else qe.hidden=true}
 let seenCurrent;
 async function poll(){ if(FIXTURE||qs.get('run')||qs.get('sse'))return;
-  const c=await EV.current();applyStageInfo(c);const id=c&&(c.run_id||c.current||c.id);
+  const c=await EV.current();applyStageInfo(c);if(PHONE())return;const id=c&&(c.run_id||c.current||c.id);
   // a live run keeps the stage until its JHA has been up for a while; a queued photo waits its turn
   const busy=S&&mode==='live'&&S.photo&&!S.failed&&(cur()!=='jha'||until(S.mark.screen,15000)>0);
   if(id&&id!==seenCurrent&&!busy){const first=seenCurrent===undefined;seenCurrent=id;
@@ -475,7 +476,7 @@ addEventListener('keydown',e=>{
   else if((k==='u'||k==='U')&&S&&S.id&&mode==='live'){const v=prompt('Judge\'s control for the headline hazard (one changed fact):');
     if(v&&v.trim())fetch('/api/runs/'+S.id+'/userfix',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:v.trim()})}).then(r=>log(r.ok?'judge\'s control queued: '+v.trim():'judge\'s control was not accepted')).catch(()=>{})}
   else if(k==='Escape')goIdle();
-  else if(/^[1-9]$/.test(k))startHero(+k-1);
+  else if(/^[1-9]$/.test(k)){if(!PHONE())startHero(+k-1)}
   else return;e.preventDefault()});
 
 /* ---------------------------------------------------------------- boot */
