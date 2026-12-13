@@ -1,0 +1,5 @@
+clips/
+images/
+*.zip
+fixture/
+pairs.jsonl

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murphy Pairs</title>
+<link rel="stylesheet" href="/shared/tokens.css" onerror="this.remove()">
+<style>
+:root{--ink:#0D0D0F;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F;--line:#26262b}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.4 Inter,system-ui,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}.cond{font-family:"Barlow Condensed",Anton,"Arial Narrow",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+header,main{max-width:1280px;margin:0 auto;padding:0 28px}header{padding-top:28px}
+.tape{height:6px;background:repeating-linear-gradient(135deg,var(--amber) 0 10px,var(--ink) 10px 20px);margin-top:14px}
+h1{font-size:64px;line-height:.95;margin:0}h1 b{color:var(--amber)}.sub{color:var(--grey);margin:10px 0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.chip{border:1px solid var(--line);padding:4px 10px;cursor:pointer;color:var(--grey);background:none;font:inherit}.chip.on{border-color:var(--amber);color:var(--amber)}
+.dl{margin-left:auto;background:var(--amber);color:var(--ink);padding:8px 16px;text-decoration:none;font-size:20px}
+.card{border:1px solid var(--line);margin-bottom:22px;padding:14px}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:500;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stamp{display:inline-block;transform:rotate(-4deg);border:2px solid;padding:0 6px;font-weight:800;font-size:14px}
+.verified{color:var(--green)}.inconclusive{color:var(--amber)}.broken{color:var(--red)}
+.diff{font-size:13px;margin:6px 0 10px;display:grid;gap:3px}.diff .r{background:#ff3b3022;color:#ff8a82;padding:3px 8px}.diff .g{background:#2bd57622;color:#7ef0ae;padding:3px 8px}
+.diff s{text-decoration:none;background:#ff3b3055}.diff u{text-decoration:none;background:#2bd57655}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cell{position:relative;background:#000;aspect-ratio:16/9}.cell video{width:100%;height:100%;object-fit:cover;display:block}
+.cell .tag{position:absolute;left:0;top:0;padding:2px 6px;font:700 11px "IBM Plex Mono",monospace;background:var(--ink)}
+.cell.failure{outline:3px solid var(--red);outline-offset:-3px}.cell.success{outline:3px solid var(--green);outline-offset:-3px}.cell.unclear{outline:3px solid var(--grey);outline-offset:-3px}
+.cell .lab{position:absolute;right:0;bottom:0;padding:2px 6px;font:700 11px "IBM Plex Mono",monospace;color:var(--ink)}
+.failure .lab{background:var(--red)}.success .lab{background:var(--green)}.unclear .lab{background:var(--grey)}
+.ev{color:var(--grey);font-size:12px;margin-top:6px}
+footer{padding:40px 28px;color:var(--grey);text-align:center}a{color:var(--amber)}
+@media(max-width:800px){.vids{grid-template-columns:1fr 1fr}h1{font-size:44px}}
+</style></head><body>
+<header><div class="mono" style="color:var(--grey)">DATASET · SIMULATED CLIPS · CRITIC-LABELLED</div>
+<h1 class="cond">Murphy <b>Pairs</b></h1>
+<div class="sub" id="sub">Same photo, same seed, one clause apart. Failure vs success, labelled. Hover or tap a clip to play.</div><div class="tape"></div></header>
+<main><div class="bar"><div id="dchips"></div><div id="tchips"></div><a class="dl cond" href="murphy_pairs.zip" download>Download zip</a>
+<a href="CARD.md" class="mono">dataset card</a> <a href="pairs.jsonl" class="mono">pairs.jsonl</a></div>
+<div id="list"></div></main>
+<footer class="mono">Murphy — built on PAN 2 · Reactor. Labels come from LLM critics and can be wrong. Not a safety certification.</footer>
+<script>
+let P=[],dom='all',tier='all';const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function wd(a,b){a=(a||'').split(' ');b=(b||'').split(' ');let i=0;while(i<a.length&&i<b.length&&a[i]==b[i])i++;let j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]==b[b.length-1-j])j++;
+ return [esc(a.slice(0,i).join(' ')+' ')+'<s>'+esc(a.slice(i,a.length-j).join(' '))+'</s> '+esc(a.slice(a.length-j).join(' ')),esc(b.slice(0,i).join(' ')+' ')+'<u>'+esc(b.slice(i,b.length-j).join(' '))+'</u> '+esc(b.slice(b.length-j).join(' '))]}
+function draw(){const ds=['all',...new Set(P.map(p=>p.domain))],ts=['all','verified','inconclusive','broken'];
+ $('dchips').innerHTML=ds.map(d=>`<button class="chip ${d==dom?'on':''}" data-k="d" data-v="${d}">${d}</button>`).join(' ');
+ $('tchips').innerHTML=ts.map(d=>`<button class="chip ${d==tier?'on':''}" data-k="t" data-v="${d}">${d}</button>`).join(' ');
+ const L=P.filter(p=>(dom=='all'||p.domain==dom)&&(tier=='all'||p.tier==tier));
+ $('sub').textContent=`${L.length} of ${P.length} pairs. Same photo, same seed, one clause apart. Hover or tap a clip to play.`;
+ $('list').innerHTML=L.map(p=>{const d=wd(p.diff.from,p.diff.to);const pd=wd(p.placebo_diff.from,p.placebo_diff.to);
+  return `<div class="card"><h3><span class="mono">${esc(p.id)}</span><span class="mono" style="color:var(--grey)">${esc(p.domain)}</span>${p.tier?`<span class="stamp cond ${p.tier}">${p.tier}</span>`:''}<span class="mono" style="color:var(--grey)">${esc(p.law)}</span></h3>
+  <div class="diff mono"><div class="r">− ${d[0]}</div><div class="g">+ fix: ${d[1]}</div><div class="r" style="background:#8a8a8f22;color:#bbb">~ placebo: ${pd[1]}</div></div>
+  <div class="vids">${['hazard','fix','placebo','reseed'].map(a=>{const r=p.arms[a];return r&&r.video?`<div class="cell ${r.label}"><video muted loop playsinline preload="metadata" data-s="/dataset/${r.video}"></video><div class="tag">${a}${r.seed!=null?' · seed '+r.seed:''}</div><div class="lab">${r.label.toUpperCase()}</div></div>`:`<div class="cell"><div class="tag">${a} · n/a</div></div>`}).join('')}</div>
+  <div class="ev mono">critic: ${esc(((p.arms.hazard||{}).critic||{}).what_happened||'')}</div></div>`}).join('')||'<p class="mono">No pairs yet. Run the benchmark.</p>';
+ const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(!v.src)v.src=v.dataset.s+'#t=0.5';io.unobserve(v)}}),{rootMargin:'300px'}));document.querySelectorAll('.cell video').forEach(v=>{io.observe(v);const c=v.parentNode;const go=()=>{if(!v.src)v.src=v.dataset.s+'#t=0.5';v.play()};c.onmouseenter=go;c.onclick=()=>v.paused?go():v.pause();c.onmouseleave=()=>v.pause()});}
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset&&t.dataset.k){if(t.dataset.k=='d')dom=t.dataset.v;else tier=t.dataset.v;draw()}});
+let last='';async function poll(){try{const t=await (await fetch('pairs.json?'+Date.now())).text();if(t!==last){last=t;P=JSON.parse(t);draw()}}catch(e){}}
+poll();setInterval(poll,15000);
+</script></body></html>
