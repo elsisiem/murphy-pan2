@@ -1,0 +1,316 @@
+{
+ "scene": "warehouse_04",
+ "batch": "B",
+ "playbook": true,
+ "run_id": "bench-144626-1547",
+ "domain": "warehouse",
+ "status": "done",
+ "tier": "verified",
+ "K": 3,
+ "clips": 15,
+ "elapsed_s": 353.9,
+ "hazards": [
+  {
+   "hazard_id": "a1",
+   "hazard": "Unsecured top bin on high stack; lateral wind load displaces it; falls from height to roadside.",
+   "target": "the top CORN bin",
+   "p": 1.0,
+   "lo": 0.438,
+   "hi": 1.0,
+   "k": 3,
+   "n": 3,
+   "severity": 2,
+   "risk": 2.0,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Stack of unstrapped wooden bins stacked high; base impact shifts lower bins; whole stack topples.",
+   "target": "the stack of red wooden fruit bins",
+   "p": 1.0,
+   "lo": 0.438,
+   "hi": 1.0,
+   "k": 3,
+   "n": 3,
+   "severity": 2,
+   "risk": 2.0,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a3",
+   "hazard": "Middle bin loosely seated in unstrapped stack; side impact slides it out; upper bins displaced.",
+   "target": "the NECTARINE bin",
+   "p": 1.0,
+   "lo": 0.438,
+   "hi": 1.0,
+   "k": 3,
+   "n": 3,
+   "severity": 2,
+   "risk": 2.0,
+   "rank": 3
+  }
+ ],
+ "headline": "a1",
+ "estimates": {
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "placebo": {
+    "hazard_id": "a1",
+    "arm": "placebo",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "placebo_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "fix": {
+    "hazard_id": "a1",
+    "arm": "fix",
+    "k": 1,
+    "n": 3,
+    "p": 0.333,
+    "lo": 0.061,
+    "hi": 0.792,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "fix_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  },
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {
+  "a1:fix": {
+   "hazard_id": "a1",
+   "fix_role": "fix",
+   "p_placebo": 1.0,
+   "placebo_ci": [
+    0.438,
+    1.0
+   ],
+   "p_fix": 0.333,
+   "fix_ci": [
+    0.061,
+    0.792
+   ],
+   "p_baseline": 1.0,
+   "effect": 0.667,
+   "lo": -0.059,
+   "hi": 0.939,
+   "n_fix": 3,
+   "n_placebo": 3,
+   "tier": "verified",
+   "reason": "P(fail|fix)=1/3 vs P(fail|placebo)=3/3; effect +0.67 [-0.06, +0.94]."
+  }
+ },
+ "trials": [
+  {
+   "hazard_id": "a1",
+   "role": "fix",
+   "fix": {
+    "kind": "barrier",
+    "control_class": "engineering",
+    "label": "Cage the crate stack in steel",
+    "changed_fact": "the CORN bin on top of the tall stack of red wooden crates enclosed inside a tall bolted steel mesh cage"
+   },
+   "placebo": {
+    "label": "Add a green sticker to bin",
+    "changed_fact": "the loose unstrapped CORN bin with a green brand sticker perched on top of the tall stack of red wooden crates"
+   },
+   "diff": {
+    "from": "the loose unstrapped CORN bin perched on top of the tall stack of red wooden crates",
+    "to": "the CORN bin on top of the tall stack of red wooden crates enclosed inside a tall bolted steel mesh cage"
+   },
+   "placebo_diff": {
+    "from": "the loose unstrapped CORN bin perched on top of the tall stack of red wooden crates",
+    "to": "the loose unstrapped CORN bin with a green brand sticker perched on top of the tall stack of red wooden crates"
+   },
+   "effect": {
+    "hazard_id": "a1",
+    "fix_role": "fix",
+    "p_placebo": 1.0,
+    "placebo_ci": [
+     0.438,
+     1.0
+    ],
+    "p_fix": 0.333,
+    "fix_ci": [
+     0.061,
+     0.792
+    ],
+    "p_baseline": 1.0,
+    "effect": 0.667,
+    "lo": -0.059,
+    "hi": 0.939,
+    "n_fix": 3,
+    "n_placebo": 3,
+    "tier": "verified",
+    "reason": "P(fail|fix)=1/3 vs P(fail|placebo)=3/3; effect +0.67 [-0.06, +0.94]."
+   },
+   "tier": "verified",
+   "reason": "P(fail|fix)=1/3 vs P(fail|placebo)=3/3; effect +0.67 [-0.06, +0.94].",
+   "control_class": "engineering"
+  }
+ ],
+ "evaluation": {
+  "clips": 15,
+  "critics": {
+   "kappa": 0.348,
+   "n": 15,
+   "agree": 10,
+   "p_observed": 0.667,
+   "p_expected": 0.489
+  },
+  "critics_decided": {
+   "kappa": 0.744,
+   "n": 11,
+   "agree": 10,
+   "p_observed": 0.909,
+   "p_expected": 0.645
+  },
+  "caption_vs_video": {
+   "n": 14,
+   "disagree": 2,
+   "rate": 0.143
+  },
+  "artifacts": 0,
+  "unclear": 0
+ },
+ "error": null,
+ "jha": "/runs/bench-144626-1547/jha.json"
+}

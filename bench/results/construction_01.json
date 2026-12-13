@@ -1,0 +1,316 @@
+{
+ "scene": "construction_01",
+ "batch": "A",
+ "playbook": false,
+ "run_id": "bench-142530-b1bf",
+ "domain": "construction",
+ "status": "done",
+ "tier": "inconclusive",
+ "K": 3,
+ "clips": 15,
+ "elapsed_s": 730.7,
+ "hazards": [
+  {
+   "hazard_id": "a1",
+   "hazard": "Unsecured ladder leaning on wall; lateral wind load displaces it; ladder falls sideways.",
+   "target": "the wooden ladder",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 2,
+   "risk": 1.334,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a3",
+   "hazard": "Unanchored upright scaffold pole; foot strike at base displaces it; frame member falls.",
+   "target": "the rusty upright pole on the left of the scaffold",
+   "p": 0.5,
+   "lo": 0.095,
+   "hi": 0.905,
+   "k": 1,
+   "n": 2,
+   "severity": 2,
+   "risk": 1.0,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Unfixed diagonal brace pole; worker pulls its lower end; pole swings and falls from frame.",
+   "target": "the long diagonal pole",
+   "p": 0.333,
+   "lo": 0.061,
+   "hi": 0.792,
+   "k": 1,
+   "n": 3,
+   "severity": 1,
+   "risk": 0.333,
+   "rank": 3
+  }
+ ],
+ "headline": "a1",
+ "estimates": {
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "placebo": {
+    "hazard_id": "a1",
+    "arm": "placebo",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "placebo_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   },
+   "fix": {
+    "hazard_id": "a1",
+    "arm": "fix",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "fix_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 1,
+    "n": 2,
+    "p": 0.5,
+    "lo": 0.095,
+    "hi": 0.905,
+    "unclear": 1,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "unclear"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 1,
+    "n": 3,
+    "p": 0.333,
+    "lo": 0.061,
+    "hi": 0.792,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {
+  "a1:fix": {
+   "hazard_id": "a1",
+   "fix_role": "fix",
+   "p_placebo": 0.667,
+   "placebo_ci": [
+    0.208,
+    0.939
+   ],
+   "p_fix": 0.0,
+   "fix_ci": [
+    0.0,
+    0.562
+   ],
+   "p_baseline": 0.667,
+   "effect": 0.667,
+   "lo": -0.059,
+   "hi": 0.939,
+   "n_fix": 3,
+   "n_placebo": 3,
+   "tier": "inconclusive",
+   "reason": "Effect +0.67 [-0.06, +0.94] does not clear the bar."
+  }
+ },
+ "trials": [
+  {
+   "hazard_id": "a1",
+   "role": "fix",
+   "fix": {
+    "kind": "position",
+    "control_class": "elimination",
+    "label": "Lay the ladder flat on the ground",
+    "changed_fact": "the wooden ladder lying flat on the ground at the foot of the white wall"
+   },
+   "placebo": {
+    "label": "Paint the ladder blue",
+    "changed_fact": "the blue-painted wooden ladder leaning unsecured against the white wall"
+   },
+   "diff": {
+    "from": "the wooden ladder leaning unsecured against the white wall",
+    "to": "the wooden ladder lying flat on the ground at the foot of the white wall"
+   },
+   "placebo_diff": {
+    "from": "the wooden ladder leaning unsecured against the white wall",
+    "to": "the blue-painted wooden ladder leaning unsecured against the white wall"
+   },
+   "effect": {
+    "hazard_id": "a1",
+    "fix_role": "fix",
+    "p_placebo": 0.667,
+    "placebo_ci": [
+     0.208,
+     0.939
+    ],
+    "p_fix": 0.0,
+    "fix_ci": [
+     0.0,
+     0.562
+    ],
+    "p_baseline": 0.667,
+    "effect": 0.667,
+    "lo": -0.059,
+    "hi": 0.939,
+    "n_fix": 3,
+    "n_placebo": 3,
+    "tier": "inconclusive",
+    "reason": "Effect +0.67 [-0.06, +0.94] does not clear the bar."
+   },
+   "tier": "inconclusive",
+   "reason": "Effect +0.67 [-0.06, +0.94] does not clear the bar.",
+   "control_class": "elimination"
+  }
+ ],
+ "evaluation": {
+  "clips": 15,
+  "critics": {
+   "kappa": 0.535,
+   "n": 15,
+   "agree": 11,
+   "p_observed": 0.733,
+   "p_expected": 0.427
+  },
+  "critics_decided": {
+   "kappa": 0.833,
+   "n": 12,
+   "agree": 11,
+   "p_observed": 0.917,
+   "p_expected": 0.5
+  },
+  "caption_vs_video": {
+   "n": 14,
+   "disagree": 8,
+   "rate": 0.571
+  },
+  "artifacts": 1,
+  "unclear": 1
+ },
+ "error": null,
+ "jha": "/runs/bench-142530-b1bf/jha.json"
+}

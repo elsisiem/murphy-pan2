@@ -1,0 +1,316 @@
+{
+ "scene": "warehouse_01",
+ "batch": "A",
+ "playbook": false,
+ "run_id": "bench-142531-0ef0",
+ "domain": "warehouse",
+ "status": "done",
+ "tier": "verified",
+ "K": 3,
+ "clips": 15,
+ "elapsed_s": 695.8,
+ "hazards": [
+  {
+   "hazard_id": "a3",
+   "hazard": "Unsecured stacked pallets; vehicle impact at speed; upper cases dislodge from stack.",
+   "target": "the far stacked water pallets near the second forklift",
+   "p": 1.0,
+   "lo": 0.438,
+   "hi": 1.0,
+   "k": 3,
+   "n": 3,
+   "severity": 2,
+   "risk": 2.0,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Stacked pallets in travel path; forklift turning collision; stack displaced and falls.",
+   "target": "the row of stacked water pallets behind the forklift",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 2,
+   "risk": 1.334,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a1",
+   "hazard": "Top-heavy load on raised forks; abrupt braking shifts mass forward; load slides off forks.",
+   "target": "the tall pallet of shrink-wrapped Aquafina water cases",
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.562,
+   "k": 0,
+   "n": 3,
+   "severity": 3,
+   "risk": 0,
+   "rank": 3
+  }
+ ],
+ "headline": "a3",
+ "estimates": {
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "fix": {
+    "hazard_id": "a3",
+    "arm": "fix",
+    "k": 0,
+    "n": 1,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.793,
+    "unclear": 2,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "fix_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "unclear"
+     },
+     {
+      "arm": "fix_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "unclear"
+     }
+    ]
+   },
+   "placebo": {
+    "hazard_id": "a3",
+    "arm": "placebo",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "placebo_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {
+  "a3:fix": {
+   "hazard_id": "a3",
+   "fix_role": "fix",
+   "p_placebo": 1.0,
+   "placebo_ci": [
+    0.438,
+    1.0
+   ],
+   "p_fix": 0.0,
+   "fix_ci": [
+    0.0,
+    0.793
+   ],
+   "p_baseline": 1.0,
+   "effect": 1.0,
+   "lo": 0.028,
+   "hi": 1.0,
+   "n_fix": 1,
+   "n_placebo": 3,
+   "tier": "verified",
+   "reason": "P(fail|fix)=0/1 vs P(fail|placebo)=3/3; effect +1.00 [+0.03, +1.00]."
+  }
+ },
+ "trials": [
+  {
+   "hazard_id": "a3",
+   "role": "fix",
+   "fix": {
+    "kind": "position",
+    "control_class": "elimination",
+    "label": "Move pallets far from forklift lane",
+    "changed_fact": "the far water pallets stacked one layer high on the floor, far across the warehouse from its lane"
+   },
+   "placebo": {
+    "label": "Add red labels to pallets",
+    "changed_fact": "the far water pallets with bright red labels stacked high and unsecured beside it"
+   },
+   "diff": {
+    "from": "the far water pallets stacked high and unsecured beside it",
+    "to": "the far water pallets stacked one layer high on the floor, far across the warehouse from its lane"
+   },
+   "placebo_diff": {
+    "from": "the far water pallets stacked high and unsecured beside it",
+    "to": "the far water pallets with bright red labels stacked high and unsecured beside it"
+   },
+   "effect": {
+    "hazard_id": "a3",
+    "fix_role": "fix",
+    "p_placebo": 1.0,
+    "placebo_ci": [
+     0.438,
+     1.0
+    ],
+    "p_fix": 0.0,
+    "fix_ci": [
+     0.0,
+     0.793
+    ],
+    "p_baseline": 1.0,
+    "effect": 1.0,
+    "lo": 0.028,
+    "hi": 1.0,
+    "n_fix": 1,
+    "n_placebo": 3,
+    "tier": "verified",
+    "reason": "P(fail|fix)=0/1 vs P(fail|placebo)=3/3; effect +1.00 [+0.03, +1.00]."
+   },
+   "tier": "verified",
+   "reason": "P(fail|fix)=0/1 vs P(fail|placebo)=3/3; effect +1.00 [+0.03, +1.00].",
+   "control_class": "elimination"
+  }
+ ],
+ "evaluation": {
+  "clips": 15,
+  "critics": {
+   "kappa": 0.583,
+   "n": 15,
+   "agree": 11,
+   "p_observed": 0.733,
+   "p_expected": 0.36
+  },
+  "critics_decided": {
+   "kappa": 1.0,
+   "n": 10,
+   "agree": 10,
+   "p_observed": 1.0,
+   "p_expected": 0.52
+  },
+  "caption_vs_video": {
+   "n": 11,
+   "disagree": 2,
+   "rate": 0.182
+  },
+  "artifacts": 2,
+  "unclear": 2
+ },
+ "error": null,
+ "jha": "/runs/bench-142531-0ef0/jha.json"
+}

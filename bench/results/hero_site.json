@@ -1,0 +1,316 @@
+{
+ "scene": "hero_site",
+ "batch": "B",
+ "playbook": true,
+ "run_id": "bench-144625-d005",
+ "domain": "construction",
+ "status": "done",
+ "tier": "inconclusive",
+ "K": 3,
+ "clips": 15,
+ "elapsed_s": 336.5,
+ "hazards": [
+  {
+   "hazard_id": "a1",
+   "hazard": "Unsecured ladder leaning on scaffold plank; lateral impact displaces top; ladder falls to ground.",
+   "target": "the aluminium ladder",
+   "p": 1.0,
+   "lo": 0.438,
+   "hi": 1.0,
+   "k": 3,
+   "n": 3,
+   "severity": 3,
+   "risk": 3.0,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a3",
+   "hazard": "Unsecured diagonal bamboo pole at upper level; kick displaces it; pole falls from height.",
+   "target": "the loose diagonal bamboo pole",
+   "p": 0.333,
+   "lo": 0.061,
+   "hi": 0.792,
+   "k": 1,
+   "n": 3,
+   "severity": 2,
+   "risk": 0.666,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Loose board resting across bamboo ledgers; impact displaces it; board falls from height.",
+   "target": "the wooden board on the right scaffold",
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.562,
+   "k": 0,
+   "n": 3,
+   "severity": 2,
+   "risk": 0,
+   "rank": 3
+  }
+ ],
+ "headline": "a1",
+ "estimates": {
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "placebo": {
+    "hazard_id": "a1",
+    "arm": "placebo",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "placebo_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "fix": {
+    "hazard_id": "a1",
+    "arm": "fix",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "fix_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "fix_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 1,
+    "n": 3,
+    "p": 0.333,
+    "lo": 0.061,
+    "hi": 0.792,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {
+  "a1:fix": {
+   "hazard_id": "a1",
+   "fix_role": "fix",
+   "p_placebo": 1.0,
+   "placebo_ci": [
+    0.438,
+    1.0
+   ],
+   "p_fix": 0.667,
+   "fix_ci": [
+    0.208,
+    0.939
+   ],
+   "p_baseline": 1.0,
+   "effect": 0.333,
+   "lo": -0.291,
+   "hi": 0.792,
+   "n_fix": 3,
+   "n_placebo": 3,
+   "tier": "inconclusive",
+   "reason": "Effect +0.33 [-0.29, +0.79] does not clear the bar."
+  }
+ },
+ "trials": [
+  {
+   "hazard_id": "a1",
+   "role": "fix",
+   "fix": {
+    "kind": "barrier",
+    "control_class": "engineering",
+    "label": "Cage the ladder to the wall",
+    "changed_fact": "the aluminium ladder standing inside a tall bolted steel cage fixed to the wall below the right windows"
+   },
+   "placebo": {
+    "label": "Paint the ladder red",
+    "changed_fact": "the red-painted aluminium ladder leaning unsecured against the scaffold plank below the right windows"
+   },
+   "diff": {
+    "from": "the aluminium ladder leaning unsecured against the scaffold plank below the right windows",
+    "to": "the aluminium ladder standing inside a tall bolted steel cage fixed to the wall below the right windows"
+   },
+   "placebo_diff": {
+    "from": "the aluminium ladder leaning unsecured against the scaffold plank below the right windows",
+    "to": "the red-painted aluminium ladder leaning unsecured against the scaffold plank below the right windows"
+   },
+   "effect": {
+    "hazard_id": "a1",
+    "fix_role": "fix",
+    "p_placebo": 1.0,
+    "placebo_ci": [
+     0.438,
+     1.0
+    ],
+    "p_fix": 0.667,
+    "fix_ci": [
+     0.208,
+     0.939
+    ],
+    "p_baseline": 1.0,
+    "effect": 0.333,
+    "lo": -0.291,
+    "hi": 0.792,
+    "n_fix": 3,
+    "n_placebo": 3,
+    "tier": "inconclusive",
+    "reason": "Effect +0.33 [-0.29, +0.79] does not clear the bar."
+   },
+   "tier": "inconclusive",
+   "reason": "Effect +0.33 [-0.29, +0.79] does not clear the bar.",
+   "control_class": "engineering"
+  }
+ ],
+ "evaluation": {
+  "clips": 15,
+  "critics": {
+   "kappa": 0.868,
+   "n": 15,
+   "agree": 14,
+   "p_observed": 0.933,
+   "p_expected": 0.493
+  },
+  "critics_decided": {
+   "kappa": 1.0,
+   "n": 14,
+   "agree": 14,
+   "p_observed": 1.0,
+   "p_expected": 0.541
+  },
+  "caption_vs_video": {
+   "n": 15,
+   "disagree": 3,
+   "rate": 0.2
+  },
+  "artifacts": 0,
+  "unclear": 0
+ },
+ "error": null,
+ "jha": "/runs/bench-144625-d005/jha.json"
+}

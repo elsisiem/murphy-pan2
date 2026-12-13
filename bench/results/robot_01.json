@@ -1,0 +1,183 @@
+{
+ "scene": "robot_01",
+ "batch": "A",
+ "playbook": false,
+ "run_id": "bench-142531-99e5",
+ "domain": "robot",
+ "status": "done",
+ "tier": "no_failure",
+ "K": 3,
+ "clips": 18,
+ "elapsed_s": 665.4,
+ "hazards": [
+  {
+   "hazard_id": "a1",
+   "hazard": "Unsecured rims on conveyor; gantry gripper swings into them; rims displaced and roll off.",
+   "target": "the stack of metal wheel rims on the conveyor",
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.658,
+   "k": 0,
+   "n": 2,
+   "severity": 2,
+   "risk": 0,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Unsecured rims on roller bed; robot arm swings into them; rims slide and roll off.",
+   "target": "the two silver wheel rims on the left roller bed",
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.793,
+   "k": 0,
+   "n": 1,
+   "severity": 2,
+   "risk": 0,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a3",
+   "hazard": "Unsecured laptop on stand edge; vibration jolt displaces it; falls to floor.",
+   "target": "the laptop on the small stand",
+   "p": null,
+   "lo": 0.0,
+   "hi": 1.0,
+   "k": 0,
+   "n": 0,
+   "severity": 1,
+   "risk": 0,
+   "rank": 3
+  }
+ ],
+ "headline": null,
+ "estimates": {
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 0,
+    "n": 2,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.658,
+    "unclear": 1,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "unclear"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 0,
+    "n": 1,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.793,
+    "unclear": 2,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "unclear"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "unclear"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 0,
+    "n": 0,
+    "p": null,
+    "lo": 0.0,
+    "hi": 1.0,
+    "unclear": 3,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "unclear"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "unclear"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "unclear"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {},
+ "trials": [],
+ "evaluation": {
+  "clips": 18,
+  "critics": {
+   "kappa": 0.333,
+   "n": 18,
+   "agree": 12,
+   "p_observed": 0.667,
+   "p_expected": 0.5
+  },
+  "critics_decided": {
+   "kappa": 1.0,
+   "n": 8,
+   "agree": 8,
+   "p_observed": 1.0,
+   "p_expected": 1.0
+  },
+  "caption_vs_video": {
+   "n": 5,
+   "disagree": 3,
+   "rate": 0.6
+  },
+  "artifacts": 3,
+  "unclear": 9
+ },
+ "error": null,
+ "jha": "/runs/bench-142531-99e5/jha.json"
+}

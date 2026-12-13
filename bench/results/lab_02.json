@@ -1,0 +1,316 @@
+{
+ "scene": "lab_02",
+ "batch": "B",
+ "playbook": true,
+ "run_id": "bench-145023-0832",
+ "domain": "lab",
+ "status": "done",
+ "tier": "inconclusive",
+ "K": 3,
+ "clips": 15,
+ "elapsed_s": 469.2,
+ "hazards": [
+  {
+   "hazard_id": "a1",
+   "hazard": "Top-heavy pipette stand on narrow base; strong jolt shakes work surface; stand tips forward.",
+   "target": "the pipette stand",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 2,
+   "risk": 1.334,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Top-heavy medium bottle near tip box edge; adjacent pipette displaced into it; bottle tips over.",
+   "target": "the Gibco bottle",
+   "p": 1.0,
+   "lo": 0.438,
+   "hi": 1.0,
+   "k": 3,
+   "n": 3,
+   "severity": 1,
+   "risk": 1.0,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a3",
+   "hazard": "Loose tubes perched in rack corner; rack rammed by tub; tubes scatter across surface.",
+   "target": "the beige plastic tub",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 1,
+   "risk": 0.667,
+   "rank": 3
+  }
+ ],
+ "headline": "a1",
+ "estimates": {
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "placebo": {
+    "hazard_id": "a1",
+    "arm": "placebo",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "placebo_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "fix": {
+    "hazard_id": "a1",
+    "arm": "fix",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "fix_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 3,
+    "n": 3,
+    "p": 1.0,
+    "lo": 0.438,
+    "hi": 1.0,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  },
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {
+  "a1:fix": {
+   "hazard_id": "a1",
+   "fix_role": "fix",
+   "p_placebo": 1.0,
+   "placebo_ci": [
+    0.438,
+    1.0
+   ],
+   "p_fix": 0.0,
+   "fix_ci": [
+    0.0,
+    0.562
+   ],
+   "p_baseline": 0.667,
+   "effect": 1.0,
+   "lo": 0.205,
+   "hi": 1.0,
+   "n_fix": 3,
+   "n_placebo": 3,
+   "tier": "inconclusive",
+   "reason": "Effect +1.00 [+0.21, +1.00] does not clear the bar."
+  }
+ },
+ "trials": [
+  {
+   "hazard_id": "a1",
+   "role": "fix",
+   "fix": {
+    "kind": "barrier",
+    "control_class": "engineering",
+    "label": "Cage the pipette stand to the wall",
+    "changed_fact": "the top-heavy pipette stand loaded with pipettes enclosed inside a tall bolted steel cage fixed to the cabinet wall"
+   },
+   "placebo": {
+    "label": "Paint the pipette stand blue",
+    "changed_fact": "the top-heavy blue-painted pipette stand loaded with loose pipettes on its narrow base"
+   },
+   "diff": {
+    "from": "the top-heavy pipette stand loaded with loose pipettes on its narrow base",
+    "to": "the top-heavy pipette stand loaded with pipettes enclosed inside a tall bolted steel cage fixed to the cabinet wall"
+   },
+   "placebo_diff": {
+    "from": "the top-heavy pipette stand loaded with loose pipettes on its narrow base",
+    "to": "the top-heavy blue-painted pipette stand loaded with loose pipettes on its narrow base"
+   },
+   "effect": {
+    "hazard_id": "a1",
+    "fix_role": "fix",
+    "p_placebo": 1.0,
+    "placebo_ci": [
+     0.438,
+     1.0
+    ],
+    "p_fix": 0.0,
+    "fix_ci": [
+     0.0,
+     0.562
+    ],
+    "p_baseline": 0.667,
+    "effect": 1.0,
+    "lo": 0.205,
+    "hi": 1.0,
+    "n_fix": 3,
+    "n_placebo": 3,
+    "tier": "inconclusive",
+    "reason": "Effect +1.00 [+0.21, +1.00] does not clear the bar."
+   },
+   "tier": "inconclusive",
+   "reason": "Effect +1.00 [+0.21, +1.00] does not clear the bar.",
+   "control_class": "engineering"
+  }
+ ],
+ "evaluation": {
+  "clips": 15,
+  "critics": {
+   "kappa": 0.654,
+   "n": 15,
+   "agree": 12,
+   "p_observed": 0.8,
+   "p_expected": 0.422
+  },
+  "critics_decided": {
+   "kappa": 1.0,
+   "n": 12,
+   "agree": 12,
+   "p_observed": 1.0,
+   "p_expected": 0.514
+  },
+  "caption_vs_video": {
+   "n": 14,
+   "disagree": 0,
+   "rate": 0.0
+  },
+  "artifacts": 0,
+  "unclear": 0
+ },
+ "error": null,
+ "jha": "/runs/bench-145023-0832/jha.json"
+}

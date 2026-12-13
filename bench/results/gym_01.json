@@ -1,0 +1,316 @@
+{
+ "scene": "gym_01",
+ "batch": "B",
+ "playbook": true,
+ "run_id": "bench-145201-5245",
+ "domain": "gym",
+ "status": "done",
+ "tier": "inconclusive",
+ "K": 3,
+ "clips": 15,
+ "elapsed_s": 404.3,
+ "hazards": [
+  {
+   "hazard_id": "a3",
+   "hazard": "Background barbell resting unsecured on rack hooks; rack shake displaces it; bar falls from height.",
+   "target": "the far barbell on the background rack",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 2,
+   "risk": 1.334,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a1",
+   "hazard": "Unsecured barbell resting on shallow J-hook; impact on bar end displaces it; falls from rack height.",
+   "target": "the silver barbell",
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.562,
+   "k": 0,
+   "n": 3,
+   "severity": 3,
+   "risk": 0,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Heavy plates loosely hung on storage pegs; rack vibration displaces them; plates fall and roll.",
+   "target": "the black weight plates on the right storage pegs",
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.562,
+   "k": 0,
+   "n": 3,
+   "severity": 3,
+   "risk": 0,
+   "rank": 3
+  }
+ ],
+ "headline": "a3",
+ "estimates": {
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   },
+   "placebo": {
+    "hazard_id": "a3",
+    "arm": "placebo",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "placebo_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "placebo_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   },
+   "fix": {
+    "hazard_id": "a3",
+    "arm": "fix",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "fix_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {
+  "a3:fix": {
+   "hazard_id": "a3",
+   "fix_role": "fix",
+   "p_placebo": 0.667,
+   "placebo_ci": [
+    0.208,
+    0.939
+   ],
+   "p_fix": 0.0,
+   "fix_ci": [
+    0.0,
+    0.562
+   ],
+   "p_baseline": 0.667,
+   "effect": 0.667,
+   "lo": -0.059,
+   "hi": 0.939,
+   "n_fix": 3,
+   "n_placebo": 3,
+   "tier": "inconclusive",
+   "reason": "Effect +0.67 [-0.06, +0.94] does not clear the bar."
+  }
+ },
+ "trials": [
+  {
+   "hazard_id": "a3",
+   "role": "fix",
+   "fix": {
+    "kind": "barrier",
+    "control_class": "engineering",
+    "label": "Cage the barbell behind steel guards",
+    "changed_fact": "the far silver barbell resting on the hooks of the left yellow rack inside a tall bolted steel mesh cage"
+   },
+   "placebo": {
+    "label": "Add a red sticker to barbell",
+    "changed_fact": "the far silver barbell with a red brand sticker balanced unsecured on the edge of the hooks of the left yellow rack"
+   },
+   "diff": {
+    "from": "the far silver barbell balanced unsecured on the edge of the hooks of the left yellow rack",
+    "to": "the far silver barbell resting on the hooks of the left yellow rack inside a tall bolted steel mesh cage"
+   },
+   "placebo_diff": {
+    "from": "the far silver barbell balanced unsecured on the edge of the hooks of the left yellow rack",
+    "to": "the far silver barbell with a red brand sticker balanced unsecured on the edge of the hooks of the left yellow rack"
+   },
+   "effect": {
+    "hazard_id": "a3",
+    "fix_role": "fix",
+    "p_placebo": 0.667,
+    "placebo_ci": [
+     0.208,
+     0.939
+    ],
+    "p_fix": 0.0,
+    "fix_ci": [
+     0.0,
+     0.562
+    ],
+    "p_baseline": 0.667,
+    "effect": 0.667,
+    "lo": -0.059,
+    "hi": 0.939,
+    "n_fix": 3,
+    "n_placebo": 3,
+    "tier": "inconclusive",
+    "reason": "Effect +0.67 [-0.06, +0.94] does not clear the bar."
+   },
+   "tier": "inconclusive",
+   "reason": "Effect +0.67 [-0.06, +0.94] does not clear the bar.",
+   "control_class": "engineering"
+  }
+ ],
+ "evaluation": {
+  "clips": 15,
+  "critics": {
+   "kappa": 0.531,
+   "n": 15,
+   "agree": 12,
+   "p_observed": 0.8,
+   "p_expected": 0.573
+  },
+  "critics_decided": {
+   "kappa": 0.755,
+   "n": 13,
+   "agree": 12,
+   "p_observed": 0.923,
+   "p_expected": 0.686
+  },
+  "caption_vs_video": {
+   "n": 14,
+   "disagree": 4,
+   "rate": 0.286
+  },
+  "artifacts": 0,
+  "unclear": 0
+ },
+ "error": null,
+ "jha": "/runs/bench-145201-5245/jha.json"
+}

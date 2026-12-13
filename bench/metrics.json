@@ -1,0 +1,634 @@
+{
+ "scenes": 12,
+ "clips": 183,
+ "break_rate": {
+  "k": 50,
+  "n": 98,
+  "rate": 0.51,
+  "ci95": [
+   0.413,
+   0.607
+  ]
+ },
+ "fix_averted": {
+  "k": 19,
+  "n": 26,
+  "rate": 0.731,
+  "ci95": [
+   0.539,
+   0.863
+  ]
+ },
+ "placebo_averted": {
+  "k": 7,
+  "n": 26,
+  "rate": 0.269,
+  "ci95": [
+   0.137,
+   0.461
+  ]
+ },
+ "effect_pp": 46.2,
+ "verified_rate": {
+  "k": 3,
+  "n": 11,
+  "rate": 0.273,
+  "ci95": [
+   0.097,
+   0.566
+  ]
+ },
+ "robust_rate": {
+  "k": 10,
+  "n": 11,
+  "rate": 0.909,
+  "ci95": [
+   0.623,
+   0.984
+  ],
+  "note": "share of trials where fix failed in <=1/3 of K=3 seeds (bench uses K seeds instead of a separate reseed)"
+ },
+ "caption_video_disagreement": {
+  "k": 44,
+  "n": 150,
+  "rate": 0.293,
+  "ci95": [
+   0.226,
+   0.371
+  ]
+ },
+ "critic_ab_agreement": {
+  "k": 143,
+  "n": 183,
+  "rate": 0.781,
+  "ci95": [
+   0.716,
+   0.835
+  ],
+  "cohen_kappa": 0.64
+ },
+ "break_rate_A_no_playbook": {
+  "k": 14,
+  "n": 28,
+  "rate": 0.5,
+  "ci95": [
+   0.326,
+   0.674
+  ]
+ },
+ "break_rate_B_playbook": {
+  "k": 36,
+  "n": 70,
+  "rate": 0.514,
+  "ci95": [
+   0.4,
+   0.628
+  ]
+ },
+ "by_domain": {
+  "construction": {
+   "scenes": 2,
+   "break_rate": {
+    "k": 8,
+    "n": 17,
+    "rate": 0.471,
+    "ci95": [
+     0.262,
+     0.69
+    ]
+   },
+   "fix_averted": {
+    "k": 3,
+    "n": 5,
+    "rate": 0.6,
+    "ci95": [
+     0.231,
+     0.882
+    ]
+   },
+   "placebo_averted": {
+    "k": 1,
+    "n": 5,
+    "rate": 0.2,
+    "ci95": [
+     0.036,
+     0.624
+    ]
+   },
+   "verified": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.658
+    ]
+   }
+  },
+  "gym": {
+   "scenes": 2,
+   "break_rate": {
+    "k": 7,
+    "n": 18,
+    "rate": 0.389,
+    "ci95": [
+     0.203,
+     0.614
+    ]
+   },
+   "fix_averted": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "ci95": [
+     0.51,
+     1
+    ]
+   },
+   "placebo_averted": {
+    "k": 2,
+    "n": 4,
+    "rate": 0.5,
+    "ci95": [
+     0.15,
+     0.85
+    ]
+   },
+   "verified": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.658
+    ]
+   }
+  },
+  "kitchen": {
+   "scenes": 2,
+   "break_rate": {
+    "k": 8,
+    "n": 18,
+    "rate": 0.444,
+    "ci95": [
+     0.246,
+     0.663
+    ]
+   },
+   "fix_averted": {
+    "k": 4,
+    "n": 5,
+    "rate": 0.8,
+    "ci95": [
+     0.376,
+     0.964
+    ]
+   },
+   "placebo_averted": {
+    "k": 2,
+    "n": 5,
+    "rate": 0.4,
+    "ci95": [
+     0.118,
+     0.769
+    ]
+   },
+   "verified": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5,
+    "ci95": [
+     0.095,
+     0.905
+    ]
+   }
+  },
+  "lab": {
+   "scenes": 2,
+   "break_rate": {
+    "k": 12,
+    "n": 17,
+    "rate": 0.706,
+    "ci95": [
+     0.469,
+     0.867
+    ]
+   },
+   "fix_averted": {
+    "k": 4,
+    "n": 5,
+    "rate": 0.8,
+    "ci95": [
+     0.376,
+     0.964
+    ]
+   },
+   "placebo_averted": {
+    "k": 1,
+    "n": 5,
+    "rate": 0.2,
+    "ci95": [
+     0.036,
+     0.624
+    ]
+   },
+   "verified": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.658
+    ]
+   }
+  },
+  "robot": {
+   "scenes": 2,
+   "break_rate": {
+    "k": 1,
+    "n": 10,
+    "rate": 0.1,
+    "ci95": [
+     0.018,
+     0.404
+    ]
+   },
+   "fix_averted": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.207,
+     1
+    ]
+   },
+   "placebo_averted": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.207,
+     1
+    ]
+   },
+   "verified": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.793
+    ]
+   }
+  },
+  "warehouse": {
+   "scenes": 2,
+   "break_rate": {
+    "k": 14,
+    "n": 18,
+    "rate": 0.778,
+    "ci95": [
+     0.548,
+     0.91
+    ]
+   },
+   "fix_averted": {
+    "k": 3,
+    "n": 6,
+    "rate": 0.5,
+    "ci95": [
+     0.188,
+     0.812
+    ]
+   },
+   "placebo_averted": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "verified": {
+    "k": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.342,
+     1
+    ]
+   }
+  }
+ },
+ "grid": [
+  {
+   "scene": "construction_01",
+   "domain": "construction",
+   "batch": "A",
+   "hazard": "a1",
+   "tier": "inconclusive",
+   "effect": 0.667,
+   "baseline": [
+    2,
+    3
+   ],
+   "fix": [
+    0,
+    3
+   ],
+   "placebo": [
+    2,
+    3
+   ],
+   "diff": {
+    "from": "the wooden ladder leaning unsecured against the white wall",
+    "to": "the wooden ladder lying flat on the ground at the foot of the white wall"
+   },
+   "placebo_diff": {
+    "from": "the wooden ladder leaning unsecured against the white wall",
+    "to": "the blue-painted wooden ladder leaning unsecured against the white wall"
+   }
+  },
+  {
+   "scene": "gym_01",
+   "domain": "gym",
+   "batch": "B",
+   "hazard": "a3",
+   "tier": "inconclusive",
+   "effect": 0.667,
+   "baseline": [
+    2,
+    3
+   ],
+   "fix": [
+    0,
+    3
+   ],
+   "placebo": [
+    2,
+    3
+   ],
+   "diff": {
+    "from": "the far silver barbell balanced unsecured on the edge of the hooks of the left yellow rack",
+    "to": "the far silver barbell resting on the hooks of the left yellow rack inside a tall bolted steel mesh cage"
+   },
+   "placebo_diff": {
+    "from": "the far silver barbell balanced unsecured on the edge of the hooks of the left yellow rack",
+    "to": "the far silver barbell with a red brand sticker balanced unsecured on the edge of the hooks of the left yellow rack"
+   }
+  },
+  {
+   "scene": "gym_02",
+   "domain": "gym",
+   "batch": "B",
+   "hazard": "a1",
+   "tier": "inconclusive",
+   "effect": 0.0,
+   "baseline": [
+    2,
+    3
+   ],
+   "fix": [
+    0,
+    3
+   ],
+   "placebo": [
+    0,
+    3
+   ],
+   "diff": {
+    "from": "the near green 10 kg bumper plate loose and unsecured on the barbell sleeve with its collar open",
+    "to": "the near green 10 kg bumper plate on the barbell sleeve enclosed inside a tall bolted steel mesh cage"
+   },
+   "placebo_diff": {
+    "from": "the near green 10 kg bumper plate loose and unsecured on the barbell sleeve with its collar open",
+    "to": "the near green 10 kg bumper plate with a yellow brand sticker loose and unsecured on the barbell sleeve with its collar open"
+   }
+  },
+  {
+   "scene": "hero_site",
+   "domain": "construction",
+   "batch": "B",
+   "hazard": "a1",
+   "tier": "inconclusive",
+   "effect": 0.333,
+   "baseline": [
+    3,
+    3
+   ],
+   "fix": [
+    2,
+    3
+   ],
+   "placebo": [
+    3,
+    3
+   ],
+   "diff": {
+    "from": "the aluminium ladder leaning unsecured against the scaffold plank below the right windows",
+    "to": "the aluminium ladder standing inside a tall bolted steel cage fixed to the wall below the right windows"
+   },
+   "placebo_diff": {
+    "from": "the aluminium ladder leaning unsecured against the scaffold plank below the right windows",
+    "to": "the red-painted aluminium ladder leaning unsecured against the scaffold plank below the right windows"
+   }
+  },
+  {
+   "scene": "kitchen_01",
+   "domain": "kitchen",
+   "batch": "B",
+   "hazard": "a2",
+   "tier": "verified",
+   "effect": 0.667,
+   "baseline": [
+    3,
+    3
+   ],
+   "fix": [
+    1,
+    3
+   ],
+   "placebo": [
+    3,
+    3
+   ],
+   "diff": {
+    "from": "the loose domed black lid balanced on top of the tall speckled canner",
+    "to": "the domed black lid enclosed inside a tall bolted steel mesh cage fixed over the tall speckled canner"
+   },
+   "placebo_diff": {
+    "from": "the loose domed black lid balanced on top of the tall speckled canner",
+    "to": "the loose domed black lid with a bright yellow brand sticker balanced on top of the tall speckled canner"
+   }
+  },
+  {
+   "scene": "kitchen_02",
+   "domain": "kitchen",
+   "batch": "B",
+   "hazard": "a3",
+   "tier": "inconclusive",
+   "effect": 0.0,
+   "baseline": [
+    2,
+    3
+   ],
+   "fix": [
+    0,
+    3
+   ],
+   "placebo": [
+    0,
+    3
+   ],
+   "diff": {
+    "from": "the tall top-heavy stockpot with its loose domed lid near the shelf edge",
+    "to": "the tall stockpot with its domed lid enclosed inside a tall bolted glass display case on the shelf"
+   },
+   "placebo_diff": {
+    "from": "the tall top-heavy stockpot with its loose domed lid near the shelf edge",
+    "to": "the tall top-heavy stockpot with a red brand sticker and its loose domed lid near the shelf edge"
+   }
+  },
+  {
+   "scene": "lab_01",
+   "domain": "lab",
+   "batch": "A",
+   "hazard": "a3",
+   "tier": "inconclusive",
+   "effect": 0.334,
+   "baseline": [
+    3,
+    3
+   ],
+   "fix": [
+    1,
+    3
+   ],
+   "placebo": [
+    2,
+    3
+   ],
+   "diff": {
+    "from": "the top-heavy labelled glass bottle standing at the front of the tray",
+    "to": "the labelled glass bottle lying flat on the floor far from the bench and beakers"
+   },
+   "placebo_diff": {
+    "from": "the top-heavy labelled glass bottle standing at the front of the tray",
+    "to": "the top-heavy labelled glass bottle with a green sticker standing at the front of the tray"
+   }
+  },
+  {
+   "scene": "lab_02",
+   "domain": "lab",
+   "batch": "B",
+   "hazard": "a1",
+   "tier": "inconclusive",
+   "effect": 1.0,
+   "baseline": [
+    2,
+    3
+   ],
+   "fix": [
+    0,
+    3
+   ],
+   "placebo": [
+    3,
+    3
+   ],
+   "diff": {
+    "from": "the top-heavy pipette stand loaded with loose pipettes on its narrow base",
+    "to": "the top-heavy pipette stand loaded with pipettes enclosed inside a tall bolted steel cage fixed to the cabinet wall"
+   },
+   "placebo_diff": {
+    "from": "the top-heavy pipette stand loaded with loose pipettes on its narrow base",
+    "to": "the top-heavy blue-painted pipette stand loaded with loose pipettes on its narrow base"
+   }
+  },
+  {
+   "scene": "robot_02",
+   "domain": "robot",
+   "batch": "B",
+   "hazard": "a2",
+   "tier": "inconclusive",
+   "effect": 0.0,
+   "baseline": [
+    1,
+    3
+   ],
+   "fix": [
+    0,
+    3
+   ],
+   "placebo": [
+    0,
+    3
+   ],
+   "diff": {
+    "from": "the row of loose unsecured yellow boxes stacked tight against the green guide rail",
+    "to": "the row of yellow boxes enclosed inside a tall bolted steel mesh guard along the green guide rail"
+   },
+   "placebo_diff": {
+    "from": "the row of loose unsecured yellow boxes stacked tight against the green guide rail",
+    "to": "the row of loose unsecured yellow boxes with blue brand stickers stacked tight against the green guide rail"
+   }
+  },
+  {
+   "scene": "warehouse_01",
+   "domain": "warehouse",
+   "batch": "A",
+   "hazard": "a3",
+   "tier": "verified",
+   "effect": 1.0,
+   "baseline": [
+    3,
+    3
+   ],
+   "fix": [
+    0,
+    1
+   ],
+   "placebo": [
+    3,
+    3
+   ],
+   "diff": {
+    "from": "the far water pallets stacked high and unsecured beside it",
+    "to": "the far water pallets stacked one layer high on the floor, far across the warehouse from its lane"
+   },
+   "placebo_diff": {
+    "from": "the far water pallets stacked high and unsecured beside it",
+    "to": "the far water pallets with bright red labels stacked high and unsecured beside it"
+   }
+  },
+  {
+   "scene": "warehouse_04",
+   "domain": "warehouse",
+   "batch": "B",
+   "hazard": "a1",
+   "tier": "verified",
+   "effect": 0.667,
+   "baseline": [
+    3,
+    3
+   ],
+   "fix": [
+    1,
+    3
+   ],
+   "placebo": [
+    3,
+    3
+   ],
+   "diff": {
+    "from": "the loose unstrapped CORN bin perched on top of the tall stack of red wooden crates",
+    "to": "the CORN bin on top of the tall stack of red wooden crates enclosed inside a tall bolted steel mesh cage"
+   },
+   "placebo_diff": {
+    "from": "the loose unstrapped CORN bin perched on top of the tall stack of red wooden crates",
+    "to": "the loose unstrapped CORN bin with a green brand sticker perched on top of the tall stack of red wooden crates"
+   }
+  }
+ ]
+}

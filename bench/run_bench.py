@@ -63,7 +63,8 @@ def analyst(recs):
         "fixes_that_hold": {"type": "array", "items": {"type": "string"}},
         "fixes_that_fail": {"type": "array", "items": {"type": "string"}},
         "wording_rules": {"type": "array", "items": {"type": "string"}},
-        "per_domain": {"type": "object"}, "guidance": {"type": "string"}},
+        "guidance": {"type": "string"}},
+        "additionalProperties": False,
         "required": ["causes_that_render", "causes_that_do_not_render", "fixes_that_hold", "fixes_that_fail", "wording_rules", "guidance"]}
     system = ("You are the analyst for Murphy, a counterfactual hazard simulator on a video world model. From batch A results "
               "(hazard causes with measured failure probabilities, fixes and placebo effects), distil a playbook that the next batch's "

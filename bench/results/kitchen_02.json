@@ -1,0 +1,316 @@
+{
+ "scene": "kitchen_02",
+ "batch": "B",
+ "playbook": true,
+ "run_id": "bench-145845-9146",
+ "domain": "kitchen",
+ "status": "done",
+ "tier": "inconclusive",
+ "K": 3,
+ "clips": 15,
+ "elapsed_s": 216.2,
+ "hazards": [
+  {
+   "hazard_id": "a3",
+   "hazard": "Top-heavy lidded stockpot unsecured on shelf; visitor rams it; slides and overturns off shelf.",
+   "target": "the tall top-heavy stockpot with its loose domed lid",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 2,
+   "risk": 1.334,
+   "rank": 1
+  },
+  {
+   "hazard_id": "a1",
+   "hazard": "Lid propped unsecured on pot handle; shelf jolt displaces it; slides off pot and shelf.",
+   "target": "the steel lid propped loosely on the handle of the tall stockpot",
+   "p": 0.667,
+   "lo": 0.208,
+   "hi": 0.939,
+   "k": 2,
+   "n": 3,
+   "severity": 1,
+   "risk": 0.667,
+   "rank": 2
+  },
+  {
+   "hazard_id": "a2",
+   "hazard": "Loose pot near shelf front edge; visitor shoves it; slides off shelf edge to floor.",
+   "target": "the low steel casserole pot standing loose near the front edge of the shelf",
+   "p": 0.333,
+   "lo": 0.061,
+   "hi": 0.792,
+   "k": 1,
+   "n": 3,
+   "severity": 2,
+   "risk": 0.666,
+   "rank": 3
+  }
+ ],
+ "headline": "a3",
+ "estimates": {
+  "a3": {
+   "baseline": {
+    "hazard_id": "a3",
+    "arm": "baseline",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   },
+   "placebo": {
+    "hazard_id": "a3",
+    "arm": "placebo",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "placebo_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "placebo_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "placebo_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   },
+   "fix": {
+    "hazard_id": "a3",
+    "arm": "fix",
+    "k": 0,
+    "n": 3,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.562,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "fix_a3_s0",
+      "seed": 1194,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a3_s1",
+      "seed": 1694,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "fix_a3_s2",
+      "seed": 2194,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  },
+  "a1": {
+   "baseline": {
+    "hazard_id": "a1",
+    "arm": "baseline",
+    "k": 2,
+    "n": 3,
+    "p": 0.667,
+    "lo": 0.208,
+    "hi": 0.939,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a1_s0",
+      "seed": 1000,
+      "k": 0,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a1_s1",
+      "seed": 1500,
+      "k": 1,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a1_s2",
+      "seed": 2000,
+      "k": 2,
+      "verdict": "broke"
+     }
+    ]
+   }
+  },
+  "a2": {
+   "baseline": {
+    "hazard_id": "a2",
+    "arm": "baseline",
+    "k": 1,
+    "n": 3,
+    "p": 0.333,
+    "lo": 0.061,
+    "hi": 0.792,
+    "unclear": 0,
+    "pending": 0,
+    "seeds": [
+     {
+      "arm": "baseline_a2_s0",
+      "seed": 1097,
+      "k": 0,
+      "verdict": "held"
+     },
+     {
+      "arm": "baseline_a2_s1",
+      "seed": 1597,
+      "k": 1,
+      "verdict": "broke"
+     },
+     {
+      "arm": "baseline_a2_s2",
+      "seed": 2097,
+      "k": 2,
+      "verdict": "held"
+     }
+    ]
+   }
+  }
+ },
+ "effects": {
+  "a3:fix": {
+   "hazard_id": "a3",
+   "fix_role": "fix",
+   "p_placebo": 0.0,
+   "placebo_ci": [
+    0.0,
+    0.562
+   ],
+   "p_fix": 0.0,
+   "fix_ci": [
+    0.0,
+    0.562
+   ],
+   "p_baseline": 0.667,
+   "effect": 0.0,
+   "lo": -0.562,
+   "hi": 0.562,
+   "n_fix": 3,
+   "n_placebo": 3,
+   "tier": "inconclusive",
+   "reason": "The placebo arm never failed, so there was no failure to prevent."
+  }
+ },
+ "trials": [
+  {
+   "hazard_id": "a3",
+   "role": "fix",
+   "fix": {
+    "kind": "barrier",
+    "control_class": "engineering",
+    "label": "Enclose the stockpot in a glass case",
+    "changed_fact": "the tall stockpot with its domed lid enclosed inside a tall bolted glass display case on the shelf"
+   },
+   "placebo": {
+    "label": "Put a red sticker on stockpot",
+    "changed_fact": "the tall top-heavy stockpot with a red brand sticker and its loose domed lid near the shelf edge"
+   },
+   "diff": {
+    "from": "the tall top-heavy stockpot with its loose domed lid near the shelf edge",
+    "to": "the tall stockpot with its domed lid enclosed inside a tall bolted glass display case on the shelf"
+   },
+   "placebo_diff": {
+    "from": "the tall top-heavy stockpot with its loose domed lid near the shelf edge",
+    "to": "the tall top-heavy stockpot with a red brand sticker and its loose domed lid near the shelf edge"
+   },
+   "effect": {
+    "hazard_id": "a3",
+    "fix_role": "fix",
+    "p_placebo": 0.0,
+    "placebo_ci": [
+     0.0,
+     0.562
+    ],
+    "p_fix": 0.0,
+    "fix_ci": [
+     0.0,
+     0.562
+    ],
+    "p_baseline": 0.667,
+    "effect": 0.0,
+    "lo": -0.562,
+    "hi": 0.562,
+    "n_fix": 3,
+    "n_placebo": 3,
+    "tier": "inconclusive",
+    "reason": "The placebo arm never failed, so there was no failure to prevent."
+   },
+   "tier": "inconclusive",
+   "reason": "The placebo arm never failed, so there was no failure to prevent.",
+   "control_class": "engineering"
+  }
+ ],
+ "evaluation": {
+  "clips": 15,
+  "critics": {
+   "kappa": 0.64,
+   "n": 15,
+   "agree": 12,
+   "p_observed": 0.8,
+   "p_expected": 0.444
+  },
+  "critics_decided": {
+   "kappa": 0.843,
+   "n": 13,
+   "agree": 12,
+   "p_observed": 0.923,
+   "p_expected": 0.509
+  },
+  "caption_vs_video": {
+   "n": 13,
+   "disagree": 2,
+   "rate": 0.154
+  },
+  "artifacts": 0,
+  "unclear": 0
+ },
+ "error": null,
+ "jha": "/runs/bench-145845-9146/jha.json"
+}

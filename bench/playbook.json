@@ -1,0 +1,40 @@
+{
+ "causes_that_render": [
+  "Explicit instability word plus spatial relation: 'far water pallets stacked high and unsecured beside it' (near the second forklift) 3/3",
+  "'top-heavy labelled glass bottle standing at the front of the tray' 3/3",
+  "'wooden ladder leaning unsecured against the white wall' 2/3",
+  "'tray of loose pear-shaped glass bottles' 2/3",
+  "'row of stacked water pallets behind the forklift' 2/3",
+  "Weak and noisy: 'rusty upright pole' 1/2, 'long diagonal pole' 1/3"
+ ],
+ "causes_that_do_not_render": [
+  "'tall glass beaker of blue liquid' 0/2: height alone, no instability word",
+  "'tall pallet of shrink-wrapped Aquafina water cases' 0/3: 'shrink-wrapped' reads as secured",
+  "'stack of metal wheel rims on the conveyor' 0/2 and 'two silver wheel rims on the left roller bed' 0/1: heavy objects merely resting",
+  "'laptop on the small stand': n=0, no evidence either way"
+ ],
+ "fixes_that_hold": [
+  "Only one verified fix, an elimination that both lowered and relocated: 'stacked one layer high on the floor, far across the warehouse from its lane', 0/1 failures vs placebo 3/3, effect +1.00 [+0.03, +1.00]",
+  "Promising but inconclusive: ladder 'lying flat on the ground at the foot of the white wall', effect +0.67 [-0.06, +0.94]"
+ ],
+ "fixes_that_fail": [
+  "Not shown to hold: glass bottle 'lying flat on the floor far from the bench', effect only +0.33 [-0.32, +0.72]",
+  "Attachment, barrier and pure removal fixes were not tested in batch A, so there is no evidence for or against them",
+  "Cosmetic placebo edits (red labels) left failure at 3/3 in the one reported case, as intended"
+ ],
+ "wording_rules": [
+  "Give each cause an explicit instability state: unsecured, top-heavy, loose, leaning, stacked high",
+  "Anchor the cause to a named neighbour or mover: 'near the second forklift', 'against the white wall', 'front of the tray'",
+  "Do not rely on 'tall', 'stack' or 'on the conveyor' alone, and avoid securing words such as 'shrink-wrapped' in a cause",
+  "Phrase a fix as the same object in a stable posture plus a location away from the interaction: 'one layer high on the floor, far across... from its lane'",
+  "In the placebo, keep the hazard phrase verbatim and change one cosmetic attribute only (colour, sticker, label)",
+  "Use distinctive visual descriptors so the target is unambiguous"
+ ],
+ "guidance": "Prioritise causes that pair an instability adjective with proximity to a moving agent or support; skip static heavy or wrapped objects. All batch A fixes were elimination-class and only the warehouse one was verified, on a single fix sample. Run at least 3 samples per arm, fix arm included, to tighten intervals. For fragile items, lying flat on the floor may itself be unsafe (untested hypothesis), so try a stable upright relocation instead. Next batch, test attachment and barrier fixes on the high-baseline hazards (pallets, bottle, ladder) to fill the evidence gap. Treat the pole results as too weak to build fixes on.",
+ "_meta": {
+  "backend": "sdk",
+  "model": "claude-fable-5-2",
+  "latency_s": 123.65,
+  "attempts": 1
+ }
+}
