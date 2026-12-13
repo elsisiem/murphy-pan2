@@ -1,6 +1,7 @@
 /* MURPHY stage (v3) — web/stage/stage.js (L3). Plain JS, no build. Contract: server/CONTRACT.md.
    Modes:  /stage/            live: polls /api/stage/current, catches up from run.json, then follows SSE
            /stage/?run=<id>   replay a recorded run on its own clock, long waits capped (REPLAY badge)
+           /stage/?sse=<id>   server-side replay over SSE (same code path as live)
            /stage/?fixture=1  replay web/stage/fixture/run.json (FIXTURE badge, no server needed); &auto=1 starts at once
    Extras: &speed=4 · &at=<hazards|seeds|cf|dose|robust|jha> (jump to that screen, fully populated, and hold) · &zoom=0
    Keys:   R replay fallback · F fullscreen · Z zoom · 1-9 hero scenes · → next screen · U judge's control · Esc idle
@@ -59,7 +60,7 @@ function est(list){const k=list.filter(a=>a.verdict==='broke').length,n=list.fil
   const e=UI.wilson(k,n);e.unclear=list.filter(a=>a.verdict==='unclear').length;e.total=list.length;e.pending=list.filter(a=>!a.verdict&&a.status!=='error').length;return e}
 function attackOf(arm){if(!arm)return null;return S.attacks.find(a=>a.id===arm.attack_id)||S.attacks.find(a=>a.id===headId())||null}
 function pinOf(arm){const a=attackOf(arm);return a&&a.pin&&a.pin.x!=null?a.pin:null}
-function hazTitle(a){return a.hazard||a.title||a.target||a.watch||a.law||''}
+function hazTitle(a){const t=String(a.hazard||a.title||a.target||a.watch||a.law||'');return t.charAt(0).toUpperCase()+t.slice(1)}
 function tierCalc(b,p,f){ if(!b||!p||!f||b.pending||p.pending||f.pending||!p.n||!f.n)return null;const d=UI.diffCI(p,f);
   if(f.hi<p.lo||(d.d>=2/3-1e-9&&b.n&&b.k===b.n))return 'verified';if(p.p>0&&f.p>=p.p)return 'refuted';return 'inconclusive'}
 const TIER=t=>({broken:'refuted',no_failure:'inconclusive'}[t]||t);
@@ -91,7 +92,7 @@ function makeVid(arm){
   const o=pin?(pin.x*100)+'% '+(pin.y*100)+'%':'50% 50%';video.style.transformOrigin=o;poster.style.transformOrigin=o;
   if(pin){v.classList.add('zoomable');if(zoomAll)v.classList.add('zoom')}
   const sim=h('div','sim');sim.append(h('i','sim-dot'),h('span',null,'rendering'));
-  v.append(poster,video,sim,h('span','zm','2×'));
+  v.append(poster,video,sim,h('span','zm','2×'));if(pin)v.onclick=()=>v.classList.toggle('zoom');
   return {el:v,video,sim};
 }
 function loadVid(V,url){
@@ -224,7 +225,7 @@ function buildRobust(){$('#rob-rows').textContent='';S.ui.rob={};S.built.robust=
 function robRow(key,arm){let r=S.ui.rob[key];if(r)return r;
   const row=h('div','arow');const info=h('div','rinfo');const kind=String(arm.kind||arm.role||'');const ak=h('div','ak');ak.append(h('span',null,/flank/.test(kind)?'New angle':/escal/.test(kind)?'Harder hit':'Adversarial cause'));const tag=h('span');ak.append(tag);
   info.append(ak,h('p','ad',/flank/.test(kind)?'A different cause that the control does not obviously cover.':'The same cause with a heavier, faster trigger.'),told(arm.prompt,arm.lint,'Told PAN 2'));
-  const c=cells(380,770,2);const ep=estPanel('auto','P(failure | fix, this cause)');row.append(info,c,ep.el);$('#rob-rows').append(row);
+  const c=cells(420,850,2);const ep=estPanel('auto','P(failure | fix, this cause)');row.append(info,c,ep.el);$('#rob-rows').append(row);
   return S.ui.rob[key]={row,c,ep,tag}}
 function robData(){const groups={};arms(a=>kindOf(a)==='adv').forEach(a=>{(groups[a.role]=groups[a.role]||[]).push(a)});
   const rows=Object.entries(groups).map(([key,list])=>{const e=est(list);return {key,e,defeated:e.pending?null:(e.n>0&&e.k===0)}});
@@ -452,12 +453,14 @@ function applyStageInfo(c){ if(!c)return;
   const url=c.public_url;if(url){const u=String(url).replace(/^https?:\/\//,'').replace(/\/$/,'');$('#qr-url').textContent=/\/m$/.test(u)?u:u+'/m'}
   if(Array.isArray(c.heroes)&&c.heroes.length){const sig=JSON.stringify(c.heroes);if(sig!==renderHeroes.sig){renderHeroes.sig=sig;heroes=c.heroes.map(x=>typeof x==='string'?{id:x,label:x}:x);renderHeroes()}}
   fallbackId=c.fallback_run||fallbackId;
-  const n=c.counter,el=$('#counter');if(n&&n.futures){el.hidden=false;el.textContent='';el.append(h('b',null,String(n.futures)),' futures simulated. ',h('b',null,String(n.verified||0)),' controls verified.')}
+  const n=c.counter,el=$('#counter');if(n&&n.futures){el.hidden=false;el.textContent='';el.append(h('b',null,String(n.futures)),' clips simulated and judged. ',h('b',null,String(n.verified||0)),n.verified===1?' control verified.':' controls verified.')}
   const q=c.queue||[],qe=$('#queue');if(q.length>1){qe.hidden=false;qe.textContent='Queued: '+(q.length-1)+(q.length===2?' photo':' photos')}else qe.hidden=true}
 let seenCurrent;
-async function poll(){ if(FIXTURE||qs.get('run'))return;
+async function poll(){ if(FIXTURE||qs.get('run')||qs.get('sse'))return;
   const c=await EV.current();applyStageInfo(c);const id=c&&(c.run_id||c.current||c.id);
-  if(id&&id!==seenCurrent){const first=seenCurrent===undefined;seenCurrent=id;
+  // a live run keeps the stage until its JHA has been up for a while; a queued photo waits its turn
+  const busy=S&&mode==='live'&&S.photo&&!S.failed&&(cur()!=='jha'||until(S.mark.screen,15000)>0);
+  if(id&&id!==seenCurrent&&!busy){const first=seenCurrent===undefined;seenCurrent=id;
     if(!(first&&['done','error'].includes(c.status)))await startRun(id,'live')}        // a run that ended before this page opened stays off the stage
   setTimeout(poll,1500)}
 
@@ -478,6 +481,7 @@ addEventListener('keydown',e=>{
 renderHeroes();initQR();setMode('idle');
 if(FIXTURE&&(AT||qs.get('auto')==='1'))startFixture();
 else if(qs.get('run'))startRun(qs.get('run'),'replay');
+else if(qs.get('sse')){reset(qs.get('sse'));setMode('replay');lastRunId=S.id;const g=gen;sub=EV.subscribe(S.id,ev=>enqueue(ev,g),{query:'?replay=1&speed='+SPEED})}   // server-side replay over SSE: exercises the live path
 else poll();
 window.MurphyStage={startRun,startFixture,goIdle,get state(){return S}};
 })();

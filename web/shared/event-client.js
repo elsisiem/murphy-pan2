@@ -3,7 +3,7 @@
      .getJSON(url)                         → Promise<json|null>   (never throws)
      .loadRun(id)                          → Promise<run.json|null>   GET /api/runs/{id}
      .current()                            → Promise<stage state|null> GET /api/stage/current
-     .subscribe(id, onEvent, {afterSeq})   → {close()}  SSE /api/runs/{id}/events
+     .subscribe(id, onEvent, {afterSeq, query})   → {close()}  SSE /api/runs/{id}/events  (query '?replay=1&speed=2' = server-side replay)
           onEvent({seq, t, type, data})  — named SSE events and plain `data:` messages both work;
           events with seq <= afterSeq (already replayed from run.json) are dropped.
      .replay(run, onEvent, {speed})        → {stop()}  re-emit run.events on their recorded clock
@@ -21,7 +21,7 @@
   }
   function subscribe(id,onEvent,opts={}){
     let last=opts.afterSeq==null?-1:opts.afterSeq,closed=false;
-    const es=new EventSource('/api/runs/'+encodeURIComponent(id)+'/events');
+    const es=new EventSource('/api/runs/'+encodeURIComponent(id)+'/events'+(opts.query||''));
     const take=(type,e)=>{if(closed)return;const ev=norm(type,e.data);
       if(ev.seq!=null){if(ev.seq<=last)return;last=ev.seq}
       onEvent(ev)};
