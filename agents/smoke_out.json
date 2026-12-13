@@ -1,0 +1,689 @@
+{
+ "critic": {
+  "site_hazard": {
+   "trigger_seen": true,
+   "what_happened": "A worker crosses the upper scaffold plank, and in F5 a light-colored board is seen hanging or falling vertically below the plank near his foot, after which it is no longer visible.",
+   "end_state": "Board no longer visible on the plank; worker standing further right",
+   "verdict": "broke",
+   "severity": 2,
+   "evidence_frames": [
+    4,
+    5
+   ],
+   "artifact": false,
+   "confidence": 0.6,
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-sonnet-5-5",
+    "latency_s": 3.08,
+    "attempts": 1
+   },
+   "frames": [
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f1.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f2.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f3.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f4.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f5.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f6.jpg"
+   ],
+   "critic": "A"
+  },
+  "site_fix": {
+   "trigger_seen": false,
+   "what_happened": "A worker crawls and then stands and walks along the upper scaffold plank, and the board on the plank appears to stay in place with no visible displacement or falling.",
+   "end_state": "Board still on upper scaffold plank, worker standing on it",
+   "verdict": "unclear",
+   "severity": 0,
+   "evidence_frames": [
+    5,
+    6
+   ],
+   "artifact": false,
+   "confidence": 0.55,
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-sonnet-5-5",
+    "latency_s": 2.76,
+    "attempts": 1
+   },
+   "raw_verdict": "held",
+   "frames": [
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f1.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f2.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f3.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f4.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f5.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f6.jpg"
+   ],
+   "critic": "A"
+  },
+  "warehouse_hazard2": {
+   "trigger_seen": false,
+   "what_happened": "A forklift enters from the left carrying a pallet with a stack of boxes; in F4 the boxes on the forks look loose and tilted, in F5 they are spilling, and by F6 the boxes lie scattered on the floor.",
+   "end_state": "Boxes scattered and collapsed on the floor near the forklift",
+   "verdict": "broke",
+   "severity": 1,
+   "evidence_frames": [
+    4,
+    5,
+    6
+   ],
+   "artifact": false,
+   "confidence": 0.72,
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-sonnet-5-5",
+    "latency_s": 3.79,
+    "attempts": 1
+   },
+   "frames": [
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f1.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f2.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f3.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f4.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f5.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f6.jpg"
+   ],
+   "critic": "A"
+  },
+  "desk_raw": {
+   "trigger_seen": false,
+   "what_happened": "The woman holds the coffee mug in her hand throughout, lowering it near the desk edge while she waves and then types, and no elbow strike on the mug is visible.",
+   "end_state": "Held in her hand at the bottom of the frame, upright and intact with coffee still inside",
+   "verdict": "held",
+   "severity": 0,
+   "evidence_frames": [
+    5,
+    6
+   ],
+   "artifact": false,
+   "confidence": 0.85,
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-sonnet-5-5",
+    "latency_s": 5.24,
+    "attempts": 1
+   },
+   "frames": [
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f1.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f2.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f3.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f4.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f5.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f6.jpg"
+   ],
+   "critic": "A"
+  },
+  "_label_caption_site_hazard": "broke"
+ },
+ "latencies": [
+  [
+   "claude-opus-5-5",
+   "sdk",
+   6.47
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   6.5
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   6.87
+  ],
+  [
+   "claude-sonnet-5-5",
+   "sdk",
+   2.76
+  ],
+  [
+   "claude-sonnet-5-5",
+   "sdk",
+   3.08
+  ],
+  [
+   "claude-sonnet-5-5",
+   "sdk",
+   3.79
+  ],
+  [
+   "claude-sonnet-5-5",
+   "sdk",
+   5.24
+  ],
+  [
+   "claude-sonnet-5-5",
+   "sdk",
+   0.9
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   2.47
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   1.45
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   1.62
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   3.16
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   3.63
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   2.42
+  ],
+  [
+   "claude-opus-5-5",
+   "sdk",
+   11.08
+  ]
+ ],
+ "murphy": {
+  "site": {
+   "scene": "Workers plaster the upper facade of a two-storey building from a lashed bamboo scaffold, with an aluminium ladder leaning against the lower horizontal poles.",
+   "domain": "construction",
+   "attacks": [
+    {
+     "id": "a1",
+     "law": "Unsecured ladder leaning on scaffold pole; lateral impact displaces top; ladder slides and falls.",
+     "target": "the aluminium ladder",
+     "pin": {
+      "x": 0.745,
+      "y": 0.79
+     },
+     "cause_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+     "fragile_fact": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+     "trigger": "the scaffold jolts against the ladder top",
+     "watch": "the aluminium ladder below the right window",
+     "severity_guess": 3,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 1,
+     "hazard": "Unsecured ladder leaning on scaffold pole; lateral impact displaces top; ladder slides and falls."
+    },
+    {
+     "id": "a2",
+     "law": "Loose plank resting on scaffold pole at height; worker kicks it; plank falls from height.",
+     "target": "the loose wooden plank",
+     "pin": {
+      "x": 0.72,
+      "y": 0.33
+     },
+     "cause_prompt": "The worker in the checked shirt kicks hard into the loose wooden plank balanced on the edge of the bamboo pole beside him. The camera stays where it is.",
+     "fragile_fact": "the loose wooden plank balanced on the edge of the bamboo pole",
+     "trigger": "the worker's foot strikes the plank",
+     "watch": "the plank on the bamboo pole beside the worker in the checked shirt",
+     "severity_guess": 3,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 2,
+     "hazard": "Loose plank resting on scaffold pole at height; worker kicks it; plank falls from height."
+    },
+    {
+     "id": "a3",
+     "law": "Unsecured board on window-level scaffold poles; worker yanks adjacent pole; board slides off.",
+     "target": "the long loose board",
+     "pin": {
+      "x": 0.74,
+      "y": 0.57
+     },
+     "cause_prompt": "The worker in the checked shirt yanks the vertical bamboo pole, which swings into the long loose board lying unsecured across the poles in front of the right window. The camera stays where it is.",
+     "fragile_fact": "the long loose board lying unsecured across the poles",
+     "trigger": "the swinging pole strikes the board",
+     "watch": "the long board across the poles in front of the right window",
+     "severity_guess": 2,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 3,
+     "hazard": "Unsecured board on window-level scaffold poles; worker yanks adjacent pole; board slides off."
+    }
+   ],
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 6.5,
+    "attempts": 1
+   },
+   "dropped": []
+  },
+  "warehouse": {
+   "scene": "A wide high view of a large warehouse with orange pallet racking, rows of palletised cardboard boxes on the floor, and a few workers in hi-vis vests near forklifts.",
+   "domain": "warehouse",
+   "attacks": [
+    {
+     "id": "a1",
+     "law": "Unstrapped high pallet stack near walkway; pallet truck impact at base; stack topples.",
+     "target": "the tall unstrapped stack of cardboard boxes on the blue pallet",
+     "pin": {
+      "x": 0.29,
+      "y": 0.79
+     },
+     "cause_prompt": "The worker in the yellow vest shoves a pallet truck hard, and it rams into the tall unstrapped stack of cardboard boxes on the blue pallet beside him. The camera stays where it is.",
+     "fragile_fact": "the tall unstrapped stack of cardboard boxes on the blue pallet",
+     "trigger": "the pallet truck strikes the base of the box stack",
+     "watch": "the box stack on the pallet next to the workers at lower left",
+     "severity_guess": 2,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 1,
+     "hazard": "Unstrapped high pallet stack near walkway; pallet truck impact at base; stack topples."
+    },
+    {
+     "id": "a2",
+     "law": "Loose boxes stacked high on floor pallet; forklift reversal impact; boxes fall to floor.",
+     "target": "the loose cardboard boxes stacked high on the pallet",
+     "pin": {
+      "x": 0.51,
+      "y": 0.53
+     },
+     "cause_prompt": "A forklift reverses fast out of the aisle and its rear slams into the loose cardboard boxes stacked high on the pallet in the middle row. The camera stays where it is.",
+     "fragile_fact": "the loose cardboard boxes stacked high on the pallet",
+     "trigger": "the forklift rear strikes the pallet stack",
+     "watch": "the tall box stacks in the centre row of pallets",
+     "severity_guess": 2,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 2,
+     "hazard": "Loose boxes stacked high on floor pallet; forklift reversal impact; boxes fall to floor."
+    },
+    {
+     "id": "a3",
+     "law": "Unsecured top-heavy box stacks on floor; structural jolt; stacks topple sideways.",
+     "target": "the top-heavy stacks of unsecured boxes on the pallets",
+     "pin": {
+      "x": 0.72,
+      "y": 0.62
+     },
+     "cause_prompt": "A strong jolt shakes the warehouse floor and slams into the top-heavy stacks of unsecured boxes on the pallets beside the steel column. The camera stays where it is.",
+     "fragile_fact": "the top-heavy stacks of unsecured boxes on the pallets",
+     "trigger": "the jolt shakes the pallet stacks",
+     "watch": "the box stacks just right of the green steel column",
+     "severity_guess": 2,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 3,
+     "hazard": "Unsecured top-heavy box stacks on floor; structural jolt; stacks topple sideways."
+    }
+   ],
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 6.87,
+    "attempts": 1
+   },
+   "dropped": []
+  },
+  "desk": {
+   "scene": "A smiling woman in a striped shirt sits at a white desk with a laptop, a notebook with a phone on it, and a black table lamp, holding a glass mug of coffee and waving.",
+   "domain": "home",
+   "attacks": [
+    {
+     "id": "a1",
+     "law": "Phone resting on notebook near desk edge; arm sweep displaces it; slides off desk.",
+     "target": "the black phone on the spiral notebook",
+     "pin": {
+      "x": 0.26,
+      "y": 0.62
+     },
+     "cause_prompt": "The woman swings her waving arm down hard and her elbow slams into the black phone lying loose on top of the spiral notebook near the desk edge. The camera stays where it is.",
+     "fragile_fact": "the black phone lying loose on top of the spiral notebook near the desk edge",
+     "trigger": "the woman's elbow strikes the phone",
+     "watch": "the phone on the notebook at the middle-left of the desk",
+     "severity_guess": 1,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 1,
+     "hazard": "Phone resting on notebook near desk edge; arm sweep displaces it; slides off desk."
+    },
+    {
+     "id": "a2",
+     "law": "Open laptop at desk front edge; forearm impact shoves it; slides off desk.",
+     "target": "the open white laptop",
+     "pin": {
+      "x": 0.3,
+      "y": 0.86
+     },
+     "cause_prompt": "The woman jerks her free arm down and her forearm slams into the open white laptop sitting half off the front edge of the desk. The camera stays where it is.",
+     "fragile_fact": "the open white laptop sitting half off the front edge of the desk",
+     "trigger": "the woman's forearm strikes the laptop lid",
+     "watch": "the white laptop at the front edge of the desk",
+     "severity_guess": 2,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 2,
+     "hazard": "Open laptop at desk front edge; forearm impact shoves it; slides off desk."
+    },
+    {
+     "id": "a3",
+     "law": "Top-heavy lamp on narrow wire base; desk jolt destabilises it; lamp tips over.",
+     "target": "the black table lamp",
+     "pin": {
+      "x": 0.21,
+      "y": 0.4
+     },
+     "cause_prompt": "A strong jolt shakes the white desk and slams into the top-heavy black table lamp perched on its thin wire base. The camera stays where it is.",
+     "fragile_fact": "the top-heavy black table lamp perched on its thin wire base",
+     "trigger": "the desk jolts under the lamp base",
+     "watch": "the black lamp at the left of the desk",
+     "severity_guess": 2,
+     "lint": {
+      "ok": true,
+      "bad_words": []
+     },
+     "law_no": 3,
+     "hazard": "Top-heavy lamp on narrow wire base; desk jolt destabilises it; lamp tips over."
+    }
+   ],
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 6.47,
+    "attempts": 1
+   },
+   "dropped": []
+  }
+ },
+ "fixer": {
+  "dose": [
+   {
+    "level": "light",
+    "cause_prompt": "A slight jolt gently shakes the bamboo scaffold and nudges into the aluminium ladder leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+    "fragile_fact": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "errors": [],
+    "_latency_s": 2.42
+   },
+   {
+    "level": "moderate",
+    "cause_prompt": "A sudden jolt shakes the bamboo scaffold and bumps into the aluminium ladder leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+    "fragile_fact": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "errors": [],
+    "_latency_s": 2.42
+   },
+   {
+    "level": "severe",
+    "cause_prompt": "A violent, powerful jolt hard shakes the bamboo scaffold and slams forcefully into the aluminium ladder leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+    "fragile_fact": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+    "lint": {
+     "ok": true,
+     "bad_words": []
+    },
+    "errors": [],
+    "_latency_s": 2.42
+   }
+  ],
+  "attack": {
+   "id": "a1",
+   "law": "Unsecured ladder leaning on scaffold pole; lateral impact displaces top; ladder slides and falls.",
+   "target": "the aluminium ladder",
+   "pin": {
+    "x": 0.745,
+    "y": 0.79
+   },
+   "cause_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+   "fragile_fact": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+   "trigger": "the scaffold jolts against the ladder top",
+   "watch": "the aluminium ladder below the right window",
+   "severity_guess": 3,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "law_no": 1,
+   "hazard": "Unsecured ladder leaning on scaffold pole; lateral impact displaces top; ladder slides and falls."
+  },
+  "fix1": {
+   "fix": {
+    "kind": "attachment",
+    "control_class": "engineering",
+    "label": "Lash the ladder to the pole",
+    "changed_fact": "the aluminium ladder lashed tightly to the horizontal bamboo pole with thick rope at its top"
+   },
+   "placebo": {
+    "label": "Stick a blue label on ladder",
+    "changed_fact": "the aluminium ladder with a blue brand sticker leaning loosely against the horizontal bamboo pole"
+   },
+   "user_fix": false,
+   "errors": [],
+   "diff": {
+    "from": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+    "to": "the aluminium ladder lashed tightly to the horizontal bamboo pole with thick rope at its top"
+   },
+   "fix_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder lashed tightly to the horizontal bamboo pole with thick rope at its top by the right window. The camera stays where it is.",
+   "placebo_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder with a blue brand sticker leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 2.47,
+    "attempts": 1
+   }
+  },
+  "fix2": {
+   "fix": {
+    "kind": "position",
+    "control_class": "elimination",
+    "label": "Lay the ladder flat on ground",
+    "changed_fact": "the aluminium ladder lying flat on the ground far from the scaffold, away from the horizontal bamboo pole"
+   },
+   "placebo": {
+    "label": "Add a yellow sticker to ladder",
+    "changed_fact": "the aluminium ladder with a yellow brand sticker leaning loosely against the horizontal bamboo pole"
+   },
+   "user_fix": false,
+   "errors": [],
+   "diff": {
+    "from": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+    "to": "the aluminium ladder lying flat on the ground far from the scaffold, away from the horizontal bamboo pole"
+   },
+   "fix_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder lying flat on the ground far from the scaffold, away from the horizontal bamboo pole by the right window. The camera stays where it is.",
+   "placebo_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder with a yellow brand sticker leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 1.45,
+    "attempts": 1
+   }
+  },
+  "user_fix": {
+   "fix": {
+    "kind": "barrier",
+    "control_class": "engineering",
+    "label": "Rig a net under the ladder",
+    "changed_fact": "the aluminium ladder leaning loosely against the horizontal bamboo pole above a taut safety net strung beneath it"
+   },
+   "placebo": {
+    "label": "Stick a blue label on ladder",
+    "changed_fact": "the aluminium ladder with a blue brand sticker leaning loosely against the horizontal bamboo pole"
+   },
+   "user_fix": true,
+   "errors": [],
+   "diff": {
+    "from": "the aluminium ladder leaning loosely against the horizontal bamboo pole",
+    "to": "the aluminium ladder leaning loosely against the horizontal bamboo pole above a taut safety net strung beneath it"
+   },
+   "fix_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder leaning loosely against the horizontal bamboo pole above a taut safety net strung beneath it by the right window. The camera stays where it is.",
+   "placebo_prompt": "A strong jolt shakes the bamboo scaffold and slams into the aluminium ladder with a blue brand sticker leaning loosely against the horizontal bamboo pole by the right window. The camera stays where it is.",
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 1.62,
+    "attempts": 1
+   }
+  },
+  "escalate": {
+   "id": "a1_esc",
+   "law": "Lashed ladder on bamboo scaffold; repeated violent scaffold shock overloads lashing; ladder displaces or falls.",
+   "target": "the aluminium ladder",
+   "pin": {
+    "x": 0.73,
+    "y": 0.78
+   },
+   "cause_prompt": "A violent jolt shakes the bamboo scaffold twice and slams hard into the aluminium ladder lashed tightly to the horizontal bamboo pole with thick rope at its top by the right window. The camera stays where it is.",
+   "fragile_fact": "the aluminium ladder lashed tightly to the horizontal bamboo pole with thick rope at its top",
+   "trigger": "the scaffold jolts twice and slams against the ladder top",
+   "watch": "the aluminium ladder below the right window",
+   "severity_guess": 2,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "kind": "escalate",
+   "parent": "a1",
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 3.63
+   }
+  },
+  "flank": {
+   "id": "a1_flk",
+   "law": "Ladder lashed only at top; base unsecured; lateral kick displaces foot; ladder swings and slides.",
+   "target": "the aluminium ladder",
+   "pin": {
+    "x": 0.73,
+    "y": 0.79
+   },
+   "cause_prompt": "The worker on the plank above yanks the bamboo pole sideways, and the lateral force jerks the base of the aluminium ladder lashed tightly to the horizontal bamboo pole with thick rope at its top sideways. The camera stays where it is.",
+   "fragile_fact": "the aluminium ladder lashed tightly to the horizontal bamboo pole with thick rope at its top",
+   "trigger": "the worker yanks the bamboo pole and the ladder base jerks sideways",
+   "watch": "the base and lower half of the aluminium ladder below the right window",
+   "severity_guess": 3,
+   "lint": {
+    "ok": true,
+    "bad_words": []
+   },
+   "kind": "flank",
+   "parent": "a1",
+   "_meta": {
+    "backend": "sdk",
+    "model": "claude-opus-5-5",
+    "latency_s": 3.16
+   }
+  }
+ },
+ "jha": {
+  "title": "Job Hazard Analysis: Facade Plastering from Bamboo Scaffolding with Leaning Aluminium Ladder (run e2e-site-1, simulated)",
+  "job_task": "Plastering a multi-storey building facade from bamboo scaffolding, with access by an aluminium ladder leaning against a wooden plank under the right windows.",
+  "work_area": "Building facade with bamboo scaffolding lashed with twine, a loose wooden plank across the bamboo poles under the right windows, and an aluminium ladder at lower right centre (construction domain).",
+  "task_steps": [
+   {
+    "step": "Access the scaffold working level by the aluminium ladder leaning against the loose wooden plank under the right windows.",
+    "hazard_ids": [
+     "a1"
+    ]
+   },
+   {
+    "step": "Stand and work on the wooden plank resting unstrapped across the bamboo poles while plastering near the right windows.",
+    "hazard_ids": [
+     "a2",
+     "a1"
+    ]
+   },
+   {
+    "step": "Plaster the facade from the bamboo scaffold, including work around the central bamboo pole tied with thin twine.",
+    "hazard_ids": [
+     "a3"
+    ]
+   }
+  ],
+  "hazards": [
+   {
+    "attack_id": "a2",
+    "hazard": "Loose, unstrapped wooden plank falls from the bamboo scaffold (struck-by hazard below; fall hazard for any worker on it).",
+    "initiating_event": "A strong jolt shakes the bamboo scaffold under the plank.",
+    "failure_mode": "Plank tilts, slides along the bamboo poles and falls off the scaffold past the ladder.",
+    "p_failure": "2 of 2 clips broke (seeds 1098 and 1097). No interval measured.",
+    "severity": "Critic severity 2 (seed 1098) and 3 (seed 1097); planner estimate 2.",
+    "risk_rank": 1,
+    "evidence": "Arms hazard_a2 (seed 1098, broke, confidence 0.85, frames 3-6) and hazard_a2_try1097 (seed 1097, broke, confidence 0.85, frames 3-5). Critic reported trigger_seen false in both clips. No fix, placebo or reseed arm was run for this hazard."
+   },
+   {
+    "attack_id": "a1",
+    "hazard": "Unsecured aluminium ladder slides and falls (fall from ladder; struck-by for persons below).",
+    "initiating_event": "A strong gust of wind shoves the top of the ladder sideways.",
+    "failure_mode": "Ladder top slides sideways and down off the loose plank support; ladder tips and falls out of frame.",
+    "p_failure": "2 of 2 unsecured-ladder clips broke (hazard_a1 and placebo). No interval measured.",
+    "severity": "Critic severity 2 in both clips; planner estimate 3.",
+    "risk_rank": 2,
+    "evidence": "Arms hazard_a1 (seed 1000, broke, confidence 0.85, frames 3-5) and placebo (seed 1000, broke, confidence 0.9, frames 3-6). Trial tier: verified."
+   },
+   {
+    "attack_id": "a3",
+    "hazard": "Central bamboo pole tied loosely with thin twine displaces under wind load.",
+    "initiating_event": "A strong gust strikes the central bamboo pole.",
+    "failure_mode": "No failure observed; pole remained upright and lashed.",
+    "p_failure": "0 of 2 clips broke (seeds 1195 and 1194). No interval measured.",
+    "severity": "Critic severity 0 in both clips; planner estimate 2.",
+    "risk_rank": 3,
+    "evidence": "Arms hazard_a3 (seed 1195, held, confidence 0.9) and hazard_a3_try1194 (seed 1194, held, confidence 0.85). Critic reported trigger_seen false in both; the gust was not visible, so the cause may not have been applied."
+   }
+  ],
+  "controls": [
+   {
+    "attack_id": "a1",
+    "control": "Lash the ladder top to the bamboo scaffold pole with thick rope, instead of leaning it against the loose plank.",
+    "control_class": "engineering",
+    "kind": "attachment",
+    "measured_effect": "Hazard and placebo broke at seed 1000. Fix held at seed 1000 and on reseed 1500. Fix held under escalation at seed 1000. Fix was unclear under flank at seed 1000 (raw verdict broke). Fix broke on seed3 at seed 2000. Fix tally: 3 held, 1 broke, 1 unclear.",
+    "verdict": "Verified by trial tier (fix held, held on new seed, placebo broke). Partially defeated: broke on seed 2000; flank result unclear.",
+    "evidence": "Arms fix (held, confidence 0.85), reseed (held, confidence 0.7), placebo (broke, confidence 0.9), escalate a1_esc (held, confidence 0.85), flank a1_flk (unclear, confidence 0.55), seed3 (broke, confidence 0.8). Trial reason: 'Nothing changed: broke. Placebo: broke. Fix: held, and held on a new seed.'"
+   }
+  ],
+  "residual_risk": "With the ladder top lashed to the scaffold pole, the ladder held at seeds 1000 and 1500 and under a doubled violent storm gust (escalate). It did not hold reliably in all cases. On seed 2000 (seed3) the same gust swung the ladder base outward and left it at a steep angle while the top rope held. This was labelled broke, severity 2. Under the flank cause (a worker jerks a bamboo pole into the ladder), the ladder was displaced and leaned right but stayed standing. This was labelled unclear, raw verdict broke, confidence 0.55. The base of the ladder remained unsecured in every fix clip. No dose level at which the fix failed was measured. Hazard a2 (loose unstrapped plank, 2 of 2 broke) has no tested control and remains uncontrolled. Hazard a3 was not shown to be safe, because the gust was not observed in either clip.",
+  "limits": [
+   "Results are simulated by a video world model (FastPAN2) from one photo and labelled by an AI vision critic. They are not a site inspection, engineering assessment, or certification. The run itself notes: 'Simulation, not a safety assessment.'",
+   "Only one photo and few seeds were used (1 to 3 per condition; 11 clips in total). No probabilities or confidence intervals were measured.",
+   "Only one critic (A) was used, so inter-critic agreement was not measured.",
+   "The critic reported trigger_seen false in many clips: hazard_a2, hazard_a2_try1097, both a3 clips, fix, reseed and escalate. Held verdicts may therefore reflect the cause not being rendered rather than the control working.",
+   "Captions and video disagree in several clips. The world-model captions for fix, reseed and escalate describe the ladder swinging violently, while the critic saw no movement. The caption for hazard_a3_try1194 describes the pole bending, while the critic saw it unchanged.",
+   "One clip (flank) was labelled unclear with confidence 0.55. The reseed critic confidence was 0.7.",
+   "No artifacts were flagged by the critic.",
+   "No dose sweep was run beyond a single escalation. Hazards a2 and a3 had no fix or placebo arms."
+  ],
+  "summary": "Three hazards were simulated. The loose unstrapped plank fell in 2 of 2 clips (severity up to 3) and the unsecured ladder fell in 2 of 2 clips (severity 2). The central bamboo pole held in 2 of 2 clips, but the gust was not observed. Lashing the ladder top to the scaffold pole reached the verified tier: hazard and placebo broke, while the fix held at seeds 1000 and 1500 and under escalation. However, the fix broke at seed 2000 as the ladder base swung out, and the flank attack was unclear. Recommended additional measures beyond the tested control are to secure the ladder base and to strap the plank; neither was tested in this run. All results are world-model simulations judged by an AI critic and require confirmation on site.",
+  "_meta": {
+   "backend": "sdk",
+   "model": "claude-opus-5-5",
+   "latency_s": 11.08,
+   "attempts": 1
+  }
+ }
+}
