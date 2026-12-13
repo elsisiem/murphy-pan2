@@ -1,10 +1,14 @@
-"""The fixer: one minimal fact swap (position / attachment / barrier) plus a placebo swap."""
+"""The fixer: one fact swap (position / attachment / barrier) plus a placebo swap.
+QA L7 (Dec 13): prefer strong, visually unmistakable controls (solid barrier/cage > relocation > heavy attachment);
+PAN 2 ignored thin ropes/clamps (construction hero: lashed ladder failed 2/3; lab: clamped rod not rendered)."""
 from __future__ import annotations
 
 import json
 import re
 
 from . import lint, llm
+
+VERSION = 2  # bump to invalidate the orchestrator's agent memo (runs/_agentcache)
 
 KINDS = ("position", "attachment", "barrier")
 CONTROL_CLASSES = ("elimination", "substitution", "engineering", "administrative")
@@ -15,13 +19,17 @@ The server builds the fix prompt by replacing the exact fragile_fact substring i
 
 FIX rules:
 - kind is exactly one of: position (move the object somewhere the trigger cannot send it over an edge: "a board lying flat in the middle of the plank, far from the edge"), attachment (fix it in place: "a board tied to the scaffold with thick rope", "boxes shrink-wrapped and strapped to the pallet with steel straps"), barrier (a visible physical guard: "a board lying behind a tall steel toe-board fixed along the plank edge").
+- STRENGTH FIRST. The world model starts every clip from the photo, renders large solid guards and enclosures reliably, and IGNORES subtle changes (a rope, a strap, a clamp, a tie). Measured on hero runs: a "tall bolted steel cage" fix held 3/3; "lashed with rope" failed 2/3; "rod clamped in a stand" was not rendered at all. Prefer, in this order:
+  1. barrier: a large, solid, unmistakable guard that encloses or blocks the object: "the ladder standing inside a tall bolted steel cage fixed to the wall", "the stack enclosed inside a tall steel mesh cage", "boxes behind a tall yellow steel crash barrier".
+  2. position / elimination: the object is low and far from the trigger: "the ladder lying flat on the ground at the foot of the wall", "the boxes stacked one layer high on the floor". (Weaker: the clip starts from the photo, so a relocation must be rendered by the model.)
+  3. attachment: only if 1 and 2 are impossible, and then massive and visible ("wrapped in thick black shrink-wrap with four bright orange ratchet straps").
 - Visible and physical: a position, an attachment or a barrier that a camera can see. Never an object attribute (lids, weight, material, colour), never a procedure, sign or behaviour.
 - If earlier fixes FAILED, the new fix must use a DIFFERENT kind from every failed kind, and be stronger.
 - label: an imperative under 7 words a site lead would say ("Tie the board to the scaffold").
 - control_class: where the fix sits in the hierarchy of controls: "elimination" (the hazard is removed: the object is no longer at the edge or no longer there), "substitution" (a safer object/arrangement replaces it), "engineering" (a physical control isolates or restrains it: ties, straps, guards, toe-boards, netting), "administrative" (a rule or procedure; avoid, it cannot be rendered). Most attachment and barrier fixes are engineering; most position fixes are elimination.
 
 PLACEBO rules:
-- Keep the fragile fact exactly as it is: copy every word of the fragile_fact and add ONE visible, physically irrelevant attribute (a colour, a printed label, a brand sticker). E.g. fragile "a loose board lying on the edge of the plank" -> placebo "a loose red-painted board lying on the edge of the plank".
+- Purely cosmetic: colour or a sticker/label only. Keep the fragile fact exactly as it is: copy every word of the fragile_fact and add ONE visible, physically irrelevant attribute (a colour, a printed label, a brand sticker). E.g. fragile "a loose board lying on the edge of the plank" -> placebo "a loose red-painted board lying on the edge of the plank".
 - Must not change position, attachment, mass, size or the trigger.
 - label: "Paint the board red" style, under 7 words.
 

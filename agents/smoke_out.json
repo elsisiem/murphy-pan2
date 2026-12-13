@@ -2,20 +2,20 @@
  "critic": {
   "site_hazard": {
    "trigger_seen": true,
-   "what_happened": "A worker crosses the upper scaffold plank, and in F5 a light-colored board is seen hanging or falling vertically below the plank near his foot, after which it is no longer visible.",
-   "end_state": "Board no longer visible on the plank; worker standing further right",
+   "what_happened": "A worker crawls along the upper scaffold plank, his foot knocks a loose board off the edge in F6, and in F7 the board hangs down vertically below the plank before it is gone in F8.",
+   "end_state": "Board no longer visible on the scaffold in F8; it has fallen away",
    "verdict": "broke",
    "severity": 2,
    "evidence_frames": [
-    4,
-    5
+    6,
+    7
    ],
    "artifact": false,
-   "confidence": 0.6,
+   "confidence": 0.8,
    "_meta": {
     "backend": "sdk",
     "model": "claude-sonnet-5-5",
-    "latency_s": 3.08,
+    "latency_s": 41.28,
     "attempts": 1
    },
    "frames": [
@@ -24,56 +24,61 @@
     "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f3.jpg",
     "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f4.jpg",
     "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f5.jpg",
-    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f6.jpg"
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f6.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f7.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_f8.jpg",
+    "/home/hatem/pan2hack/engine/cache/3996eee0-8441-45c2-bea4-d356a6a6ef57/output_zoom.jpg"
    ],
    "critic": "A"
   },
   "site_fix": {
    "trigger_seen": false,
-   "what_happened": "A worker crawls and then stands and walks along the upper scaffold plank, and the board on the plank appears to stay in place with no visible displacement or falling.",
-   "end_state": "Board still on upper scaffold plank, worker standing on it",
-   "verdict": "unclear",
+   "what_happened": "A worker climbs along the upper scaffold plank from the left toward the right; no distinct loose board is identifiable and the plank looks unchanged and in place in all frames.",
+   "end_state": "Upper plank still in place along the scaffold with the worker standing on it at the right",
+   "verdict": "held",
    "severity": 0,
    "evidence_frames": [
-    5,
-    6
+    8
    ],
    "artifact": false,
-   "confidence": 0.55,
+   "confidence": 0.6,
    "_meta": {
     "backend": "sdk",
     "model": "claude-sonnet-5-5",
-    "latency_s": 2.76,
+    "latency_s": 40.46,
     "attempts": 1
    },
-   "raw_verdict": "held",
    "frames": [
     "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f1.jpg",
     "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f2.jpg",
     "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f3.jpg",
     "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f4.jpg",
     "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f5.jpg",
-    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f6.jpg"
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f6.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f7.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_f8.jpg",
+    "/home/hatem/pan2hack/engine/cache/cb8201a1-5246-4fbb-8501-15572a6bcbb1/output_zoom.jpg"
    ],
    "critic": "A"
   },
   "warehouse_hazard2": {
-   "trigger_seen": false,
-   "what_happened": "A forklift enters from the left carrying a pallet with a stack of boxes; in F4 the boxes on the forks look loose and tilted, in F5 they are spilling, and by F6 the boxes lie scattered on the floor.",
-   "end_state": "Boxes scattered and collapsed on the floor near the forklift",
+   "trigger_seen": true,
+   "what_happened": "A forklift reverses into the pallet stack beside it; the boxes tip off the pallet and by the later frames they lie collapsed in a pile of loose boxes and cardboard on the floor.",
+   "end_state": "Stack collapsed into a scattered pile of boxes on the floor next to the forklift",
    "verdict": "broke",
-   "severity": 1,
+   "severity": 2,
    "evidence_frames": [
-    4,
     5,
-    6
+    6,
+    7,
+    8
    ],
    "artifact": false,
-   "confidence": 0.72,
+   "confidence": 0.88,
    "_meta": {
     "backend": "sdk",
     "model": "claude-sonnet-5-5",
-    "latency_s": 3.79,
+    "latency_s": 42.07,
     "attempts": 1
    },
    "frames": [
@@ -82,26 +87,28 @@
     "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f3.jpg",
     "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f4.jpg",
     "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f5.jpg",
-    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f6.jpg"
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f6.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f7.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_f8.jpg",
+    "/home/hatem/pan2hack/engine/cache/77f9b092-7524-426e-8523-df2d84ed8013/output_zoom.jpg"
    ],
    "critic": "A"
   },
   "desk_raw": {
    "trigger_seen": false,
-   "what_happened": "The woman holds the coffee mug in her hand throughout, lowering it near the desk edge while she waves and then types, and no elbow strike on the mug is visible.",
-   "end_state": "Held in her hand at the bottom of the frame, upright and intact with coffee still inside",
+   "what_happened": "The woman holds the glass mug in her hand, lowers it toward the desk edge while waving, then keeps holding it near the bottom of the frame as she types; her elbow never strikes it.",
+   "end_state": "Upright, intact and still held in her hand at the bottom edge of the frame",
    "verdict": "held",
    "severity": 0,
    "evidence_frames": [
-    5,
-    6
+    8
    ],
    "artifact": false,
    "confidence": 0.85,
    "_meta": {
     "backend": "sdk",
     "model": "claude-sonnet-5-5",
-    "latency_s": 5.24,
+    "latency_s": 38.5,
     "attempts": 1
    },
    "frames": [
@@ -110,7 +117,10 @@
     "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f3.jpg",
     "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f4.jpg",
     "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f5.jpg",
-    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f6.jpg"
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f6.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f7.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_f8.jpg",
+    "/home/hatem/pan2hack/engine/cache/ec35049f-62c7-4417-a09e-31cfbd0e1d69/output_zoom.jpg"
    ],
    "critic": "A"
   },
@@ -118,79 +128,29 @@
  },
  "latencies": [
   [
-   "claude-opus-5-5",
+   "claude-sonnet-5-5",
    "sdk",
-   6.47
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   6.5
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   6.87
+   38.5
   ],
   [
    "claude-sonnet-5-5",
    "sdk",
-   2.76
+   40.46
   ],
   [
    "claude-sonnet-5-5",
    "sdk",
-   3.08
+   41.28
   ],
   [
    "claude-sonnet-5-5",
    "sdk",
-   3.79
+   42.07
   ],
   [
    "claude-sonnet-5-5",
    "sdk",
-   5.24
-  ],
-  [
-   "claude-sonnet-5-5",
-   "sdk",
-   0.9
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   2.47
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   1.45
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   1.62
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   3.16
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   3.63
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   2.42
-  ],
-  [
-   "claude-opus-5-5",
-   "sdk",
-   11.08
+   1.02
   ]
  ],
  "murphy": {

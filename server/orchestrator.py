@@ -3,7 +3,7 @@
     from server.orchestrator import run_scene
     run = await run_scene("photo.jpg", plan=None, priority="bench", playbook=None, critics=("A",))
 """
-import asyncio, hashlib, importlib, inspect, json, os, re, shutil, time, traceback, uuid
+import asyncio, hashlib, importlib, inspect, json, os, re, shutil, sys, time, traceback, uuid
 from pathlib import Path
 
 from PIL import Image
@@ -39,7 +39,9 @@ def _file_hash(p):
 async def _call(fn, *args, memo=None, **kw):
     """Call sync or async agent fn; optional disk memo keyed by `memo` (list of hashable parts)."""
     if memo is not None:
-        key = hashlib.sha256(json.dumps([fn.__module__, fn.__name__, memo], sort_keys=True, default=str).encode()).hexdigest()[:24]
+        ver = getattr(sys.modules.get(fn.__module__), "VERSION", None)  # QA L7: bump an agent's VERSION to drop its memo
+        parts = [fn.__module__, fn.__name__, memo] + ([ver] if ver is not None else [])
+        key = hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:24]
         f = AGENT_CACHE / f"{key}.json"
         if f.exists():
             try:
@@ -254,7 +256,7 @@ async def _clip(run: Run, arm: dict, critics=("A",), memo=True):
 def _new_arm(run, name, role, attack, prompt, seed, wave, k=0, hazard_id=None, level=None, critic_attack=None):
     a = {"arm": name, "role": role, "hazard_id": hazard_id or attack.get("id"), "attack_id": attack.get("id"),
          "k": k, "seed": seed, "level": level, "prompt": prompt, "wave": wave, "lint": lint(prompt), "status": "pending",
-         "attack_for_critic": {x: (critic_attack or attack).get(x) for x in ("watch", "trigger", "target", "id")}}
+         "attack_for_critic": {x: (critic_attack or attack).get(x) for x in ("watch", "trigger", "target", "id", "pin")}}
     run.d["arms"][name] = a
     return a
 
@@ -574,7 +576,7 @@ def _jha(run, attacks):
            "task": d.get("plan") or d.get("scene"), "scene": d.get("scene"), "domain": d.get("domain"),
            "photo": d.get("photo"), "headline_hazard": d.get("headline"),
            "method": (f"Each hazard is a cause-only prompt rendered by FastPAN2 from this photo on K={K} seeds; a blind critic "
-                      f"labels each clip broke/held/unclear from six frames. P(failure) uses Wilson 95% intervals over "
+                      f"labels each clip broke/held/unclear from eight frames plus a zoomed before/after crop. P(failure) uses Wilson 95% intervals over "
                       f"decided clips. Controls are tested against a placebo (an irrelevant attribute change) on the same "
                       f"seeds; effect = P(fail | placebo) - P(fail | fix), Newcombe 95% interval. VERIFIED: fix upper bound "
                       f"below placebo lower bound, or effect >= 2/3 with every baseline seed failing. REFUTED: the fix failed "
@@ -582,7 +584,7 @@ def _jha(run, attacks):
            "hazards": hazards, "controls": controls, "dose_response": d.get("dose"), "robustness": d.get("robustness"),
            "evaluation": d.get("evaluation"), "clips": d["clips_used"],
            "limits": ["Simulated outcomes from a video world model (FastPAN2), not observations.",
-                      "Verdicts are labelled by a vision-language critic from six frames; it can be wrong; 'unclear' clips are excluded from n.",
+                      "Verdicts are labelled by a vision-language critic from eight frames plus a zoom crop; it can be wrong; 'unclear' clips are excluded from n.",
                       f"Small samples (K={K} seeds per arm): intervals are wide by design and reported as such.",
                       "The world model ignores some attribute-only controls (lids, coatings); only position, attachment and barrier controls are tested.",
                       "Not a safety certification or a substitute for a competent person's assessment."]}
