@@ -24,3 +24,18 @@
   rendered. warehouse_04 hero: "steel cage" fix2 held 3/3. Fixer now prefers solid barrier/cage > relocation > heavy attachment.
 - Placebo sensitivity: warehouse_04 placebo (sticker) failed only 1/3 while baseline failed 3/3 on the same seeds, so the
   wording change alone moved PAN 2. That blocks VERIFIED (effect clause compares to placebo). Keep placebos to a short colour word.
+
+## Hero curation (14:58)
+- VERIFIED: hero-construction-v2 (site_169, ladder). Run headless with the new critic and fixer. Fix "Cage the ladder to the wall":
+  baseline 3/3, placebo 2/2 decided (1 unclear: PAN 2 morphed the ladder red), fix 0/3, effect +1.00 [+0.13, +1.00].
+  Every trial clip checked frame by frame. The cage is never drawn; the ladder simply doesn't fall. Adversarial: escalate defeats it 1/2.
+- VERIFIED: bench-142531-0ef0 (warehouse_01, far water pallets; L5 bench). Fix "Move pallets far from forklift lane":
+  baseline 3/3, placebo 3/3, fix 0/1 decided under the old critic. The new critic re-judges the fix as 0/2 decided (1 unclear).
+  By eye it is 0/3: the far row spills at 4.2-5.0 s in baseline and placebo, and stays put (or is removed) in all fix seeds.
+  It has no dose sweep or adversarial section (bench mode). runs/_heroes.json now points construction -> hero-construction-v2
+  and warehouse -> bench-142531-0ef0.
+- Not VERIFIED: hero-crates-v2 (warehouse_04). The placebo sticker wording failed only 1/3, the same as the first run because the clips
+  were cached. hero-paintcans (construction_02) was REFUTED twice: the cage and "unstacked bucket on the ground" were not rendered,
+  and the bucket fell 3/3 in every arm. Lesson: image-to-video starts from the photo, so a fix that contradicts frame 0
+  (a relocation) is usually ignored. What works is a fix that deletes the fragile wording ("leaning loosely", "unstrapped")
+  from the cause, while the photo stays plausible.
