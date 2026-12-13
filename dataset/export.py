@@ -401,6 +401,9 @@ def main():
             pub.append(rec)
     (web / "pairs.json").write_text(json.dumps(pub))
     m = metrics(recs, raw)
+    bp = root / "bench" / "metrics.json"
+    if bp.exists():
+        m["benchmark"] = json.load(open(bp))  # authoritative, verbatim
     (root / "web" / "report").mkdir(parents=True, exist_ok=True)
     (root / "web" / "report" / "metrics.json").write_text(json.dumps(m))
     # pairs for the report grid: same file via /dataset/pairs.json; also copy for standalone
