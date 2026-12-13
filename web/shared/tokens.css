@@ -1,0 +1,44 @@
+/* MURPHY design tokens — web/shared/tokens.css (owned by L3, import from any page)
+   <link rel="stylesheet" href="/shared/tokens.css"> */
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:block;src:url("/shared/fonts/plex-mono-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:block;src:url("/shared/fonts/plex-mono-500.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:block;src:url("/shared/fonts/plex-mono-600.woff2") format("woff2")}
+@font-face{font-family:"Anton";font-weight:400;font-display:block;src:url("/shared/fonts/anton-400.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:block;src:url("/shared/fonts/barlow-condensed-600.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:block;src:url("/shared/fonts/barlow-condensed-800.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("/shared/fonts/inter-400.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("/shared/fonts/inter-500.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("/shared/fonts/inter-600.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("/shared/fonts/inter-700.woff2") format("woff2")}
+
+:root{
+  /* colour */
+  --ink:#0D0D0F;        /* page */
+  --ink-2:#16161A;      /* raised surface */
+  --ink-3:#212127;      /* hairline on ink */
+  --ink-4:#34343C;      /* strong hairline */
+  --paper:#F2EEE6;      /* text on ink, paper cards */
+  --paper-2:#C9C5BD;    /* secondary text on ink */
+  --paper-ink:#1B1A18;  /* text on paper */
+  --amber:#FFB000;      /* Murphy */
+  --red:#FF3B30;        /* broke */
+  --green:#2BD576;      /* held */
+  --grey:#8A8A8F;       /* placebo, unclear, meta */
+  --red-wash:#3A1412;   /* diff removed bg */
+  --green-wash:#0F3320; /* diff added bg */
+  /* type */
+  --f-murphy:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-stamp:"Anton","Barlow Condensed",Impact,sans-serif;
+  --f-cond:"Barlow Condensed","Anton",sans-serif;
+  --f-ui:"Inter",system-ui,sans-serif;
+  /* motion: typing, pin drop, stamp. Nothing else. */
+  --thud:cubic-bezier(.2,1.6,.35,1);
+  --drop:cubic-bezier(.3,1.5,.5,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:var(--f-ui);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.f-murphy{font-family:var(--f-murphy)}
+.f-stamp{font-family:var(--f-stamp);text-transform:uppercase;letter-spacing:.02em}
+.f-cond{font-family:var(--f-cond);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tnum{font-variant-numeric:tabular-nums}

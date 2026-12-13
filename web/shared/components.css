@@ -1,0 +1,75 @@
+/* MURPHY shared components — stamp, pin, scoreboard, cursor, tape, diff, labels.
+   Needs tokens.css. Stamps look best with MurphyUI.injectInk() (components.js). */
+
+/* ---- amber cursor + typed line ---------------------------------------- */
+.cursor{display:inline-block;width:.6em;height:1.05em;background:var(--amber);vertical-align:-.16em;margin-left:.08em;animation:m-blink 1.06s steps(1) infinite}
+@keyframes m-blink{50%{opacity:0}}
+.typed{font-family:var(--f-murphy);white-space:pre-wrap}
+
+/* ---- hazard tape, thin dividers only ---------------------------------- */
+.tape{height:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,var(--ink) 10px 20px)}
+.tape--v{width:6px;height:auto}
+
+/* ---- small labels ------------------------------------------------------ */
+.kicker{font:600 13px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+.sim-label{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);border:1px solid var(--ink-4);padding:9px 12px}
+.sim-label b{color:var(--amber);font-weight:700}
+.badge{display:inline-block;font-family:var(--f-stamp);font-size:20px;line-height:1;letter-spacing:.08em;padding:6px 10px 5px;border:2px solid currentColor;color:var(--amber);text-transform:uppercase}
+.badge--live{color:var(--red)}
+.badge--grey{color:var(--grey)}
+
+/* ---- rubber stamp ------------------------------------------------------ */
+.stamp{--c:var(--red);--rot:-6deg;display:inline-block;font-family:var(--f-stamp);font-size:64px;line-height:.92;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:var(--c);
+  padding:.16em .3em .1em;border:.085em solid var(--c);border-radius:.12em;
+  box-shadow:inset 0 0 0 .05em var(--ink),inset 0 0 0 .085em var(--c);
+  background:rgba(13,13,15,.78);transform:rotate(var(--rot));filter:url(#m-ink);transform-origin:50% 50%}
+.stamp--broke,.stamp--broken{--c:var(--red)}
+.stamp--held,.stamp--verified{--c:var(--green)}
+.stamp--unclear,.stamp--inconclusive,.stamp--pending{--c:var(--grey)}
+.stamp--amber{--c:var(--amber)}
+.stamp--paper{background:transparent;box-shadow:inset 0 0 0 .05em var(--paper),inset 0 0 0 .085em var(--c)}
+.stamp.land{animation:m-thud .34s var(--thud) both}
+@keyframes m-thud{0%{opacity:0;transform:rotate(calc(var(--rot) - 5deg)) scale(2.6)}55%{opacity:1;transform:rotate(var(--rot)) scale(.94)}100%{opacity:1;transform:rotate(var(--rot)) scale(1)}}
+
+/* ---- numbered amber pin ------------------------------------------------ */
+.pin{--s:44px;position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) * -1.28) 0 0 calc(var(--s) / -2);pointer-events:none;z-index:3}
+.pin i{position:absolute;inset:0;border-radius:50% 50% 50% 0;background:var(--amber);transform:rotate(-45deg);box-shadow:0 0 0 3px var(--ink)}
+.pin b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--s) * .5)/1 var(--f-ui);color:var(--ink);font-variant-numeric:tabular-nums}
+.pin::after{content:"";position:absolute;left:50%;top:128%;width:calc(var(--s) * .5);height:calc(var(--s) * .16);margin:calc(var(--s) * -.08) 0 0 calc(var(--s) * -.25);border-radius:50%;background:rgba(13,13,15,.55)}
+.pin.drop{animation:m-drop .46s var(--drop) both}
+.pin.drop::after{animation:m-shadow .46s ease-out both}
+@keyframes m-drop{0%{opacity:0;transform:translateY(-140px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes m-shadow{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:none}}
+.pin--sm{--s:28px}
+.pin-chip{display:inline-grid;place-items:center;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--amber);color:var(--ink);font:700 1em/1 var(--f-ui);font-variant-numeric:tabular-nums}
+
+/* ---- flip scoreboard --------------------------------------------------- */
+.score{display:inline-flex;align-items:center;gap:14px;font-family:var(--f-stamp);font-size:30px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.score .side{display:inline-flex;align-items:center;gap:10px}
+.score .who--murphy{color:var(--amber)}
+.score .who--you{color:var(--paper)}
+.score .dot{width:.2em;height:.2em;background:var(--grey);border-radius:50%}
+.flip{position:relative;display:inline-block;width:1.25em;height:1.55em;font-size:1.25em;background:var(--ink-2);border:1px solid var(--ink-4);border-radius:.1em;perspective:6em;font-variant-numeric:tabular-nums}
+.flip span{position:absolute;inset:0;display:grid;place-items:center;color:var(--paper);padding-top:.06em}
+.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--ink);z-index:4}
+.flip .old{clip-path:inset(0 0 50% 0);transform-origin:50% 50%;z-index:3;background:var(--ink-2)}
+.flip.go .old{animation:m-flip .32s ease-in both}
+.flip.go .new{animation:m-flip-in .32s steps(1) both}
+@keyframes m-flip{to{transform:rotateX(-90deg)}}
+@keyframes m-flip-in{0%{clip-path:inset(50% 0 0 0)}100%{clip-path:none}}
+.score--xl{font-size:84px;gap:40px}
+.score--xl .side{gap:28px}
+
+/* ---- one-clause diff --------------------------------------------------- */
+.diff{font-family:var(--f-murphy);font-size:20px;line-height:1.6;color:var(--paper-2)}
+.diff del{color:var(--red);background:var(--red-wash);text-decoration:line-through;text-decoration-thickness:2px;padding:.08em .25em}
+.diff ins{color:var(--green);background:var(--green-wash);text-decoration:none;padding:.08em .25em}
+.diff ins.placebo{color:var(--paper);background:var(--ink-4)}
+
+/* ---- cause-only lint mark --------------------------------------------- */
+.lint{display:inline-flex;align-items:center;gap:5px;font:700 11px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1.5px solid currentColor;padding:3px 6px 3px 5px;border-radius:2px}
+.lint::before{content:"";width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translate(1px,-1px)}
+.lint--bad{color:var(--red)}
+.lint--bad::before{width:8px;height:8px;border:0;transform:none;background:linear-gradient(45deg,transparent 42%,currentColor 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,currentColor 42% 58%,transparent 58%)}
+
+@media (prefers-reduced-motion:reduce){.stamp.land,.pin.drop,.pin.drop::after,.flip.go .old,.flip.go .new{animation-duration:.01s}}
