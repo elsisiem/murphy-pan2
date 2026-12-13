@@ -427,7 +427,11 @@ def _dose_summary(run, att, levels, fix_role):
             return "held at every level tested" if held else "undetermined"
         first = fail[0]
         below = [lv for lv in order[:order.index(first)] if lv in held]
-        return (f"holds up to {below[-1]}, fails at {first}" if below else f"fails from {first}")
+        txt = f"holds up to {below[-1]}, fails at {first}" if below else f"fails from {first}"
+        later_held = [lv for lv in order[order.index(first) + 1:] if lv in held]
+        if later_held:
+            txt += f" (non-monotonic: held again at {', '.join(later_held)})"
+        return txt
     return {"hazard_id": att["id"], "levels": rows, "baseline_threshold": thresh("baseline"),
             "fix_threshold": thresh("fix"),
             "text": f"Without the fix: {thresh('baseline')}. With the fix: {thresh('fix')}."}

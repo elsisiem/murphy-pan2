@@ -191,7 +191,14 @@ async def _produce(key, image, prompt, seed, seconds, mode, priority):
         c = await _get_client()
         fid = await upload_once(image) if image else None
         try:
-            jid = await _eng.generate(prompt, seconds, seed, fid, mode, client=c)
+            for att in range(3):  # transient transport errors before the job exists are safe to retry
+                try:
+                    jid = await _eng.generate(prompt, seconds, seed, fid, mode, client=c)
+                    break
+                except httpx.TransportError:
+                    if att == 2:
+                        raise
+                    await asyncio.sleep(3)
         except RuntimeError as e:
             if "file" in str(e).lower() and image:  # stale file_id -> re-upload once
                 files = _jload(FILES_F, {}); files.pop(image_hash(image), None); _jsave(FILES_F, files)
@@ -206,7 +213,14 @@ async def _produce(key, image, prompt, seed, seconds, mode, priority):
     # slot is held for the whole job (Reactor counts concurrent generations)
     try:
         tmp = CACHE / "_jobs" / jid
-        out = await _eng.poll(jid, dest=tmp, client=c)
+        for att in range(4):  # the job keeps running server-side; re-poll by id
+            try:
+                out = await _eng.poll(jid, dest=tmp, client=c)
+                break
+            except (httpx.TransportError, httpx.HTTPStatusError):
+                if att == 3:
+                    raise
+                await asyncio.sleep(3)
     except BaseException:
         _bump(failed=1)
         raise
