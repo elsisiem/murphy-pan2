@@ -85,9 +85,10 @@ def _hero_photo(hid):
 def _row(d):
     return {"id": d["id"], "run_id": d["id"], "created": d.get("created"), "status": d.get("status"),
             "priority": d.get("priority"), "hero": d.get("hero"), "quick": d.get("quick"),
-            "tier": d.get("tier"), "score": d.get("score"), "domain": d.get("domain"), "scene": d.get("scene"),
+            "tier": d.get("tier"), "domain": d.get("domain"), "scene": d.get("scene"),
             "photo": d.get("photo"), "headline": d.get("headline"), "clips_used": d.get("clips_used"),
-            "concession": (d.get("concession") or {}).get("text"), "elapsed_s": d.get("elapsed_s"),
+            "K": d.get("K"), "jha": d.get("jha"), "elapsed_s": d.get("elapsed_s"),
+            "effect": ((d.get("fix") or {}).get("effect") or {}).get("effect"),
             "share": f"/runs/{d['id']}/share.mp4" if (RUNS / d["id"] / "share.mp4").exists() else None}
 
 
@@ -132,7 +133,8 @@ async def _launch(run, kw):
 
 def _start_run(photo, plan=None, priority="live", quick=False, user_fix=None, hero=None):
     run = orc.create(photo, plan or None, priority, quick, user_fix or None, hero)
-    kw = dict(critics=("A",), all_hazards=False, last_stand=True)
+    kw = dict(critics=("A",), **orc.defaults(priority, quick))
+    run.d["opts"].update(kw, critics=["A"])
     t = asyncio.get_running_loop().create_task(_launch(run, kw)); TASKS.add(t); t.add_done_callback(TASKS.discard)
     if priority in ("live", "hero"):
         set_current(run.id)
