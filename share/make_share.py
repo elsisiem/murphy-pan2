@@ -117,6 +117,7 @@ def make_share(run_id, root=None, hazard=None):
     recs = normalize(run, rd / "run.json", root)
     if hazard: recs = [r for r in recs if r["hazard_id"] == hazard] or recs
     recs.sort(key=lambda r: (r.get("tier") != "verified", not (r["arms"].get("fix") and r["arms"].get("placebo"))))
+    recs = [x for x in recs if all(x["arms"].get(a, {}).get("_vid") for a in ("hazard", "placebo", "fix"))] or recs
     r = recs[0]
     clips = [r["arms"][a]["_vid"] for a in ("hazard", "placebo", "fix")]
     labels = [{"failure": "broke", "success": "held"}.get(r["arms"][a]["label"], "unclear") for a in ("hazard", "placebo", "fix")]

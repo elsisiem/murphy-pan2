@@ -33,7 +33,7 @@ def find_video(arm, base):
     if not v:
         return None
     v = str(v).split("?")[0]
-    cands = [Path(v), base / v, base / "clips" / Path(v).name]
+    cands = [Path(v), base / v.lstrip("/"), base / Path(v).name, base / "clips" / Path(v).name]
     for c in cands:
         if c.is_file():
             return c
