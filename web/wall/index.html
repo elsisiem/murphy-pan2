@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murphy wall</title><link rel="stylesheet" href="/shared/tokens.css" onerror="this.remove()">
+<style>
+:root{--ink:#0D0D0F;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.4 Inter,system-ui,sans-serif;padding:20px}
+h1{margin:0 0 4px;font:800 48px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.say,.mono{font:14px "IBM Plex Mono",ui-monospace,monospace;color:var(--amber)}
+.tape{height:4px;margin:14px 0;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,var(--ink) 10px 20px)}
+a{color:inherit;text-decoration:none}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px solid;padding:2px 8px;font:800 20px "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.VERIFIED{color:var(--green)}.BROKEN{color:var(--red)}.INCONCLUSIVE{color:var(--grey)}.NONE{color:var(--amber)}
+</style>
+<style>
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.c{position:relative;background:#17171a;display:block}
+.c img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.c .stamp{position:absolute;top:10px;right:8px;background:rgba(13,13,15,.8)}
+.c .m{display:flex;justify-content:space-between;padding:8px 10px}
+</style></head><body>
+<h1>Everyone gets Murphy'd</h1><div class="say">Fifty tables. Zero survivors.</div><div class="tape"></div>
+<div id="g"></div><div class="mono" id="e"></div>
+<script>
+const tier=r=>(r.tier&&(r.tier.tier||r.tier)||'').toString().toUpperCase();
+const score=r=>{const s=r.score;if(s==null)return'';if(typeof s==='object')return 'MURPHY '+(s.murphy??'?')+' · YOU '+(s.you??s.user??'?');return 'Score '+s};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function load(){
+ try{const d=await (await fetch('/api/runs')).json();const L=Array.isArray(d)?d:(d.runs||[]);
+  $('g').innerHTML=L.map(r=>{const id=r.id||r.run_id,t=tier(r);
+   return '<a class="c" href="run.html?id='+encodeURIComponent(id)+'"><img loading="lazy" src="/runs/'+encodeURIComponent(id)+'/photo.jpg" alt="">'+
+   (t?'<span class="stamp '+esc(t)+'">'+esc(t)+'</span>':'')+'<div class="m"><span class="mono">'+esc(score(r))+'</span><span class="mono">'+esc(String(id).slice(0,8))+'</span></div></a>'}).join('')||'<div class="mono">Nothing yet. Show me a place.</div>';
+ }catch(e){$('e').textContent='Could not load runs.'}}
+function $(i){return document.getElementById(i)}
+load();setInterval(load,10000);
+</script></body></html>

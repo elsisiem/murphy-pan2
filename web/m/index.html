@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Murphy</title>
+<link rel="stylesheet" href="/shared/tokens.css" onerror="this.remove()">
+<style>
+:root{--ink:#0D0D0F;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.4 Inter,system-ui,sans-serif;min-height:100dvh;padding:20px 18px 40px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font:800 44px/1 "Barlow Condensed","Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.say{font:15px "IBM Plex Mono",ui-monospace,monospace;color:var(--amber)}
+.say:after{content:"";display:inline-block;width:.6em;height:1em;background:var(--amber);margin-left:4px;vertical-align:-2px;animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+.hint{color:var(--grey);font:14px "IBM Plex Mono",ui-monospace,monospace}
+.cam{display:flex;align-items:center;justify-content:center;min-height:150px;border:3px solid var(--amber);color:var(--amber);font:800 34px "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;background:transparent}
+.cam:active{background:var(--amber);color:var(--ink)}
+.cam input{position:absolute;width:1px;height:1px;opacity:0}
+.cropwrap{display:none;flex-direction:column;gap:8px}
+canvas{width:100%;touch-action:none;background:#000;display:block;border:1px solid var(--grey)}
+.small{font-size:12px;color:var(--grey)}
+textarea{width:100%;background:#17171a;color:var(--paper);border:1px solid var(--grey);padding:12px;font:16px Inter,sans-serif;border-radius:0;resize:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--grey);background:transparent;color:var(--paper);padding:10px 14px;font:14px Inter,sans-serif;border-radius:0}
+.chip.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.send{min-height:64px;border:0;background:var(--amber);color:var(--ink);font:800 28px "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;display:none}
+.send:disabled{opacity:.5}
+.done{display:none;flex-direction:column;gap:14px}
+.done a{color:var(--amber);font:14px "IBM Plex Mono",monospace;word-break:break-all}
+.err{color:var(--red);font:14px "IBM Plex Mono",monospace;min-height:1em}
+.tape{height:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,var(--ink) 10px 20px)}
+</style></head><body>
+<div class="tape"></div>
+<h1>Murphy</h1>
+<div class="say" id="say">Show me a place.</div>
+<label class="cam" id="cam">Take photo<input id="file" type="file" accept="image/*" capture="environment"></label>
+<div class="hint">Sideways. Step back. Keep the floor in frame.</div>
+<div class="cropwrap" id="cropwrap">
+  <canvas id="cv"></canvas>
+  <div class="small">Drag to move the 16:9 crop.</div>
+  <textarea id="plan" rows="2" maxlength="300" placeholder="Optional: how would you protect this place?"></textarea>
+  <div class="chips" id="chips"></div>
+</div>
+<button class="send" id="send">Send</button>
+<div class="err" id="err" role="alert"></div>
+<div class="done" id="done">
+  <h1>Look at the big screen.</h1>
+  <a id="wl" href="#">Watch it here</a>
+  <button class="chip" id="again">New photo</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const SC=["Murphy's choice","I'm in a hurry","Earthquake","A cat shows up"];
+let img=null,sel=null,cy=0.5,cx=0.5,drag=null;
+const cv=$('cv'),ctx=cv.getContext('2d');
+SC.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s;
+ b.onclick=()=>{sel=sel===s?null:s;[...$('chips').children].forEach(c=>c.classList.toggle('on',c.textContent===sel))};$('chips').appendChild(b)});
+// crop rect in image px
+function rect(){const W=img.width,H=img.height,ar=16/9;let w,h;
+ if(W/H>ar){h=H;w=H*ar}else{w=W;h=W/ar}
+ return{w,h,x:(W-w)*cx,y:(H-h)*cy}}
+function draw(){const r=rect();cv.width=Math.min(1248,Math.round(r.w));cv.height=Math.round(cv.width*9/16);
+ ctx.drawImage(img,r.x,r.y,r.w,r.h,0,0,cv.width,cv.height)}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const u=URL.createObjectURL(f);const i=new Image();
+ i.onload=()=>{img=i;cx=cy=.5;$('cropwrap').style.display='flex';$('send').style.display='block';$('cam').firstChild.textContent='Retake';draw();$('say').textContent='Oh, this is nice.'};
+ i.src=u};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,cx,cy};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag||!img)return;const r=rect(),k=cv.getBoundingClientRect().width/r.w;
+ const sx=img.width-r.w,sy=img.height-r.h;
+ if(sx>0)cx=Math.min(1,Math.max(0,drag.cx-(e.clientX-drag.x)/k/sx));
+ if(sy>0)cy=Math.min(1,Math.max(0,drag.cy-(e.clientY-drag.y)/k/sy));draw()});
+cv.addEventListener('pointerup',()=>drag=null);
+$('send').onclick=async()=>{
+ $('err').textContent='';$('send').disabled=true;$('send').textContent='Sending';
+ try{
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+  const fd=new FormData();fd.append('photo',blob,'photo.jpg');
+  let plan=$('plan').value.trim();if(sel)plan=(plan?plan+' ':'')+'[scenario: '+sel+']';
+  fd.append('plan',plan);
+  const r=await fetch('/api/runs',{method:'POST',body:fd});if(!r.ok)throw new Error('upload '+r.status);
+  const j=await r.json();const id=j.id||j.run_id;if(!id)throw new Error('no run id');
+  const q=await fetch('/api/stage/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+  if(!q.ok)throw new Error('queue '+q.status);
+  document.querySelectorAll('.cam,.hint,.cropwrap,.send,.say').forEach(e=>e.style.display='none');
+  $('done').style.display='flex';$('wl').href='/wall/run.html?id='+encodeURIComponent(id);$('wl').textContent='Your run: /wall/run.html?id='+id;
+ }catch(e){$('err').textContent='Failed: '+e.message+'. Try again.';$('send').disabled=false;$('send').textContent='Send'}};
+$('again').onclick=()=>location.reload();
+</script></body></html>
