@@ -2,7 +2,7 @@
 
 Photograph a real place. Estimate how it fails, and prove which fix prevents it. Built on PAN 2 / FastPAN2 (IFM) via Reactor, at the IFM PAN 2 World Model Build Day, SF, 13 Dec 2026.
 
-- Demo video and deck: see the GitHub release assets.
+- Live app: https://murphy-pan2.fly.dev/stage/ · Demo video: https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_demo.mp4 · Deck: https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_deck.pdf
 - Run: `tools/server.sh start` (FastAPI on :9790), then open /stage, /m, /wall, /report and /dataset. Keys go in ../.env (REACTOR_API_KEY, ANTHROPIC_API_KEY).
 - Headless: `python -m server.run_headless <photo> [--quick]`. Benchmark: `python -m bench.run_bench`.
 
@@ -56,11 +56,11 @@ Safety leads already file a Job Hazard Analysis (JHA) before risky work: hazards
 - **Built by:** one person directing a fleet of Claude Code agents, each lane owning one part of the system.
 
 ## Links
-- Live app: https://fishing-watching-performer-biotechnology.trycloudflare.com (trycloudflare tunnel, live during judging)
-- Live stage, hero replay: https://fishing-watching-performer-biotechnology.trycloudflare.com/stage/?run=hero-construction-v2
-- Benchmark report: https://fishing-watching-performer-biotechnology.trycloudflare.com/report/
-- JHA for the hero run: https://fishing-watching-performer-biotechnology.trycloudflare.com/wall/jha.html?id=hero-construction-v2
-- Dataset: https://fishing-watching-performer-biotechnology.trycloudflare.com/dataset/
-- Demo video (86 s): https://fishing-watching-performer-biotechnology.trycloudflare.com/runs/_deck/murphy_demo.mp4
-- Pitch deck: https://fishing-watching-performer-biotechnology.trycloudflare.com/runs/_deck/ (PDF: https://fishing-watching-performer-biotechnology.trycloudflare.com/runs/_deck/murphy_deck.pdf)
-- Repo: <GITHUB_REPO_URL>
+- Live app: https://murphy-pan2.fly.dev/stage/
+- Full analysis (VERIFIED hero run): https://murphy-pan2.fly.dev/stage/?run=hero-construction-v2
+- Benchmark report: https://murphy-pan2.fly.dev/report/
+- Job Hazard Analysis for the hero run: https://murphy-pan2.fly.dev/wall/jha.html?id=hero-construction-v2
+- Demo video (86 s, narrated): https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_demo.mp4
+- Pitch deck (PDF): https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_deck.pdf
+- X post: https://x.com/elsisiem/status/2132275727680798807
+- Repo: https://github.com/elsisiem/murphy-pan2
