@@ -2,7 +2,7 @@
    Paper ground, ink, hairline rules, one signal orange. No blur, no glow, no gradients, square corners. */
 :root{
   --ink:#F3F0E8;--ink-2:#FBFAF6;--ink-3:#D9D5CA;--ink-4:#8E8A80;--paper:#15140F;--paper-2:#55524A;--paper-ink:#F3F0E8;
-  --amber:#D9480F;--red:#B42318;--green:#1B7A43;--grey:#77736A;--red-wash:#F6DAD4;--green-wash:#D9ECDD;
+  --amber:#D9480F;--red:#D9480F;--green:#15140F;--grey:#77736A;--red-wash:#EFE9DD;--green-wash:#E7E3D8;
   --rule:rgba(21,20,15,.16);--rule-2:rgba(21,20,15,.55);--line:rgba(21,20,15,.14);
   --sheet:#FBFAF6;--g-r-sm:0px;--g-r:0px;--g-r-lg:0px;
 }

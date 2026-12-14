@@ -19,10 +19,10 @@ prediction (`pan2_predicted`) so caption/video disagreement can be studied. `tie
 verified / inconclusive / broken.
 
 ## Current contents
-9 scenes, 21 hazards, 56 clips. Break rate 15/21 (71.4%);
-fix averted 9/12 (75.0%); placebo averted 2/12 (16.7%);
-verified 7/12 (58.3%); critic A/B agreement 37/42 (88.1%).
-Multi-seed (K seeds per arm, Wilson 95% intervals), 2 runs: P(failure | baseline) 1.00 [0.34, 1.00] (2/2); P(failure | placebo) 1.00 [0.34, 1.00] (2/2); P(failure | fix) 0.50 [0.10, 0.91] (1/2); effect +0.50 [-0.27, +0.91]; critic A/B Cohen's kappa n/a (n=0).
+22 scenes, 70 hazards, 119 clips. Break rate 38/65 (58.5%);
+fix averted 14/22 (63.6%); placebo averted 6/23 (26.1%);
+verified 5/23 (21.7%); critic A/B agreement 45/58 (77.6%).
+Multi-seed (K seeds per arm, Wilson 95% intervals), 21 runs: P(failure | baseline) 0.88 [0.76, 0.94] (49/56); P(failure | placebo) 0.67 [0.54, 0.78] (37/55); P(failure | fix) 0.37 [0.26, 0.49] (24/65); effect +0.30 [+0.12, +0.46]; critic A/B Cohen's kappa n/a (n=0).
 
 ## Intended use
 Failure prediction, reward models for physical outcomes, and testing whether a vision-language
