@@ -11,11 +11,13 @@
 @font-face{font-family:Inter;src:url(fonts/inter-700.woff2) format("woff2");font-weight:700}
 @font-face{font-family:Plex;src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400}
 @font-face{font-family:Plex;src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500}
-:root{--ink:#0D0D0F;--ink2:#18181C;--line:#2A2A30;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F;--dim:#A6A39C}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800}
+:root{--ink:#F3F0E8;--ink2:#FBFAF6;--line:#D9D5CA;--paper:#15140F;--amber:#D9480F;--red:#B42318;--green:#1B7A43;--grey:#77736A;--dim:#55524A}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#000;color:var(--paper);font-family:Inter,system-ui,sans-serif;font-feature-settings:"tnum" 1}
+html,body{background:#E6E2D8;color:var(--paper);font-family:Inter,system-ui,sans-serif;font-feature-settings:"tnum" 1}
 .deck{position:relative}
-.slide{width:1920px;height:1080px;background:var(--ink);position:relative;overflow:hidden;padding:96px 120px 110px}
+.slide{width:1920px;height:1080px;background:var(--ink);border-top:6px solid var(--paper);position:relative;overflow:hidden;padding:96px 120px 110px}
 @media screen{
   body{overflow:hidden;height:100vh}
   .slide{position:fixed;top:50%;left:50%;display:none}
@@ -29,14 +31,14 @@ html,body{background:#000;color:var(--paper);font-family:Inter,system-ui,sans-se
   .nav{display:none}
 }
 /* chrome */
-.tape{position:absolute;left:0;right:0;bottom:64px;height:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px);opacity:.85}
-.foot{position:absolute;left:120px;right:120px;bottom:22px;display:flex;justify-content:space-between;font:500 20px/1.4 Plex,monospace;color:var(--grey);letter-spacing:.04em}
+.tape{display:none;position:absolute;left:0;right:0;bottom:64px;height:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px);opacity:.85}
+.foot{border-top:1px solid var(--paper);padding-top:10px;position:absolute;left:120px;right:120px;bottom:22px;display:flex;justify-content:space-between;font:500 20px/1.4 Plex,monospace;color:var(--grey);letter-spacing:.04em}
 .foot b{color:var(--paper);font-weight:500}
 .cursor{display:inline-block;width:.55em;height:1em;background:var(--amber);vertical-align:-.12em;margin-left:.12em}
 @media screen{.cursor{animation:blink 1.06s steps(1) infinite}}
 @keyframes blink{50%{opacity:0}}
 .kicker{font:500 24px/1.2 Plex,monospace;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
-h1,h2,.display{font-family:Anton,"Barlow Condensed",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+h1,h2,.display{font-family:"Barlow Condensed",Anton,Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
 h2{font-size:92px;margin-bottom:40px}
 h2 em,h1 em{font-style:normal;color:var(--amber)}
 p.lead{font-size:34px;line-height:1.4;color:var(--paper);max-width:1300px}
@@ -44,7 +46,7 @@ p.lead{font-size:34px;line-height:1.4;color:var(--paper);max-width:1300px}
 .small{font-size:22px;color:var(--grey);line-height:1.45}
 .src{position:absolute;left:120px;bottom:88px;font:400 17px/1.4 Plex,monospace;color:var(--grey)}
 /* stamps */
-.stamp{display:inline-block;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em;border:5px solid currentColor;padding:6px 18px 2px;transform:rotate(-6deg);line-height:1}
+.stamp{display:inline-block;font-family:Plex,monospace;font-weight:500;font-size:28px!important;text-transform:uppercase;letter-spacing:.12em;border:2px solid currentColor;padding:8px 14px;transform:none;line-height:1}
 .st-red{color:var(--red)}.st-green{color:var(--green)}.st-grey{color:var(--grey)}.st-amber{color:var(--amber)}
 /* slide 1 */
 .s-hook{display:flex;flex-direction:column;justify-content:center}
@@ -78,14 +80,14 @@ p.lead{font-size:34px;line-height:1.4;color:var(--paper);max-width:1300px}
 .diff .to{color:var(--green)}
 /* how */
 .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:10px}
-.box{border:2px solid var(--line);background:var(--ink2);padding:26px 24px 60px;min-height:330px;position:relative}
+.box{border:1px solid var(--paper);background:var(--ink2);padding:20px 16px 44px;min-height:300px;position:relative}
 .box .n{font:500 20px/1.4 Plex,monospace;color:var(--amber)}
-.box h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:44px;margin:16px 0 12px;line-height:1}
-.box p{font-size:22px;line-height:1.45;color:var(--dim)}
+.box h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:38px;margin:16px 0 12px;line-height:1}
+.box p{font-size:19px;line-height:1.35!important;line-height:1.45;color:var(--dim)}
 .box .who{position:absolute;bottom:20px;left:24px;font:400 17px/1 Plex,monospace;color:var(--grey)}
-.box:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:18px;height:3px;background:var(--amber)}
-.told{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:30px}
-.told div{border-top:4px solid var(--grey);padding-top:14px;font:400 21px/1.45 Plex,monospace;color:var(--paper)}
+.box:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:14px;height:3px;background:var(--amber)}
+.told{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:22px}
+.told div{border-top:4px solid var(--grey);padding-top:12px;font:400 18px/1.4 Plex,monospace;color:var(--paper)}
 .told div b{display:block;font:600 18px/1 Inter;letter-spacing:.12em;color:var(--grey);margin-bottom:10px;text-transform:uppercase}
 .told .t1{border-color:var(--amber)}.told .t3{border-color:var(--green)}
 /* pins */
@@ -116,7 +118,7 @@ p.lead{font-size:34px;line-height:1.4;color:var(--paper);max-width:1300px}
 .pair figure{position:relative}
 .pair img{width:100%;display:block}
 .pair figcaption{position:absolute;left:14px;top:14px}
-.pair .stamp{font-size:34px;background:rgba(13,13,15,.75)}
+.pair .stamp{font-size:34px;background:rgba(243,240,232,.88)}
 pre.code{background:var(--ink2);border:2px solid var(--line);padding:22px 26px;font:400 17px/1.5 Plex,monospace;color:var(--dim);white-space:pre-wrap;margin-top:24px}
 pre.code b{color:var(--amber);font-weight:500}
 /* users */
@@ -138,7 +140,7 @@ pre.code b{color:var(--amber);font-weight:500}
 .close .url{font:500 30px/1.4 Plex,monospace;color:var(--amber);margin-top:40px;word-break:break-all}
 .close .qr{background:var(--paper);padding:24px}
 .close .qr img{width:100%;display:block}
-.nav{position:fixed;right:18px;bottom:14px;font:400 13px/1 Plex,monospace;color:#555;z-index:9}
+.nav{color:var(--grey)!important;position:fixed;right:18px;bottom:14px;font:400 13px/1 Plex,monospace;color:#555;z-index:9}
 
 /* v3 additions */
 .est{display:flex;flex-direction:column;gap:6px;justify-self:stretch}
@@ -222,13 +224,15 @@ table.jha td.num{font:500 22px/1.4 Plex,monospace;color:var(--paper);white-space
 <!-- 4 METHOD -->
 <section class="slide">
   <div class="kicker">03 · Method</div>
-  <h2 style="font-size:80px">Propose, simulate, judge blind,<br><em>estimate with a control.</em></h2>
-  <div class="pipe">
-    <div class="box"><div class="n">01</div><h3>Hazards</h3><p>A planner reads the photo and writes three cause-only prompts: actor, violent trigger, named fragile fact. A lint rejects outcome words.</p><div class="who">claude-opus-5-5</div></div>
-    <div class="box"><div class="n">02</div><h3>Monte Carlo</h3><p>PAN 2 rolls each cause forward from the photo on K = 3 seeds, live and in the benchmark. P(failure) with a Wilson 95% interval.</p><div class="who">reactor/fast-pan2</div></div>
-    <div class="box"><div class="n">03</div><h3>Blind critics</h3><p>Eight frames only: no prompt, no caption, no arm. Failed / held / unclear with cited frames. Two models; Cohen's κ.</p><div class="who">sonnet-5-5 + opus-5-5</div></div>
-    <div class="box"><div class="n">04</div><h3>Controls</h3><p>One changed fact (elimination, engineering, administrative) and a placebo that changes only colour or label, on the same seeds.</p><div class="who">claude-opus-5-5</div></div>
-    <div class="box"><div class="n">05</div><h3>Stress</h3><p>Dose–response sweep of trigger intensity, then an adversarial search for new causes that defeat the control.</p><div class="who">→ JHA report</div></div>
+  <h2 style="font-size:72px;margin-bottom:28px">Propose, simulate, judge blind,<br><em>estimate with a control.</em></h2>
+  <div class="pipe" style="grid-template-columns:repeat(7,1fr);gap:14px">
+    <div class="box"><div class="n">M1</div><h3>Cause-only prompt</h3><p>Planner reads the photo, writes actor + trigger + fragile fact. PAN 2 is told the cause, never the outcome; a lint rejects outcome words.</p><div class="who">claude-opus-5-5</div></div>
+    <div class="box"><div class="n">M2</div><h3>K seeds</h3><p>Monte Carlo rollouts from one photo, K = 3 seeds per arm. P(failure) with a Wilson 95% interval.</p><div class="who">reactor/fast-pan2</div></div>
+    <div class="box"><div class="n">M3</div><h3>Blind critics + CV gate</h3><p>Eight frames only, never the prompt or arm. Failed / held / unclear with cited frames; two models, Cohen's κ; CV gate drops broken clips.</p><div class="who">sonnet + opus</div></div>
+    <div class="box"><div class="n">M4</div><h3>Placebo-controlled trial</h3><p>Baseline / placebo / fix on the same seeds. One changed fact vs a colour-or-label placebo. Effect = P(placebo) − P(fix).</p><div class="who">Wilson CIs</div></div>
+    <div class="box"><div class="n">M5</div><h3>Dose sweep</h3><p>Trigger intensity mild → severe: fix strength vs failure rate.</p><div class="who">dose–response</div></div>
+    <div class="box"><div class="n">M6</div><h3>Adversarial</h3><p>Search for new causes that defeat the control: does the fix survive a harder push?</p><div class="who">escalate + flank</div></div>
+    <div class="box"><div class="n">M7</div><h3>OSHA JHA</h3><p>Job Hazard Analysis PDF: each control, its hierarchy level and measured effect vs placebo.</p><div class="who">→ PDF</div></div>
   </div>
   <div class="told">
     <div class="t1"><b>Told PAN 2 (cause only)</b>A strong jolt shakes the scaffold, and the bamboo poles slam into the aluminium ladder leaning loosely against the wooden plank by the right window. The camera stays where it is.</div>

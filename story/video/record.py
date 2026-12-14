@@ -18,7 +18,7 @@ import websocket
 HERE = Path(__file__).resolve().parent
 FONTS = HERE.parent / "deck" / "fonts"   # woff2 not loadable by PIL; fall back to DejaVu
 W, H = 1920, 1080
-INK, PAPER, AMBER = (13, 13, 15), (242, 238, 230), (255, 176, 0)
+INK, PAPER, AMBER = (21, 20, 15), (243, 240, 232), (217, 72, 15)
 
 
 def font(size, bold=False):
@@ -84,15 +84,15 @@ class Tab:
 
 
 def card(text, sub=""):
-    im = Image.new("RGB", (W, H), INK)
+    im = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(im)
     f1, f2 = font(88, True), font(38)
     y = max(120, H // 2 - 80 - 30 * (sub.count("\n") + 1 if sub else 0))
     for line in text.split("\n"):
-        d.text((140, y), line, font=f1, fill=PAPER)
+        d.text((140, y), line, font=f1, fill=INK)
         y += 104
     for i, line in enumerate(sub.split("\n") if sub else []):
-        d.text((140, y + 30), line, font=f2, fill=AMBER if i == 0 else PAPER)
+        d.text((140, y + 30), line, font=f2, fill=AMBER if i == 0 else INK)
         y += 54
     d.rectangle((140, y + 110, 180, y + 160), fill=AMBER)  # the cursor block
     return im
@@ -109,7 +109,7 @@ def caption(im, text):
         size -= 2; f = font(size)
     tw = d.textlength(text, font=f)
     x, y = (W - tw) / 2, H - 230
-    d.rectangle((x - 28, y - 18, x + tw + 28, y + 58), fill=(13, 13, 15, 220))
+    d.rectangle((x - 28, y - 18, x + tw + 28, y + 58), fill=(21, 20, 15, 235))
     d.rectangle((x - 28, y - 18, x - 20, y + 58), fill=AMBER)
     d.text((x, y), text, font=f, fill=PAPER)
     return im
