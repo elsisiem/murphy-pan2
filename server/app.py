@@ -15,7 +15,7 @@ RUNS = orc.RUNS
 WEB = REPO / "web"
 STAGE_F = RUNS / "_stage.json"
 HEROES_F = RUNS / "_heroes.json"
-PHOTOS = Path("/home/hatem/pan2hack/tests/photos")
+PHOTOS = Path(__file__).resolve().parents[1] / "scenes" / "hero"
 DEFAULT_HEROES = {
     "construction": {"label": "Construction site", "photo": str(PHOTOS / "site_169.jpg")},
     "warehouse": {"label": "Loading dock", "photo": str(PHOTOS / "warehouse_169.jpg")},

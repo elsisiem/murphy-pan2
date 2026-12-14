@@ -1,11 +1,11 @@
 """Re-judge the hand-labelled audit clips with the current agents/critic.py and compare (QA L7).
-Run from repo root: /home/hatem/pan2hack/venv/bin/python runs/_qa/rejudge.py"""
+Run from repo root: python bench/qa/rejudge.py"""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, ".")
 from agents import critic
-R = Path("runs"); L = json.load(open(R / "_qa/labels.json"))
+R = Path("runs"); Q = Path(__file__).resolve().parent; L = json.load(open(Q / "labels.json"))
 def job(key):
     rid, arm = key.split("/")
     d = json.load(open(R / rid / "run.json"))["arms"][arm]
@@ -30,6 +30,6 @@ for key, old, oldraw, pan2, new in res:
     out.append({"clip": key, "truth": L[key][0], "note": L[key][1], "critic_old": old, "critic_old_raw": oldraw,
                 "critic_new": new.get("verdict"), "critic_new_raw": new.get("raw_verdict"), "conf_new": new.get("confidence"),
                 "pan2": pan2, "new_what": new.get("what_happened")})
-json.dump(out, open(R / "_qa/rejudge.json", "w"), indent=1)
+json.dump(out, open(Q / "rejudge.json", "w"), indent=1)
 for o in out:
     print(f"{o['clip']:40s} truth={o['truth']:5s} old={o['critic_old']}/{o['critic_old_raw']} new={o['critic_new']}/{o['critic_new_raw']} c={o['conf_new']} pan2={o['pan2']}")

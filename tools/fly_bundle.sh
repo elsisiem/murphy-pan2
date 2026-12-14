@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Build the Fly.io deploy context in murphy/.flyctx (hardlinks, mirrors /home/hatem/pan2hack layout).
+# Build the Fly.io deploy context in .flyctx (hardlinks). Stored runs reference absolute clip paths, so the image mirrors /home/hatem/pan2hack.
 # Usage: tools/fly_bundle.sh && cd .flyctx && flyctl deploy --remote-only
 set -e
-cd /home/hatem/pan2hack/murphy
+cd "$(dirname "$0")/.."
 CTX=.flyctx; R=$CTX/home/hatem/pan2hack; M=$R/murphy
 rm -rf $CTX; mkdir -p $M/runs $M/scenes $M/story $M/dataset $R/engine $R/tests
 cp Dockerfile fly.toml $CTX/
 printf '**/__pycache__\n**/*.pyc\n' > $CTX/.dockerignore
 for d in agents gateway server share cli web tools; do cp -al $d $M/; done
-cp -rl scenes/img scenes/*.json $M/scenes/
+cp -rl scenes/img scenes/hero scenes/*.json $M/scenes/
+mkdir -p $M/engine && cp -l engine/pan.py $M/engine/
 cp -rl story/deck $M/story/
 cp -l dataset/*.md dataset/*.py dataset/*.jsonl $M/dataset/ 2>/dev/null || true; [ -z "$MINIMAL" ] && cp -rl dataset/images $M/dataset/ || true
 cp -rl runs/_*.json $M/runs/

@@ -1,6 +1,6 @@
 """Unattended demo-video recorder: one headless Chromium, one tab, CDP screenshots -> mp4.
 
-  /home/hatem/pan2hack/venv/bin/python -I story/video/record.py --run <hero_run_id> [--base http://127.0.0.1:9790]
+  python -I story/video/record.py --run <hero_run_id> [--base http://127.0.0.1:9790]
         [--shots story/video/shots.json] [--out story/video/murphy_demo.mp4] [--fps 24]
 
 Each shot = {"url": "/stage/?run={RUN}&speed=2", "seconds": 10, "caption": "...", "card": optional title text,

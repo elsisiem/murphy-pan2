@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Murphy server on 127.0.0.1:9790. Usage: tools/server.sh start|stop|restart|status
-cd /home/hatem/pan2hack/murphy || exit 1
-PY=/home/hatem/pan2hack/venv/bin/python
+cd "$(dirname "$0")/.." || exit 1
+PY=${PY:-$(realpath -s ../venv/bin/python 2>/dev/null)}; [ -x "$PY" ] || PY=python3
 LOG=runs/_server.log; PIDF=runs/_server.pid
 mkdir -p runs
 status() { if [ -f $PIDF ] && kill -0 "$(cat $PIDF)" 2>/dev/null; then echo "running pid $(cat $PIDF)"; curl -s -m 3 http://127.0.0.1:9790/api/health; echo; else echo stopped; return 1; fi; }

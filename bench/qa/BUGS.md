@@ -1,4 +1,4 @@
-# Bug-bash, QA lane L7 (2026-12-13 14:55). Screenshots in runs/_qa/*.png (chromium headless, 1920x1080; /m at 390x844)
+# Bug-bash, QA lane L7 (2026-12-13 14:55). Screenshots in bench/qa/*.png (chromium headless, 1920x1080; /m at 390x844)
 
 ## P1 (visible in the demo)
 1. /report is stale and contradicts itself. The header says "3 scenes · 16 clips · updated 14:25:11", and the headline cards

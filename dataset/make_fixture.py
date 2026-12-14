@@ -1,7 +1,7 @@
 """Hand-built fixture in SCOPE shapes from real clips -> dataset/fixture/*.json (use: export.py --extra dataset/fixture/*.json)."""
 import json, glob, random
 from pathlib import Path
-R = Path("/home/hatem/pan2hack"); out = Path(__file__).parent / "fixture"; out.mkdir(exist_ok=True)
+R = Path(__file__).resolve().parents[1]; out = Path(__file__).parent / "fixture"; out.mkdir(exist_ok=True)
 clips = sorted(glob.glob(str(R / "engine/cache/*/output.mp4")))
 photos = {"construction": "site_169.jpg", "warehouse": "warehouse_169.jpg", "office": "desk_169.jpg"}
 random.seed(4)

@@ -22,7 +22,7 @@ Every LLM call goes through `llm.call_json(model, system, user_text, images, sch
 `persona.py` was removed (SCOPE v3: no character, no jokes).
 
 ## Smoke test, 13 Dec, SDK backend
-`/home/hatem/pan2hack/venv/bin/python -m agents.smoke [murphy|critic|fixer|jha|all]` → `agents/smoke_out.json`
+`python -m agents.smoke [murphy|critic|fixer|jha|all]` → `agents/smoke_out.json`
 - **Hazard ID** (site, warehouse, desk): 3 distinct targets each, all lint-clean, 27–35 words, `fragile_fact` an exact substring. Latency **6.5–6.9 s** with fast mode (8–14 s without).
 - **Critic A** on existing clips, against the verdicts recorded in RESULTS.md: site_hazard broke ✓, warehouse_hazard2 broke ✓, desk_raw held ✓, site_fix held ✓. Confidence on the two site clips sits at 0.55–0.7, so a run can occasionally flip one to `unclear`; `raw_verdict` is kept when that happens. Latency **2–4 s** alone, 6–8 s with 8 calls in parallel. Medium effort gave no gain.
 - **label_caption**: about 1 s. **Fixer**: 1.5–2.5 s; the kind switch after a failed fix is OK; the user fix "put a net under it" becomes barrier/engineering. **Reattack**: 2.6–3.6 s and contains the fix verbatim. **Dose sweep**: one call, about 3 s. **JHA**: about 11 s on `runs/e2e-site-1`.

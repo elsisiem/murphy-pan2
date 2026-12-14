@@ -2,7 +2,7 @@
 
 call_json(model, system, user_text, images, schema, effort="low") -> dict
 
-Backend 1 (ANTHROPIC_API_KEY in env or /home/hatem/pan2hack/.env): anthropic SDK,
+Backend 1 (ANTHROPIC_API_KEY in env or .env): anthropic SDK,
 structured outputs via output_config.format json_schema, effort in output_config.
 No temperature, no prefill, no thinking config.
 
@@ -24,7 +24,8 @@ import threading
 import time
 from pathlib import Path
 
-ENV_FILE = Path("/home/hatem/pan2hack/.env")
+_REPO = Path(__file__).resolve().parents[1]
+ENV_FILE = next((f for f in (_REPO / ".env", _REPO.parent / ".env") if f.exists()), _REPO / ".env")
 
 # role -> model. Override any with env MURPHY_MODEL_<ROLE>=...
 MODELS = {

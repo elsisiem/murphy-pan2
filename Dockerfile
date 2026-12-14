@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 RUN pip install --no-cache-dir fastapi "uvicorn[standard]" httpx pillow anthropic opencv-python-headless \
     imageio-ffmpeg sse-starlette qrcode python-multipart numpy
-# The code uses absolute /home/hatem/pan2hack paths; mirror that layout in the image.
+# Stored run files reference absolute clip paths from the original machine; the image mirrors that layout.
 COPY home /home
 WORKDIR /home/hatem/pan2hack/murphy
 ENV PYTHONUNBUFFERED=1 MURPHY_SERVER=http://127.0.0.1:8080

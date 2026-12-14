@@ -1,8 +1,8 @@
 import json,sys
-sys.path.insert(0,'/home/hatem/pan2hack/murphy')
+import os; _M=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,_M)
 from agents import measure as M
-R='/home/hatem/pan2hack/murphy/runs/'
-lab=json.load(open(R+'_qa/labels.json')); out={}
+R=os.path.join(_M,'runs')+'/'
+lab=json.load(open(os.path.join(_M,'bench','qa','labels.json'))); out={}
 cache={}
 for k,(v,_) in lab.items():
     run,arm=k.split('/'); 

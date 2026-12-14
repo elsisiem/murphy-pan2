@@ -1,5 +1,5 @@
 import json,re,urllib.request,urllib.parse,html,time
-R="/home/hatem/pan2hack/murphy/scenes/raw"
+import os; R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","raw")
 C={"construction":["Scaffolding","Construction sites","Scaffolds in construction"],
 "warehouse":["Forklifts","Pallets","Warehouses","Loading docks"],
 "robot":["Industrial robots","Articulated robots","Robotic arms","Collaborative robots"],

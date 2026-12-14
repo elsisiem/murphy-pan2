@@ -1,8 +1,8 @@
 # Critic audit (QA lane L7, 2026-12-13 14:40)
 
-Ground truth = my frame-by-frame judgement of each clip (8-frame contact sheets + zoomed crops at full resolution), stored in `runs/_qa/labels.json`.
+Ground truth = my frame-by-frame judgement of each clip (8-frame contact sheets + zoomed crops at full resolution), stored in `bench/qa/labels.json`.
 Clips: live-141814-816b (22, warehouse; baseline_a3_s2 has no video), v3-site-quick (10), e2e-site-1 (8 unique; hazard_a1 duplicates v3 baseline_a1_s0, two `try` clips missing), plus 4 spot checks from hero-lab and hero-construction = 44 clips.
-`critic_old` = critic A verdict stored in run.json (6 frames 624x352). `critic_new` = agents/critic.py after the fix (8 frames 768x432 + PIN/CHANGE zoom panel + handling rule), re-run by `runs/_qa/rejudge.py`. PAN 2 = caption label (`pan2_label`).
+`critic_old` = critic A verdict stored in run.json (6 frames 624x352). `critic_new` = agents/critic.py after the fix (8 frames 768x432 + PIN/CHANGE zoom panel + handling rule), re-run by `bench/qa/rejudge.py`. PAN 2 = caption label (`pan2_label`).
 
 ## Critic A, before: 39/44 correct (89%), 41 decided
 

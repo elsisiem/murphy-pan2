@@ -1,6 +1,6 @@
 # QA notes, lane L7 (2026-12-13 14:45)
 
-## Critic audit (full tables: runs/_qa/critic_audit.md, labels runs/_qa/labels.json, re-run runs/_qa/rejudge.py)
+## Critic audit (full tables: bench/qa/critic_audit.md, labels bench/qa/labels.json, re-run bench/qa/rejudge.py)
 - Critic A is NOT systematically wrong: 39/44 correct before the fix (24/25 failures caught, 15/19 holds), 42/44 after.
 - The 8/19 "PAN 2 caption disagrees" in live-141814-816b are PAN 2's fault, not the critic's: the caption narrates the prompt
   ("the stack collapses") even when nothing falls. PAN 2 caption label is right on only 28/44 (9 of 19 true holds captioned

@@ -3,7 +3,7 @@ import cv2, numpy as np
 
 W = 640            # analysis width
 DIFF_T = 28        # gray abs-diff threshold (0-255) after blur
-# calibrated on runs/_qa/critic_audit.md labels (see MEASURE.md)
+# calibrated on bench/qa/critic_audit.md labels (see docs/MEASURE.md)
 T_BROKE = 0.31     # motion_score >= -> broke
 T_HELD = 0.12      # motion_score <  -> held ; between -> unclear
 DRIFT_MAX = 0.08   # camera drift (fraction of frame width) above -> unclear

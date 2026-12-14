@@ -1,6 +1,6 @@
 """Run agents.measure over every judged clip in runs/*/ -> runs/_qa/measure.json (jury + yield)."""
 import json, glob, os, sys, collections
-ROOT = '/home/hatem/pan2hack/murphy'; sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from agents import measure as M
 from concurrent.futures import ProcessPoolExecutor
 V = ('broke', 'held')
@@ -12,7 +12,7 @@ def one(job):
     return key, r
 
 def main():
-    labels = {k: v[0] for k, v in json.load(open(f'{ROOT}/runs/_qa/labels.json')).items()}
+    labels = {k: v[0] for k, v in json.load(open(f'{ROOT}/bench/qa/labels.json')).items()}
     meta, jobs = {}, []
     for f in sorted(glob.glob(f'{ROOT}/runs/*/run.json')):
         rid = os.path.basename(os.path.dirname(f)); r = json.load(open(f))

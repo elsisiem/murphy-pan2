@@ -9,11 +9,11 @@ A third, non-LLM juror next to the blind critics A (Sonnet) and B (Opus). It ans
 4. `flow`: Farneback optical flow between 25 evenly spaced frames; per step, ROI mean magnitude after subtracting the median flow of the area outside the ROI (global motion). Summed over the clip, in percent of ROI width.
 5. `motion_score = 0.5*min(diff_frac/0.20,1) + 0.5*min(flow/20,1)`.
 
-## Thresholds (fit on runs/_qa/labels.json, the 44 human-audited clips; 38 have a video and a decided label)
+## Thresholds (fit on bench/qa/labels.json, the 44 human-audited clips; 38 have a video and a decided label)
 - score < 0.12: held. score >= 0.31: broke. In between: unclear.
 - `camera_drift` > 0.08: unclear (the labelled set never exceeds 0.04, so this limit is a guard, not fitted).
 - `displaced` = score >= 0.31.
-Accuracy is reported in runs/_qa/measure.json and on /report (Measured gate). It is in-sample: two thresholds fitted on 38 clips. Expect it to drop out of sample.
+Accuracy is reported in runs/_qa/measure.json (generated) and on /report (Measured gate). It is in-sample: two thresholds fitted on 38 clips. Expect it to drop out of sample.
 
 ## Jury rule (tools/measure_all.py)
 Votes = critic A, critic B, CV, counting only broke/held. Admit if at least 2 agree and agreeing votes outnumber dissenters; otherwise send to human review (also when fewer than 2 jurors have decided).

@@ -1,7 +1,7 @@
 """Render story/deck/template.html -> story/deck/index.html (+ murphy_deck.pdf).
 
 Usage (from repo root):
-  /home/hatem/pan2hack/venv/bin/python -I story/fill.py [--metrics PATH] [--run RUN_ID]
+  python -I story/fill.py [--metrics PATH] [--run RUN_ID]
         [--hazard-arm A --placebo-arm A --fix-arm A] [--no-pdf]
 
 Sources, in increasing priority:

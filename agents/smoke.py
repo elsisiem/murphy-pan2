@@ -1,5 +1,5 @@
 """Smoke test for all four roles. Run from repo root:
-    /home/hatem/pan2hack/venv/bin/python -m agents.smoke [murphy|critic|fixer|all]
+    python -m agents.smoke [murphy|critic|fixer|all]
 Writes agents/smoke_out.json."""
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import critic, fixer, jha, lint, llm, murphy
 
-T = Path("/home/hatem/pan2hack/tests")
+T = Path(__file__).resolve().parents[2] / "tests"
 PHOTOS = {n: str(T / "photos" / f"{n}_169.jpg") for n in ("site", "warehouse", "desk")}
 R = {**json.load(open(T / "round1.json")), **json.load(open(T / "round2.json"))}
 # existing clips with a hand-written watch/trigger and the verdict RESULTS.md recorded

@@ -1,12 +1,38 @@
-# Murphy — counterfactual risk analysis on a world model
+# Murphy: counterfactual risk analysis on a world model
 
-Photograph a real place. Estimate how it fails, and prove which fix prevents it. Built on PAN 2 / FastPAN2 (IFM) via Reactor, at the IFM PAN 2 World Model Build Day, SF, 13 Dec 2026.
+Photograph a real place. Murphy estimates how it fails and proves which fix prevents it, by running placebo-controlled experiments inside the PAN 2 world model. Built on PAN 2 / FastPAN2 (IFM) via Reactor at the IFM x Reactor PAN 2 World Model Build Day, San Francisco, 13 Dec 2026.
 
-- Live app: https://murphy-pan2.fly.dev/stage/ · Demo video: https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_demo.mp4 · Deck: https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_deck.pdf
-- Run: `tools/server.sh start` (FastAPI on :9790), then open /stage, /m, /wall, /report and /dataset. Keys go in ../.env (REACTOR_API_KEY, ANTHROPIC_API_KEY).
-- Headless: `python -m server.run_headless <photo> [--quick]`. Benchmark: `python -m bench.run_bench`.
+**[Live app](https://murphy-pan2.fly.dev/stage/) · [Demo video, 86 s](https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_demo.mp4) · [Deck](https://github.com/elsisiem/murphy-pan2/releases/download/v1.0/murphy_deck.pdf) · [Benchmark report](https://murphy-pan2.fly.dev/report/)**
 
-## Long description
+Across 12 real scenes and 183 clips, real fixes averted 73% of simulated failures and placebos averted 27%, an effect of +46 percentage points.
+
+## Quickstart
+```bash
+git clone https://github.com/elsisiem/murphy-pan2 && cd murphy-pan2
+python -m venv venv && venv/bin/pip install fastapi "uvicorn[standard]" httpx pillow anthropic \
+    opencv-python-headless imageio-ffmpeg sse-starlette qrcode python-multipart numpy
+printf 'REACTOR_API_KEY=...\nANTHROPIC_API_KEY=...\n' > .env    # never committed
+PY=venv/bin/python tools/server.sh start                          # FastAPI on :9790
+```
+Open `http://127.0.0.1:9790/stage/` (live analysis), `/m` (phone capture), `/report` (benchmark), `/dataset` (Murphy Pairs) and `/wall` (runs and JHAs). Without an Anthropic key the agents fall back to the `claude -p` CLI.
+
+Headless: `python -m server.run_headless <photo> [--quick]`. Benchmark: `python -m bench.run_bench`.
+
+## Repository layout
+| Path | What it holds |
+| --- | --- |
+| `engine/` | FastPAN2 client for the Reactor Generations API (upload, generate, poll, cache) |
+| `gateway/` | Rate limit (3 concurrent, 10/min), priority queue, cache, spend counter |
+| `agents/` | Hazard planner, blind critics, fixer, adversary, outcome-word lint, OpenCV measured gate, JHA writer |
+| `server/` | FastAPI app, run orchestrator, SSE event stream |
+| `web/` | Plain HTML/CSS/JS front ends: stage, phone, wall, report, dataset |
+| `bench/` | Benchmark runner, metrics, human-label QA (`bench/qa/`) |
+| `scenes/` | 24 openly licensed photos and the three hero photos |
+| `dataset/` | Murphy Pairs export |
+| `story/` | Deck source and video recorder |
+| `docs/` | API contract, measured-gate notes, QA notes, long description |
+
+## How it works
 Safety leads already file a Job Hazard Analysis (JHA) before risky work: hazards, controls, ranked by judgement. Nobody gets to observe the failure, and nobody tests whether the chosen control changes the outcome. World models exist to "see what would happen before you act". Murphy uses PAN 2 to turn that guess into a measurement.
 
 **How a run works**

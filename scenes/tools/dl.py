@@ -1,5 +1,5 @@
 import json,urllib.request,time,os
-R="/home/hatem/pan2hack/murphy/scenes/raw"
+import os; R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","raw")
 c=json.load(open(R+"/cands2.json"))
 for i,o in enumerate(c):
   o["id"]=f"c{i:03d}"; f=f"{R}/{o['id']}.jpg"

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import httpx
 
-ENGINE_DIR = Path("/home/hatem/pan2hack/engine")
+ENGINE_DIR = Path(__file__).resolve().parents[1] / "engine"
 sys.path.insert(0, str(ENGINE_DIR))
 import pan as _eng  # noqa: E402  (engine/pan.py)
 sys.path.remove(str(ENGINE_DIR))

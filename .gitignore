@@ -4,3 +4,11 @@ runs/
 PUBLIC_URL
 .env
 .flyctx/
+engine/cache
+scenes/raw/
+.flyctx/
+story/POST_URL
+story/POST_REPLY_URL
+story/form_fill.py
+story/video/*.mp4
+story/video/eleven/
