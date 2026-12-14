@@ -42,3 +42,6 @@ body{font-family:var(--f-ui);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
 .f-stamp{font-family:var(--f-stamp);text-transform:uppercase;letter-spacing:.02em}
 .f-cond{font-family:var(--f-cond);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .tnum{font-variant-numeric:tabular-nums}
+
+/* owner 4:46 PM: no green and no traffic-light colours. Clean, monochrome startup-site look; one accent (orange) marks failure. */
+:root{--green:#15140F;--green-wash:#E7E3D8;--red:#D9480F;--red-wash:#EFE9DD}
