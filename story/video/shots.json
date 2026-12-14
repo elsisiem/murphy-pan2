@@ -1,15 +1,72 @@
 [
- {"card": "ANYTHING THAT\nCAN GO WRONG,\nWILL.", "sub": "Murphy: counterfactual risk analysis on a world model", "seconds": 4, "caption": ""},
- {"url": "/m/", "seconds": 3, "caption": "Photograph a real place: here, a scaffold on a construction site."},
- {"url": "/stage/?run={RUN}&at=hazards", "seconds": 7, "caption": "Three hazards. PAN 2 is told the cause, never the outcome."},
- {"url": "/stage/?run={RUN}&at=seeds", "seconds": 8, "caption": "Each one simulated on 3 seeds. A blind critic judges every clip."},
- {"url": "/stage/?run={RUN}&at=cf", "seconds": 12, "caption": "Same photo, same seeds. Cage the ladder: fix 0/3 failed, placebo 2/2, baseline 3/3."},
- {"url": "/stage/?run={RUN}&at=dose", "seconds": 7, "caption": "Dose-response: caged, the ladder holds up to moderate force, fails at severe."},
- {"url": "/stage/?run={RUN}&at=robust", "seconds": 7, "caption": "Adversary: escalation broke the cage in 1 of 2 seeds; flanking attacks never did."},
- {"url": "/stage/?run={RUN}&at=jha", "seconds": 6, "caption": "Output: a Job Hazard Analysis with measured effects."},
- {"url": "/wall/jha.html?id={RUN}", "seconds": 7, "scroll": 70, "caption": "The JHA a safety lead files: control, hierarchy, effect vs placebo, evidence clips."},
- {"url": "/report/", "seconds": 6, "caption": "All runs pooled: the control cuts failure by +30 pp, 95% CI [12, 46]."},
- {"url": "/report/", "seconds": 6, "scroll": 120, "caption": "Benchmark, 12 scenes, 183 clips: fix averted 19/26, placebo 7/26."},
- {"card": "WHAT WE LEARNED\nABOUT PAN 2", "sub": "Feedback for IFM\nIts caption disagrees with its own video on 29% of clips (44/150).\nA placebo on the same seed still 'averts' 27%: seed noise is real.\nCages and relocation render. Lids and ropes are ignored.\nWe publish REFUTED runs. Only 3 of 11 benchmark controls VERIFIED.", "seconds": 8, "caption": ""},
- {"card": "MURPHY", "sub": "See the failure before it happens.\nBuilt on PAN 2 / FastPAN2 (IFM) via Reactor.", "seconds": 5, "caption": ""}
+ {
+  "card": "ANYTHING THAT\nCAN GO WRONG,\nWILL.",
+  "sub": "Murphy: counterfactual risk analysis on a world model",
+  "seconds": 4,
+  "caption": ""
+ },
+ {
+  "url": "/stage/",
+  "seconds": 8,
+  "caption": "Same photo, same seeds, one clause changed. The fix averts 73% of failures vs 27% for a placebo."
+ },
+ {
+  "url": "/stage/?run={RUN}&at=hazards",
+  "seconds": 7,
+  "caption": "Three hazards. PAN 2 is told the cause, never the outcome."
+ },
+ {
+  "url": "/stage/?run={RUN}&at=seeds",
+  "seconds": 8,
+  "caption": "Each one simulated on 3 seeds. A blind critic judges every clip."
+ },
+ {
+  "url": "/stage/?run={RUN}&at=cf",
+  "seconds": 12,
+  "caption": "Same photo, same seeds. Cage the ladder: fix 0/3 failed, placebo 2/2, baseline 3/3."
+ },
+ {
+  "url": "/stage/?run={RUN}&at=dose",
+  "seconds": 6,
+  "caption": "Dose-response: caged, the ladder holds up to moderate force, fails at severe."
+ },
+ {
+  "url": "/stage/?run={RUN}&at=robust",
+  "seconds": 6,
+  "caption": "Adversary: escalation broke the cage in 1 of 2 seeds; flanking attacks never did."
+ },
+ {
+  "url": "/stage/?run={RUN}&at=jha",
+  "seconds": 6,
+  "caption": "Output: a Job Hazard Analysis with measured effects."
+ },
+ {
+  "url": "/wall/jha.html?id={RUN}",
+  "seconds": 6,
+  "scroll": 70,
+  "caption": "The JHA a safety lead files: control, hierarchy, effect vs placebo, evidence clips."
+ },
+ {
+  "url": "/report/",
+  "seconds": 6,
+  "caption": "Benchmark pooled: fix averts 73% of failures, placebo 27%: a +46 pp effect."
+ },
+ {
+  "url": "/report/",
+  "seconds": 5,
+  "scroll": 120,
+  "caption": "Benchmark, 12 scenes, 183 clips: fix averted 19/26, placebo 7/26."
+ },
+ {
+  "card": "WHAT WE LEARNED\nABOUT PAN 2",
+  "sub": "Feedback for IFM\nIts caption disagrees with its own video on 29% of clips (44/150).\nA placebo on the same seed still 'averts' 27%: seed noise is real.\nCages and relocation render. Lids and ropes are ignored.\nWe publish REFUTED runs. Only 3 of 11 benchmark controls VERIFIED.",
+  "seconds": 8,
+  "caption": ""
+ },
+ {
+  "card": "MURPHY",
+  "sub": "See the failure before it happens.\nBuilt on PAN 2 / FastPAN2 (IFM) via Reactor.",
+  "seconds": 5,
+  "caption": ""
+ }
 ]
