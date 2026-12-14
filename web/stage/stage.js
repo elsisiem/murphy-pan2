@@ -201,10 +201,10 @@ function drawDose(){
   const svg=el('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H});
   [0,.25,.5,.75,1].forEach(p=>{svg.append(el('line',{x1:L,x2:W-R,y1:Y(p),y2:Y(p),stroke:p===0?'#77736A':'#8E8A80','stroke-width':1}),el('text',{x:L-14,y:Y(p)+5,'text-anchor':'end',class:'ch-ax'},p.toFixed(2)))});
   svg.append(el('text',{x:18,y:T+ph/2,transform:'rotate(-90 18 '+(T+ph/2)+')','text-anchor':'middle',class:'ch-ax'},'P(failure), 95% CI'));
-  svg.append(el('circle',{cx:L+8,cy:16,r:8,fill:'#B42318'}),el('text',{x:L+24,y:21,fill:'#15140F',class:'ch-lab'},'BASELINE'),el('circle',{cx:L+158,cy:16,r:8,fill:'#1B7A43'}),el('text',{x:L+174,y:21,fill:'#15140F',class:'ch-lab'},'WITH CONTROL'));
+  svg.append(el('circle',{cx:L+8,cy:16,r:8,fill:'#D9480F'}),el('text',{x:L+24,y:21,fill:'#15140F',class:'ch-lab'},'BASELINE'),el('circle',{cx:L+158,cy:16,r:8,fill:'#15140F'}),el('text',{x:L+174,y:21,fill:'#15140F',class:'ch-lab'},'WITH CONTROL'));
   LEVELS.forEach((l,i)=>{svg.append(el('text',{x:X(i),y:H-30,'text-anchor':'middle',class:'ch-lv'},l.toUpperCase()));
     const b=D[l].baseline,f=D[l].fix;svg.append(el('text',{x:X(i),y:H-8,'text-anchor':'middle',class:'ch-ax'},b.total+f.total?'n = '+b.n+' baseline / '+f.n+' control':'not run'))});
-  [['baseline','#B42318',-11],['fix','#1B7A43',11]].forEach(([b,col,dx])=>{
+  [['baseline','#D9480F',-11],['fix','#15140F',11]].forEach(([b,col,dx])=>{
     const all=LEVELS.map((l,i)=>({e:D[l][b],x:X(i)+dx}));const pts=all.filter(p=>p.e.p!=null);
     if(pts.length>1)svg.append(el('polyline',{points:pts.map(p=>p.x+','+Y(p.e.p)).join(' '),fill:'none',stroke:col,'stroke-width':3}));
     pts.forEach(p=>{svg.append(el('line',{x1:p.x,x2:p.x,y1:Y(p.e.hi),y2:Y(p.e.lo),stroke:col,'stroke-width':2,opacity:.5}),
