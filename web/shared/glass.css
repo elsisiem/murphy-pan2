@@ -1,70 +1,66 @@
-/* MURPHY liquid glass — ported from Qamat Glass.kt / ContinuousShape.kt via the sleigh web port.
-   Smoked glass over a blurred, darkened still from a real clip. Amber rim, soft specular, squircle corners.
-   Link AFTER a page's own styles: <link rel="stylesheet" href="/shared/glass.css"> */
+/* MURPHY "investigation report" sheet — web/shared/glass.css (file name kept so every page's link still works).
+   Paper ground, ink, hairline rules, one signal orange. No blur, no glow, no gradients, square corners. */
 :root{
-  --g-fill:rgba(18,16,13,.5);
-  --g-strong:rgba(24,22,18,.9);
-  --g-rim:rgba(255,200,96,.62);
-  --g-edge:rgba(255,176,0,.17);
-  --g-edge-lo:rgba(255,255,255,.07);
-  --g-lens:rgba(255,232,190,.08);
-  --g-float:0 22px 54px -22px rgba(0,0,0,.85);
-  --g-r-sm:12px;--g-r:18px;--g-r-lg:26px;
-  --g-still:url("/runs/hero-construction-v2/baseline_a1_s0_f8.jpg");
-  --line:rgba(255,255,255,.09);
+  --ink:#F3F0E8;--ink-2:#FBFAF6;--ink-3:#D9D5CA;--ink-4:#8E8A80;--paper:#15140F;--paper-2:#55524A;--paper-ink:#F3F0E8;
+  --amber:#D9480F;--red:#B42318;--green:#1B7A43;--grey:#77736A;--red-wash:#F6DAD4;--green-wash:#D9ECDD;
+  --rule:rgba(21,20,15,.16);--rule-2:rgba(21,20,15,.55);--line:rgba(21,20,15,.14);
+  --sheet:#FBFAF6;--g-r-sm:0px;--g-r:0px;--g-r-lg:0px;
 }
-@supports (corner-shape:squircle){:root{--g-r-sm:18px;--g-r:28px;--g-r-lg:40px}}
+html{background:var(--ink)}
+body{background:var(--ink)!important;color:var(--paper)}
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+::selection{background:var(--amber);color:#fff}
+a{color:inherit;text-decoration-color:var(--amber);text-underline-offset:3px}
 
-/* what the glass refracts: a real clip frame, out of focus and dimmed */
-html{background:#0b0a09}
-body{background:transparent!important}
-body::before{content:"";position:fixed;inset:-80px;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(11,10,9,.1),rgba(11,10,9,.55)),var(--g-still) center/cover no-repeat #0b0a09;
-  filter:blur(28px) brightness(.62) saturate(1.25)}
+/* the one panel: a ruled sheet with a heavy top rule, like a datasheet block */
+.glass{position:relative;background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--paper);box-shadow:none}
+.glass .glass,.glass--solid{background:var(--ink);box-shadow:none}
 
-/* the one glass recipe */
-.glass{position:relative;background:var(--g-fill);border:0;border-radius:var(--g-r-lg);corner-shape:squircle;
-  box-shadow:var(--g-float),inset 0 -10px 18px -14px var(--g-lens),inset 0 14px 22px -18px var(--g-lens);
-  -webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25)}
-/* rim: 1px stroke, amber and brightest along the top, a hairline by 26px down */
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;padding:1px;pointer-events:none;z-index:3;
-  background:linear-gradient(180deg,var(--g-rim) 0,var(--g-edge) 26px,var(--g-edge-lo) 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-/* specular: one soft pool of light from the upper left */
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;pointer-events:none;z-index:0;height:auto;
-  background:radial-gradient(90% 70% at 14% -12%,rgba(255,228,176,.13),transparent 60%)}
-.glass>*{position:relative;z-index:1}
-/* glass on glass and long lists: solid smoked form, same rim, no second blur */
-.glass .glass,.glass--solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g-strong);box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
-.glass--sm{border-radius:var(--g-r)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--g-strong)}}
-@media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#191713}}
+/* buttons: 48px tap targets, stamped rectangles */
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;
+  font:500 14px/1.2 var(--f-murphy,ui-monospace,monospace);letter-spacing:.04em;text-transform:uppercase;text-decoration:none!important;cursor:pointer;
+  color:var(--paper);background:transparent;border:1px solid var(--paper);box-shadow:none;-webkit-tap-highlight-color:transparent;transition:background .12s,color .12s}
+.gbtn:hover{background:var(--paper);color:var(--ink)}
+.gbtn:active{transform:translateY(1px)}
+.gbtn--primary{color:#fff;background:var(--amber);border-color:var(--amber)}
+.gbtn--primary:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.gbtn svg{width:16px;height:16px;flex:none}
 
-/* buttons: 48px tap targets */
-.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--g-r);corner-shape:squircle;
-  font:600 16px/1.2 var(--f-ui,Inter,system-ui,sans-serif);letter-spacing:0;text-transform:none;text-decoration:none!important;cursor:pointer;
-  color:var(--paper,#F2EEE6);background:rgba(255,255,255,.07);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.1);
-  -webkit-tap-highlight-color:transparent;transition:background .18s,transform .18s}
-.gbtn:hover{background:rgba(255,255,255,.12)}
-.gbtn:active{transform:scale(.985)}
-.gbtn--primary{color:#17130a;background:linear-gradient(180deg,#ffc440,#f5a400);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -12px rgba(255,176,0,.6)}
-.gbtn--primary:hover{background:linear-gradient(180deg,#ffcd5c,#ffb000)}
-.gbtn svg{width:18px;height:18px;flex:none}
+.tape{height:0!important;margin:0;background:none!important;border-top:1px solid var(--rule-2)}
 
-/* far less hazard tape: a single amber hairline, nothing striped */
-.tape{height:1px!important;margin:0;background:linear-gradient(90deg,transparent,rgba(255,176,0,.45) 18%,rgba(255,176,0,.45) 82%,transparent)!important}
+/* headlines: condensed engineering grotesque, sentence case */
+.gh{font-family:var(--f-cond,"Barlow Condensed",sans-serif);font-weight:600;letter-spacing:-.005em;text-transform:none;line-height:1.02;text-wrap:balance}
+.gh em{font-style:normal;color:var(--amber)}
+.gmuted{color:var(--paper-2)}
 
-/* headlines: sentence case, no stencil caps */
-.gh{font-family:var(--f-ui,Inter,system-ui,sans-serif);font-weight:650;letter-spacing:-.022em;text-transform:none;line-height:1.08;text-wrap:balance}
-.gh em{font-style:normal;color:var(--amber,#FFB000)}
-.gmuted{color:var(--paper-2,#C9C5BD)}
+/* figure / section numbering and data annotations */
+.fig-n,.sec-n{font:500 12px/1.3 var(--f-murphy,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--paper-2)}
+.fig-n b,.sec-n b{color:var(--paper);font-weight:600}
+
+/* method strip: the protocol as a numbered row */
+.method{display:grid;grid-template-columns:repeat(7,1fr);margin:0;padding:0;list-style:none;border-top:2px solid var(--paper);border-bottom:1px solid var(--rule);counter-reset:m}
+.method li{counter-increment:m;padding:10px 12px 11px 0;margin-right:12px;font:400 14px/1.3 var(--f-ui,Inter,sans-serif);color:var(--paper-2);border-right:1px solid var(--rule);min-width:0}
+.method li:last-child{border-right:0;margin-right:0}
+.method li::before{content:"M" counter(m);display:block;font:600 11px/1 var(--f-murphy,monospace);letter-spacing:.08em;color:var(--amber);margin-bottom:6px}
+.method li b{display:block;font:600 15px/1.2 var(--f-ui,Inter,sans-serif);color:var(--paper);margin-bottom:2px}
+.method-k{font:500 12px/1 var(--f-murphy,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--paper-2);margin:0 0 8px}
+@media (max-width:899px){.method{grid-template-columns:1fr 1fr}.method li{border-right:0;border-bottom:1px solid var(--rule);margin-right:0;padding-right:10px}.method li:last-child{grid-column:1/-1;border-bottom:0}}
 
 /* tier legend */
-.tiers{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.tiers li{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:baseline;font-size:15px;line-height:1.45;color:var(--paper-2,#C9C5BD)}
-.tiers b{font:600 13px/1 var(--f-ui,Inter,sans-serif);padding:7px 10px;border-radius:999px;text-align:center;letter-spacing:.02em}
-.tiers .v{color:#7ef0ae;background:rgba(43,213,118,.14)}.tiers .i{color:#ffcf66;background:rgba(255,176,0,.14)}.tiers .r{color:#ff9a93;background:rgba(255,59,48,.16)}
-@media (max-width:560px){.tiers li{grid-template-columns:1fr;gap:6px}.tiers b{justify-self:start}}
+.tiers{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.tiers li{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:baseline;font-size:15px;line-height:1.45;color:var(--paper-2);padding:9px 0;border-bottom:1px solid var(--rule)}
+.tiers b{font:600 12px/1 var(--f-murphy,monospace);padding:0;text-align:left;letter-spacing:.06em;text-transform:uppercase}
+.tiers .v{color:var(--green);background:none}.tiers .i{color:var(--amber);background:none}.tiers .r{color:var(--red);background:none}
+@media (max-width:560px){.tiers li{grid-template-columns:1fr;gap:4px}}
 
-/* video tiles never show a black box: poster underneath, play when in view */
-video[poster]{background:#141210 center/cover no-repeat}
+/* exhibits: clips keep a dark plate so the frame never flashes white */
+video,video[poster]{background:#1a1916 center/cover no-repeat}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* document pages (report, analyses, dataset, capture): shared report typography */
+h1{font-family:var(--f-cond,"Barlow Condensed",sans-serif)!important;font-weight:600!important;letter-spacing:0!important;line-height:1.02!important}
+body>header:first-of-type,body>nav:first-of-type{border-bottom:2px solid var(--paper)}
+table th{font-family:var(--f-murphy,monospace);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+summary{cursor:pointer}
+a.brand{font:800 28px/1 var(--f-cond,"Barlow Condensed",sans-serif)!important;letter-spacing:.01em!important;text-transform:uppercase;text-decoration:none}
+a.brand::after{content:"";display:inline-block;width:9px;height:.72em;margin-left:7px;background:var(--amber)}

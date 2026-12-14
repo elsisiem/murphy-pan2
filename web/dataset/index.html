@@ -2,7 +2,7 @@
 <title>Murphy Pairs</title>
 <link rel="stylesheet" href="/shared/tokens.css" onerror="this.remove()">
 <style>
-:root{--ink:#0D0D0F;--paper:#F2EEE6;--amber:#FFB000;--red:#FF3B30;--green:#2BD576;--grey:#8A8A8F;--line:#26262b}
+:root{--ink:#F3F0E8;--paper:#15140F;--amber:#D9480F;--red:#B42318;--green:#1B7A43;--grey:#77736A;--line:rgba(21,20,15,.16)}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.4 Inter,system-ui,sans-serif}
 .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}.cond{font-family:"Barlow Condensed",Anton,"Arial Narrow",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 header,main{max-width:1280px;margin:0 auto;padding:0 28px}header{padding-top:28px}
@@ -15,8 +15,8 @@ h1{font-size:64px;line-height:.95;margin:0}h1 b{color:var(--amber)}.sub{color:va
 .card h3{margin:0 0 8px;font-size:15px;font-weight:500;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .stamp{display:inline-block;border:2px solid;padding:0 6px;font-weight:800;font-size:14px}
 .verified{color:var(--green)}.inconclusive{color:var(--amber)}.broken{color:var(--red)}
-.diff{font-size:13px;margin:6px 0 10px;display:grid;gap:3px}.diff .r{background:#ff3b3022;color:#ff8a82;padding:3px 8px}.diff .g{background:#2bd57622;color:#7ef0ae;padding:3px 8px}
-.diff s{text-decoration:none;background:#ff3b3055}.diff u{text-decoration:none;background:#2bd57655}
+.diff{font-size:13px;margin:6px 0 10px;display:grid;gap:3px}.diff .r{background:#B4231822;color:#B42318;padding:3px 8px}.diff .g{background:#1B7A4322;color:var(--green);padding:3px 8px}
+.diff s{text-decoration:none;background:#B4231855}.diff u{text-decoration:none;background:#1B7A4355}
 .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .cell{position:relative;background:#000;aspect-ratio:16/9}.cell video{width:100%;height:100%;object-fit:cover;display:block}
 .cell .tag{position:absolute;left:0;top:0;padding:2px 6px;font:700 11px "IBM Plex Mono",monospace;background:var(--ink)}
@@ -32,19 +32,19 @@ footer{padding:40px 28px;color:var(--grey);text-align:center}a{color:var(--amber
 .mono{font-family:Inter,system-ui,sans-serif}
 header{padding-top:18px}h1{font-size:clamp(30px,4.2vw,50px);line-height:1.08}
 .gnav{display:flex;align-items:center;justify-content:space-between;min-height:56px}
-.gnav a{color:#C9C5BD;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px}
+.gnav a{color:#55524A;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px}
 .gnav a.brand{font:700 24px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--paper);padding:0}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:0;color:#C9C5BD;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font:500 14px Inter,system-ui,sans-serif;text-transform:capitalize}
-.chip.on{color:#17130a;background:var(--amber);box-shadow:none}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:0;color:#55524A;background:rgba(21,20,15,.06);box-shadow:inset 0 0 0 1px rgba(21,20,15,.09);font:500 14px Inter,system-ui,sans-serif;text-transform:capitalize}
+.chip.on{color:#fff;background:var(--amber);box-shadow:none}
 .dl{border-radius:var(--g-r-sm,12px);corner-shape:squircle;font:600 16px/1 Inter,system-ui,sans-serif!important;min-height:48px;display:inline-flex;align-items:center;padding:0 20px}
-.card{border:0;border-radius:var(--g-r,18px);corner-shape:squircle;background:rgba(20,18,15,.72);box-shadow:inset 0 1px 0 rgba(255,200,96,.3),inset 0 0 0 1px rgba(255,255,255,.07);padding:16px}
+.card{border:0;border-radius:var(--g-r,18px);corner-shape:squircle;background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(217,72,15,.3),inset 0 0 0 1px rgba(21,20,15,.07);padding:16px}
 .card h3{font-size:14px}.card h3 .mono{font-size:13px}
 .stamp{border:0;padding:4px 9px;border-radius:999px;font:600 11px/1 Inter,system-ui,sans-serif;text-transform:capitalize}
-.verified{color:#7ef0ae;background:rgba(43,213,118,.14)}.inconclusive{color:#ffcf66;background:rgba(255,176,0,.14)}.broken{color:#ff9a93;background:rgba(255,59,48,.16)}
+.verified{color:var(--green);background:rgba(27,122,67,.14)}.inconclusive{color:var(--amber);background:rgba(217,72,15,.14)}.broken{color:var(--red);background:rgba(180,35,24,.16)}
 .diff .r,.diff .g{border-radius:8px;font-family:"IBM Plex Mono",ui-monospace,monospace}
 .vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 .cell{background:#141210 center/cover no-repeat;border-radius:10px;overflow:hidden;cursor:pointer}
-.cell .tag{border-radius:0 0 8px 0;font:600 11px Inter,system-ui,sans-serif;background:rgba(13,13,15,.75)}.cell .lab{border-radius:8px 0 0 0;font:600 10px Inter,system-ui,sans-serif}
+.cell .tag{border-radius:0 0 8px 0;font:600 11px Inter,system-ui,sans-serif;background:rgba(255,255,255,.75)}.cell .lab{border-radius:8px 0 0 0;font:600 10px Inter,system-ui,sans-serif}
 @media(max-width:800px){header,main{padding:0 16px}.vids{grid-auto-flow:row;grid-template-columns:1fr}.dl{margin-left:0;width:100%;justify-content:center}.card h3{font-size:13px}}
 </style>
 <link rel="stylesheet" href="/shared/glass.css"></head><body>
@@ -67,7 +67,7 @@ function draw(){const ds=['all',...new Set(P.map(p=>p.domain))],ts=['all','verif
  $('sub').textContent=`${L.length} of ${P.length} pairs. Same photo, same seed, one clause apart. Hover or tap a clip to play.`;
  $('list').innerHTML=L.map(p=>{const d=wd(p.diff.from,p.diff.to);const pd=wd(p.placebo_diff.from,p.placebo_diff.to);
   return `<div class="card"><h3><span class="mono">${esc(p.id)}</span><span class="mono" style="color:var(--grey)">${esc(p.domain)}</span>${p.tier?`<span class="stamp cond ${p.tier}">${p.tier}</span>`:''}<span class="mono" style="color:var(--grey)">${esc(p.law)}</span></h3>
-  <div class="diff mono"><div class="r">− ${d[0]}</div><div class="g">+ fix: ${d[1]}</div><div class="r" style="background:#8a8a8f22;color:#bbb">~ placebo: ${pd[1]}</div></div>
+  <div class="diff mono"><div class="r">− ${d[0]}</div><div class="g">+ fix: ${d[1]}</div><div class="r" style="background:#77736A22;color:#55524A">~ placebo: ${pd[1]}</div></div>
   <div class="vids">${['hazard','fix','placebo',...(p.arms.reseed?['reseed']:[])].map(a=>{const r=p.arms[a],ps=p.image?'/dataset/'+p.image:'';return r&&r.video?`<div class="cell ${r.label}" style="background-image:url('${ps}')"><video muted loop playsinline preload="none" poster="${ps}" data-s="/dataset/${r.video}"></video><div class="tag">${a}${r.seed!=null?' · seed '+r.seed:''}</div><div class="lab">${r.label.toUpperCase()}</div></div>`:`<div class="cell"><div class="tag">${a} · n/a</div></div>`}).join('')}</div>
   <div class="ev mono">critic: ${esc(((p.arms.hazard||{}).critic||{}).what_happened||'')}</div></div>`}).join('')||'<p class="mono">No pairs yet. Run the benchmark.</p>';
  document.querySelectorAll('.cell video').forEach(v=>{const c=v.parentNode;const go=()=>{if(!v.src)v.src=v.dataset.s;v.play().catch(()=>{})};c.onmouseenter=go;c.onclick=()=>v.paused?go():v.pause();c.onmouseleave=()=>v.pause()});}

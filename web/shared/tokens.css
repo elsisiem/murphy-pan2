@@ -13,19 +13,19 @@
 
 :root{
   /* colour */
-  --ink:#0D0D0F;        /* page */
-  --ink-2:#16161A;      /* raised surface */
-  --ink-3:#212127;      /* hairline on ink */
-  --ink-4:#34343C;      /* strong hairline */
-  --paper:#F2EEE6;      /* text on ink, paper cards */
-  --paper-2:#C9C5BD;    /* secondary text on ink */
-  --paper-ink:#1B1A18;  /* text on paper */
-  --amber:#FFB000;      /* Murphy */
-  --red:#FF3B30;        /* broke */
-  --green:#2BD576;      /* held */
-  --grey:#8A8A8F;       /* placebo, unclear, meta */
-  --red-wash:#3A1412;   /* diff removed bg */
-  --green-wash:#0F3320; /* diff added bg */
+  --ink:#F3F0E8;        /* page */
+  --ink-2:#FBFAF6;      /* raised surface */
+  --ink-3:#D9D5CA;      /* hairline on ink */
+  --ink-4:#8E8A80;      /* strong hairline */
+  --paper:#15140F;      /* text on ink, paper cards */
+  --paper-2:#55524A;    /* secondary text on ink */
+  --paper-ink:#F3F0E8;  /* text on paper */
+  --amber:#D9480F;      /* Murphy */
+  --red:#B42318;        /* broke */
+  --green:#1B7A43;      /* held */
+  --grey:#77736A;       /* placebo, unclear, meta */
+  --red-wash:#F6DAD4;   /* diff removed bg */
+  --green-wash:#D9ECDD; /* diff added bg */
   /* type */
   --f-murphy:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --f-stamp:"Anton","Barlow Condensed",Impact,sans-serif;
