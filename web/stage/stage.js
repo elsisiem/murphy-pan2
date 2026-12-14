@@ -199,18 +199,18 @@ function drawDose(){
   const D=doseData(),W=760,H=650,L=70,R=30,T=52,B=70,pw=W-L-R,ph=H-T-B;const X=i=>L+pw*(i+.5)/3,Y=p=>T+ph*(1-p);
   const NS='http://www.w3.org/2000/svg';const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
   const svg=el('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H});
-  [0,.25,.5,.75,1].forEach(p=>{svg.append(el('line',{x1:L,x2:W-R,y1:Y(p),y2:Y(p),stroke:p===0?'#8A8A8F':'#34343C','stroke-width':1}),el('text',{x:L-14,y:Y(p)+5,'text-anchor':'end',class:'ch-ax'},p.toFixed(2)))});
+  [0,.25,.5,.75,1].forEach(p=>{svg.append(el('line',{x1:L,x2:W-R,y1:Y(p),y2:Y(p),stroke:p===0?'#77736A':'#8E8A80','stroke-width':1}),el('text',{x:L-14,y:Y(p)+5,'text-anchor':'end',class:'ch-ax'},p.toFixed(2)))});
   svg.append(el('text',{x:18,y:T+ph/2,transform:'rotate(-90 18 '+(T+ph/2)+')','text-anchor':'middle',class:'ch-ax'},'P(failure), 95% CI'));
-  svg.append(el('circle',{cx:L+8,cy:16,r:8,fill:'#FF3B30'}),el('text',{x:L+24,y:21,fill:'#F2EEE6',class:'ch-lab'},'BASELINE'),el('circle',{cx:L+158,cy:16,r:8,fill:'#2BD576'}),el('text',{x:L+174,y:21,fill:'#F2EEE6',class:'ch-lab'},'WITH CONTROL'));
+  svg.append(el('circle',{cx:L+8,cy:16,r:8,fill:'#B42318'}),el('text',{x:L+24,y:21,fill:'#15140F',class:'ch-lab'},'BASELINE'),el('circle',{cx:L+158,cy:16,r:8,fill:'#1B7A43'}),el('text',{x:L+174,y:21,fill:'#15140F',class:'ch-lab'},'WITH CONTROL'));
   LEVELS.forEach((l,i)=>{svg.append(el('text',{x:X(i),y:H-30,'text-anchor':'middle',class:'ch-lv'},l.toUpperCase()));
     const b=D[l].baseline,f=D[l].fix;svg.append(el('text',{x:X(i),y:H-8,'text-anchor':'middle',class:'ch-ax'},b.total+f.total?'n = '+b.n+' baseline / '+f.n+' control':'not run'))});
-  [['baseline','#FF3B30',-11],['fix','#2BD576',11]].forEach(([b,col,dx])=>{
+  [['baseline','#B42318',-11],['fix','#1B7A43',11]].forEach(([b,col,dx])=>{
     const all=LEVELS.map((l,i)=>({e:D[l][b],x:X(i)+dx}));const pts=all.filter(p=>p.e.p!=null);
     if(pts.length>1)svg.append(el('polyline',{points:pts.map(p=>p.x+','+Y(p.e.p)).join(' '),fill:'none',stroke:col,'stroke-width':3}));
     pts.forEach(p=>{svg.append(el('line',{x1:p.x,x2:p.x,y1:Y(p.e.hi),y2:Y(p.e.lo),stroke:col,'stroke-width':2,opacity:.5}),
       el('line',{x1:p.x-7,x2:p.x+7,y1:Y(p.e.hi),y2:Y(p.e.hi),stroke:col,'stroke-width':2,opacity:.5}),el('line',{x1:p.x-7,x2:p.x+7,y1:Y(p.e.lo),y2:Y(p.e.lo),stroke:col,'stroke-width':2,opacity:.5}),
-      el('circle',{cx:p.x,cy:Y(p.e.p),r:10,fill:col,stroke:'#0D0D0F','stroke-width':3}))});
-    all.filter(p=>p.e.p==null&&p.e.total&&!p.e.pending).forEach(p=>{svg.append(el('circle',{cx:p.x,cy:Y(.5),r:9,fill:'#0D0D0F',stroke:col,'stroke-width':2,'stroke-dasharray':'3 3'}),el('text',{x:p.x+(dx<0?-16:16),y:Y(.5)+5,'text-anchor':dx<0?'end':'start',class:'ch-ax'},'unclear'))});
+      el('circle',{cx:p.x,cy:Y(p.e.p),r:10,fill:col,stroke:'#FBFAF6','stroke-width':3}))});
+    all.filter(p=>p.e.p==null&&p.e.total&&!p.e.pending).forEach(p=>{svg.append(el('circle',{cx:p.x,cy:Y(.5),r:9,fill:'#FBFAF6',stroke:col,'stroke-width':2,'stroke-dasharray':'3 3'}),el('text',{x:p.x+(dx<0?-16:16),y:Y(.5)+5,'text-anchor':dx<0?'end':'start',class:'ch-ax'},'unclear'))});
   });
   const box=$('#dose-svg');box.textContent='';box.append(svg);
   const hd=S.attacks.find(a=>a.id===headId())||{};LEVELS.forEach(l=>{if(S.ui.dose.lv[l])S.ui.dose.lv[l].textContent=D[l].prompt||(l==='moderate'?hd.cause_prompt||'':'')});
@@ -330,7 +330,7 @@ function exportJHA(print){const sh=$('#sheet').cloneNode(true);sh.querySelectorA
   const ink=document.getElementById('m-ink');const svg=ink?ink.closest('svg').outerHTML:'';
   const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Job Hazard Analysis · '+S.id+'</title><base href="'+o+'/">'
     +['/shared/tokens.css','/shared/components.css','/stage/stage.css'].map(u=>'<link rel="stylesheet" href="'+o+u+'">').join('')
-    +'<style>html,body{height:auto;overflow:auto;background:#F2EEE6}body{padding:0;margin:0}.sheet{min-height:0;width:1872px;margin:0 auto}@page{size:A3 landscape;margin:8mm}@media print{.sheet{width:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'
+    +'<style>html,body{height:auto;overflow:auto;background:#15140F}body{padding:0;margin:0}.sheet{min-height:0;width:1872px;margin:0 auto}@page{size:A3 landscape;margin:8mm}@media print{.sheet{width:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'
     +svg+sh.outerHTML+(print?'<script>addEventListener("load",()=>setTimeout(()=>print(),600))<\/script>':'')+'</body></html>';
   const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   if(print){window.open(url,'_blank')}else{const a=h('a');a.href=url;a.download='jha-'+S.id+'.html';document.body.append(a);a.click();a.remove()}
@@ -445,9 +445,9 @@ async function startHero(i){const x=heroes[i];if(!x)return;if(FIXTURE)return sta
   try{const r=await fetch('/api/stage/hero',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({hero:x.id})});
     if(r.ok){const j=await r.json();const id=j.run_id||j.id;if(id){seenCurrent=id;return startRun(id,j.replay||j.cached?'replay':'live')}}}catch(e){}
   if(x.run_id)return startRun(x.run_id,'replay');err('scene "'+(x.label||x.id)+'" is not available')}
-function qrPlaceholder(){const c=$('#qr-ph');c.hidden=false;$('#qr').hidden=true;const x=c.getContext('2d'),n=29;x.fillStyle='#fff';x.fillRect(0,0,n,n);x.fillStyle='#0D0D0F';
+function qrPlaceholder(){const c=$('#qr-ph');c.hidden=false;$('#qr').hidden=true;const x=c.getContext('2d'),n=29;x.fillStyle='#fff';x.fillRect(0,0,n,n);x.fillStyle='#FBFAF6';
   let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(rnd()>.52)x.fillRect(i,j,1,1);
-  [[0,0],[n-7,0],[0,n-7]].forEach(([a,b])=>{x.fillStyle='#fff';x.fillRect(a-1,b-1,9,9);x.fillStyle='#0D0D0F';x.fillRect(a,b,7,7);x.fillStyle='#fff';x.fillRect(a+1,b+1,5,5);x.fillStyle='#0D0D0F';x.fillRect(a+2,b+2,3,3)});
+  [[0,0],[n-7,0],[0,n-7]].forEach(([a,b])=>{x.fillStyle='#fff';x.fillRect(a-1,b-1,9,9);x.fillStyle='#FBFAF6';x.fillRect(a,b,7,7);x.fillStyle='#fff';x.fillRect(a+1,b+1,5,5);x.fillStyle='#FBFAF6';x.fillRect(a+2,b+2,3,3)});
   $('#qr-url').textContent='QR not generated yet · open '+location.host+'/m'}
 function initQR(){const img=$('#qr');$('#qr-url').textContent='Scan to try it';
   const srcs=['/m/qr.png?'+Date.now(),'/api/qr'];let i=0;img.onerror=()=>{i++;if(i<srcs.length)img.src=srcs[i];else qrPlaceholder()};img.src=srcs[0]}

@@ -167,3 +167,5 @@ html,body,#stage{background:var(--ink)}
 .idle-h{font-size:70px;margin-top:0}#s-idle{padding-top:16px}.trip{margin-top:18px}.idle-line{margin-top:10px}
 #s-idle .method-wrap{margin-top:14px}.cta{margin-top:14px}.heroes-k{margin-top:14px}.heroes{margin-top:8px}.counter{margin-top:8px}
 @media (max-width:899px){.idle-h{font-size:42px}}
+.sheet{--paper:#FBFAF6;--paper-ink:#15140F;border:1px solid var(--rule);border-top:3px solid #15140F}
+.sh-title{font:600 46px/1 var(--f-cond)}

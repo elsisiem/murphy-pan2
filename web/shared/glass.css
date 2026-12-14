@@ -59,7 +59,8 @@ video,video[poster]{background:#1a1916 center/cover no-repeat}
 
 /* document pages (report, analyses, dataset, capture): shared report typography */
 h1{font-family:var(--f-cond,"Barlow Condensed",sans-serif)!important;font-weight:600!important;letter-spacing:0!important;line-height:1.02!important}
-body>header:first-of-type,body>nav:first-of-type{border-bottom:2px solid var(--paper)}
+h1.cond,.cond{font-family:var(--f-cond,"Barlow Condensed",sans-serif)!important;font-weight:600;letter-spacing:0}
+header{border-bottom:0!important}main>.method-wrap{margin-top:18px!important}
 table th{font-family:var(--f-murphy,monospace);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
 summary{cursor:pointer}
 a.brand{font:800 28px/1 var(--f-cond,"Barlow Condensed",sans-serif)!important;letter-spacing:.01em!important;text-transform:uppercase;text-decoration:none}
